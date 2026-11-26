@@ -108,3 +108,60 @@
 }
 .ao-parcel { margin-bottom: 12px; background: #EFF6FF; border-color: #DBEAFE }
 .ao-parcel code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace }
+
+/* ── Money strip: the shop and the VIP plans, each with its own revenue ── */
+.ao-money-strip {
+  display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr) minmax(0, 1fr); gap: 12px; margin-bottom: 18px;
+}
+.ao-money {
+  display: grid; gap: 4px; align-content: start; min-width: 0; padding: 14px 16px; border-radius: 14px;
+  border: 1px solid var(--border-c); background: var(--surface); color: var(--ink); text-align: left; font: inherit;
+}
+button.ao-money { cursor: pointer; transition: border-color .15s, box-shadow .15s }
+button.ao-money:hover { border-color: #CBD5E1; box-shadow: 0 6px 18px rgba(15, 23, 42, .06) }
+.ao-money.is-active { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(21, 128, 61, .12) }
+.ao-money.is-vip.is-active { border-color: #D9A520; box-shadow: 0 0 0 3px rgba(217, 165, 32, .16) }
+.ao-money.is-total { background: #F7F5EE }
+.ao-money-head { display: flex; align-items: center; gap: 8px; min-width: 0; margin-bottom: 4px }
+.ao-money-icon {
+  flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px;
+  background: #DCFCE7; color: #15803D;
+}
+.ao-money.is-total .ao-money-icon { background: #E7E3D4; color: #57534E }
+.ao-money.is-vip .ao-money-icon { background: #FEF3C7; border: 1px solid #F5DC94 }
+.ao-money-icon img { width: 18px; height: 18px; object-fit: contain }
+.ao-money-title { flex: 1; min-width: 0; font-size: .86rem; font-weight: 800; line-height: 1.3; color: var(--ink-2) }
+.ao-money-share {
+  flex: none; padding: 1px 8px; border-radius: 99px; background: var(--cream-2); color: var(--ink-3);
+  font-size: .7rem; font-weight: 700; white-space: nowrap;
+}
+.ao-money-label { font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-4) }
+.ao-money-value { font-size: 1.55rem; line-height: 1.15; font-weight: 800; letter-spacing: -.01em; color: var(--ink); overflow-wrap: anywhere }
+.ao-money.is-shop .ao-money-value { color: #15803D }
+.ao-money.is-vip .ao-money-value { color: #92400E }
+.ao-money-bar { display: block; height: 6px; margin: 4px 0 2px; border-radius: 99px; background: var(--cream-2); overflow: hidden }
+.ao-money-bar i { display: block; height: 100%; border-radius: inherit; background: #22A55B }
+.ao-money.is-vip .ao-money-bar i { background: #D9A520 }
+.ao-money-lines { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 4px; font-size: .78rem; color: var(--ink-4) }
+.ao-money-lines b { color: var(--ink-2); font-weight: 800 }
+.ao-money-lines .is-warn b { color: #C2410C }
+
+.ao-kind-tabs { overflow-x: auto; scrollbar-width: none }
+.ao-kind-tabs::-webkit-scrollbar { display: none }
+.ao-kind-tabs .vp-tab { flex: none; min-height: 42px }
+
+.ao-smart {
+  display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 99px; vertical-align: 1px;
+  background: #E0F2FE; color: #0369A1; font-size: .64rem; font-weight: 800; letter-spacing: .03em;
+}
+.ao-gift { font-size: .8rem; font-weight: 700; color: #92400E }
+
+@media (max-width: 1100px) {
+  .ao-money-strip { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .ao-money.is-total { grid-column: 1 / -1 }
+}
+@media (max-width: 560px) {
+  .ao-money-strip { grid-template-columns: 1fr; gap: 8px }
+  .ao-money { padding: 12px 14px }
+  .ao-money-value { font-size: 1.3rem }
+}

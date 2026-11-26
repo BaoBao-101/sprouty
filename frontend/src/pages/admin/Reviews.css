@@ -127,3 +127,43 @@
   .arv-reply-bar .arv-help { flex-basis: 100% }
   .arv-reply-bar .btn { flex: 1 }
 }
+
+/* Which purchase a review came from, under the customer's name. */
+.arv-row-who .arv-row-order { font-size: .74rem; color: var(--ink-4); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+
+/* ── Delivered orders and their reviews, per product ─────────────────── */
+.arv-cover-head { display: grid; gap: 8px; padding: 14px 18px 10px }
+.arv-cover-head > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: .9rem; color: var(--ink-3) }
+.arv-cover-head b { font-family: var(--font-h); font-size: 1.35rem; color: var(--ink) }
+.arv-cover-pct { padding: 1px 9px; border-radius: 99px; background: #DCFCE7; color: #15803D; font-size: .76rem; font-weight: 800 }
+.arv-cover-bar { display: block; height: 8px; border-radius: 99px; background: var(--cream-2, #F1F5EE); overflow: hidden }
+.arv-cover-bar i { display: block; height: 100%; border-radius: inherit; background: #22A55B }
+.arv-cover-head .arv-help { margin: 0 }
+.arv-cover-scroll { overflow-x: auto }
+.arv-cover-table { min-width: 560px }
+.arv-cover-table tr.is-on td { background: #F0FDF4 }
+.arv-cover-table tr.ad-row-click { cursor: pointer }
+.arv-cover-name { display: flex; align-items: center; gap: 10px; min-width: 0 }
+.arv-cover-name .arv-row-thumb { flex: none; width: 36px; height: 36px; border-radius: 10px }
+.arv-cover-name b { font-size: .88rem; color: var(--ink) }
+.arv-cover-ok { color: #15803D; font-weight: 700; font-size: .76rem }
+.arv-cover-miss { color: #C2410C; font-weight: 700; font-size: .76rem }
+.arv-cover-score { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap }
+.arv-cover-score b { font-size: .88rem }
+
+/* Five small columns, 5★ to 1★, each as tall as its share of the reviews. */
+.arv-dist { display: inline-flex; align-items: flex-end; gap: 4px; height: 44px }
+.arv-dist-col { display: grid; grid-template-rows: 1fr auto; justify-items: center; width: 18px; height: 100% }
+.arv-dist-col i { align-self: end; width: 10px; border-radius: 3px 3px 0 0; background: #22A55B }
+.arv-dist-col.is-4 i { background: #6CC08B }
+.arv-dist-col.is-3 i { background: #E5B53A }
+.arv-dist-col.is-2 i, .arv-dist-col.is-1 i { background: #E25C4B }
+.arv-dist-col em { font-style: normal; font-size: .6rem; font-weight: 700; color: var(--ink-4) }
+.arv-cover-span { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px }
+.arv-cover-span label { display: inline-flex; align-items: center; gap: 8px; font-size: .8rem; font-weight: 700; color: var(--ink-4) }
+.arv-cover-span .form-input { width: auto; min-height: 40px; padding: 6px 10px }
+.arv-cover-empty { margin: 0; padding: 0 18px 16px }
+@media (max-width: 480px) {
+  .arv-cover-span label { flex: 1 1 100% }
+  .arv-cover-span .form-input { flex: 1 }
+}

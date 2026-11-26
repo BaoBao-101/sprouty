@@ -1,5 +1,5 @@
 import { confirmAction } from '@/services/dialog';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
   FilterPills,
@@ -33,6 +33,42 @@ const PAGE_SIZE = 10;
 
 type Filter = '' | OrderStatus;
 
+/**
+ * The two businesses on this screen: what the web shop sells (kits, books)
+ * and the VIP plans. They are paid for the same way but are different things
+ * to look after, so each has its own tab and its own revenue.
+ */
+type Kind = '' | 'shop' | 'vip';
+
+interface LaneSummary {
+  orders: number;
+  paidOrders: number;
+  revenue: number;
+  units: number;
+  unpaid: number;
+  cancelled: number;
+  gifted: number;
+  buyers: number;
+}
+
+const KIND_TABS: Array<{ value: Kind; label: string }> = [
+  { value: '', label: 'Tất cả đơn' },
+  { value: 'shop', label: 'Cây & sản phẩm' },
+  { value: 'vip', label: 'Gói VIP' },
+];
+
+/** A VIP plan bought with money, or one an admin handed out. */
+const isGift = (order: Order) => order.note === 'admin.grant_vip';
+
+/** "365 ngày" / "3 năm" — how long the plan in an order lasts. */
+function planLength(order: Order) {
+  const days = order.items.reduce((n, i) => n + (i.product?.membershipDays || 0) * i.qty, 0);
+  if (!days) return '';
+  if (days % 365 === 0) return `${days / 365} năm`;
+  if (days % 30 === 0) return `${days / 30} tháng`;
+  return `${days} ngày`;
+}
+
 /** The steps an order goes through, for the timeline in its detail. */
 const STEPS: Array<{ status: OrderStatus; label: string }> = [
   { status: 'pending', label: 'Đặt hàng' },
@@ -60,17 +96,76 @@ function initials(name: string) {
 /** One line for the items: the first one, and how many more. */
 function itemsLine(order: Order) {
   const [first, ...rest] = order.items;
-  if (!first) return { name: '—', more: 0, image: null as string | null, vip: false };
+  if (!first) return { name: '—', more: 0, image: null as string | null, vip: false, smart: false, units: 0 };
   return {
     name: `${first.product?.name || 'Sản phẩm'} ×${first.qty}`,
     more: rest.length,
     image: first.product ? productGalleryImages(first.product)[0] || null : null,
     vip: order.items.some((i) => i.product?.category === 'membership'),
+    smart: order.items.some((i) => i.variant === 'smart'),
+    units: order.items.reduce((n, i) => n + i.qty, 0),
   };
+}
+
+/**
+ * One lane of the money strip: what this kind of order brought in, and the
+ * few numbers that explain it. A button when it switches the table to that
+ * kind; the total is information only.
+ */
+function MoneyCard({
+  tone,
+  icon,
+  title,
+  revenue,
+  lines,
+  share,
+  active,
+  onClick,
+}: {
+  tone: 'total' | 'shop' | 'vip';
+  icon: ReactNode;
+  title: string;
+  revenue: number;
+  lines: Array<{ label: string; value: string | number; warn?: boolean }>;
+  share?: number;
+  active?: boolean;
+  onClick?: () => void;
+}) {
+  const body = (
+    <>
+      <span className="ao-money-head">
+        <span className="ao-money-icon" aria-hidden="true">{icon}</span>
+        <span className="ao-money-title">{title}</span>
+        {share !== undefined && <span className="ao-money-share">{share}% doanh thu</span>}
+      </span>
+      <span className="ao-money-label">Doanh thu đã thu</span>
+      <b className="ao-money-value">{formatPrice(revenue)}</b>
+      {share !== undefined && (
+        <span className="ao-money-bar" aria-hidden="true"><i style={{ width: `${Math.max(share, revenue > 0 ? 2 : 0)}%` }} /></span>
+      )}
+      <span className="ao-money-lines">
+        {lines.map((l) => (
+          <span key={l.label} className={l.warn ? 'is-warn' : ''}>
+            <b>{l.value}</b> {l.label}
+          </span>
+        ))}
+      </span>
+    </>
+  );
+  if (!onClick) return <div className={`ao-money is-${tone}`}>{body}</div>;
+  return (
+    <button type="button" className={`ao-money is-${tone}${active ? ' is-active' : ''}`} aria-pressed={active} onClick={onClick}>
+      {body}
+    </button>
+  );
 }
 
 /** Whether the money is in, said in one short line under the status. */
 function PaymentLine({ order }: { order: Order }) {
+  // A gift was never paid for; "Đã thu" next to 0đ read like a mistake.
+  if (isGift(order)) {
+    return <span className="ao-pay is-none"><i /> Tặng {order.paidAt ? dayMonth(order.paidAt) : ''} · không thu tiền</span>;
+  }
   if (order.paidAt) {
     return (
       <span className={`ao-pay ${order.status === 'cancelled' ? 'is-refund' : 'is-paid'}`}>
@@ -89,6 +184,8 @@ export default function Orders() {
   const filter = (params.get('status') || '') as Filter;
   const search = params.get('q') || '';
   const payment = params.get('payment') === 'unpaid' ? 'unpaid' : '';
+  const kindParam = params.get('kind');
+  const kind: Kind = kindParam === 'shop' || kindParam === 'vip' ? kindParam : '';
   const page = Math.max(1, parseInt(params.get('page') || '1', 10));
 
   const [orders, setOrders] = useState<Order[]>([]);
@@ -96,6 +193,7 @@ export default function Orders() {
   const [countTotal, setCountTotal] = useState(0);
   const [unpaid, setUnpaid] = useState(0);
   const [today, setToday] = useState(0);
+  const [summary, setSummary] = useState<{ shop: LaneSummary; vip: LaneSummary } | null>(null);
   const [pages, setPages] = useState(1);
   const [total, setTotal] = useState(0);
 
@@ -120,19 +218,21 @@ export default function Orders() {
 
   const loadCounts = useCallback(() => {
     API.admin.orders
-      .counts()
+      .counts(kind ? { kind } : {})
       .then((data: any) => {
         setCounts(data.counts || {});
         setCountTotal(data.total || 0);
         setUnpaid(data.unpaid || 0);
         setToday(data.today || 0);
+        setSummary(data.summary || null);
       })
       .catch(() => undefined);
-  }, []);
+  }, [kind]);
 
   const load = useCallback(() => {
     setState('loading');
     const query: Record<string, unknown> = { page, limit: PAGE_SIZE };
+    if (kind) query.kind = kind;
     if (filter) query.status = filter;
     if (search) query.search = search;
     if (payment) query.payment = payment;
@@ -149,7 +249,7 @@ export default function Orders() {
         setError(err?.message || 'Không tải được đơn hàng.');
         setState('error');
       });
-  }, [page, filter, search, payment]);
+  }, [page, filter, search, payment, kind]);
 
   useEffect(load, [load]);
   useEffect(loadCounts, [loadCounts]);
@@ -247,6 +347,15 @@ export default function Orders() {
 
   const filtered = Boolean(search || filter || payment);
 
+  /** Switching lists starts from the top of the new one, filters kept. */
+  const switchKind = (next: Kind) => patchParams({ kind: next, page: '' });
+
+  const shop = summary?.shop;
+  const vip = summary?.vip;
+  const grand = (shop?.revenue || 0) + (vip?.revenue || 0);
+  const shareOf = (n: number) => (grand > 0 ? Math.round((n / grand) * 100) : 0);
+  const laneCount = (k: Kind) => (k === 'shop' ? shop?.orders : k === 'vip' ? vip?.orders : undefined);
+
   return (
     <>
       <PageHeader
@@ -258,6 +367,79 @@ export default function Orders() {
           </button>
         }
       />
+
+      {/* What each business brought in, side by side. Same rule as the sales
+          report: money in, not cancelled, and a plan an admin gave away is
+          not a sale. Only admins receive the figures. */}
+      {shop && vip && (
+        <div className="ao-money-strip">
+          <MoneyCard
+            tone="total"
+            icon={<AdminIcon name="sales" size={18} />}
+            title="Tổng doanh thu"
+            revenue={grand}
+            lines={[
+              { label: 'đơn đã thu tiền', value: shop.paidOrders + vip.paidOrders },
+              { label: 'chưa thu', value: shop.unpaid + vip.unpaid, warn: shop.unpaid + vip.unpaid > 0 },
+            ]}
+          />
+          <MoneyCard
+            tone="shop"
+            icon={<AdminIcon name="seed" size={18} />}
+            title="Cây & sản phẩm mua trên web"
+            revenue={shop.revenue}
+            share={shareOf(shop.revenue)}
+            active={kind === 'shop'}
+            onClick={() => switchKind(kind === 'shop' ? '' : 'shop')}
+            lines={[
+              { label: 'đơn đã thu', value: shop.paidOrders },
+              { label: 'sản phẩm đã bán', value: shop.units },
+              { label: 'khách mua', value: shop.buyers },
+              { label: 'chưa thu', value: shop.unpaid, warn: shop.unpaid > 0 },
+            ]}
+          />
+          <MoneyCard
+            tone="vip"
+            icon={<img src="/assets/images/sprouty-icons/VIP.png" alt="" />}
+            title="Gói VIP"
+            revenue={vip.revenue}
+            share={shareOf(vip.revenue)}
+            active={kind === 'vip'}
+            onClick={() => switchKind(kind === 'vip' ? '' : 'vip')}
+            lines={[
+              { label: 'gói đã bán', value: vip.paidOrders },
+              { label: 'gói admin tặng (0đ)', value: vip.gifted },
+              { label: 'chưa thu', value: vip.unpaid, warn: vip.unpaid > 0 },
+            ]}
+          />
+        </div>
+      )}
+
+      <div className="vp-tabs ao-kind-tabs" role="tablist" aria-label="Loại đơn hàng">
+        {KIND_TABS.map((t) => {
+          // The counts endpoint answers for the open tab, so "Tất cả" knows its
+          // size only while it is the one open.
+          const n = t.value ? laneCount(t.value) : kind === '' ? countTotal : undefined;
+          return (
+            <button
+              key={t.value || 'all'}
+              type="button"
+              role="tab"
+              aria-selected={kind === t.value}
+              className={`vp-tab${t.value === 'vip' ? ' is-vip' : ''}${kind === t.value ? ' is-active' : ''}`}
+              onClick={() => switchKind(t.value)}
+            >
+              {t.value === 'vip' ? (
+                <img src="/assets/images/sprouty-icons/VIP.png" alt="" />
+              ) : (
+                <AdminIcon name={t.value === 'shop' ? 'seed' : 'orders'} size={16} />
+              )}
+              {t.label}
+              {n !== undefined && <span>{n}</span>}
+            </button>
+          );
+        })}
+      </div>
 
       <div className="ax-kpis">
         {kpis.map((k) =>
@@ -316,7 +498,7 @@ export default function Orders() {
             <tr>
               <th>Đơn</th>
               <th>Khách hàng</th>
-              <th>Sản phẩm</th>
+              <th>{kind === 'vip' ? 'Gói VIP' : 'Sản phẩm'}</th>
               <th className="ao-right">Tổng tiền</th>
               <th>Trạng thái</th>
               <th aria-label="Thao tác" />
@@ -329,7 +511,7 @@ export default function Orders() {
               isEmpty={orders.length === 0}
               columns={6}
               emptyIcon={<AdminIcon name="orders" size={24} />}
-              emptyTitle={filtered ? 'Không tìm thấy đơn nào' : 'Chưa có đơn hàng'}
+              emptyTitle={filtered ? 'Không tìm thấy đơn nào' : kind === 'vip' ? 'Chưa có đơn gói VIP' : 'Chưa có đơn hàng'}
               emptyHint={filtered ? 'Thử bỏ bớt bộ lọc hoặc đổi từ khoá tìm kiếm.' : 'Đơn hàng của khách sẽ xuất hiện ở đây.'}
               onRetry={load}
             />
@@ -365,12 +547,24 @@ export default function Orders() {
                           <span className="ao-main">
                             {line.name}
                             {line.vip && <span className="ao-vip">VIP</span>}
+                            {line.smart && <span className="ao-smart">Smart</span>}
                           </span>
-                          {line.more > 0 && <span className="ao-sub">+{line.more} sản phẩm khác</span>}
+                          {line.vip ? (
+                            <span className="ao-sub">
+                              {planLength(order) && `Thời hạn ${planLength(order)}`}
+                              {isGift(order) && ' · admin tặng'}
+                            </span>
+                          ) : (
+                            <span className="ao-sub">
+                              {line.units} sản phẩm{line.more > 0 ? ` · +${line.more} loại khác` : ''}
+                            </span>
+                          )}
                         </span>
                       </div>
                     </td>
-                    <td className="ao-right ao-total">{formatPrice(order.total)}</td>
+                    <td className="ao-right ao-total">
+                      {isGift(order) ? <span className="ao-gift">Quà tặng · 0đ</span> : formatPrice(order.total)}
+                    </td>
                     <td>
                       <span className={`ao-status is-${order.status}`}><i />{ORDER_STATUS_VN[order.status]}</span>
                       <PaymentLine order={order} />
@@ -488,7 +682,12 @@ export default function Orders() {
             </section>
           )}
 
-          {detail.note && (
+          {isGift(detail) ? (
+            <section className="ao-card ao-note">
+              <h3><AdminIcon name="info" size={15} /> Gói VIP được tặng</h3>
+              <p>Quản trị viên tặng gói này cho khách, không thu tiền — không tính vào doanh thu.</p>
+            </section>
+          ) : detail.note && (
             <section className="ao-card ao-note">
               <h3><AdminIcon name="info" size={15} /> Ghi chú của khách</h3>
               <p>{detail.note}</p>

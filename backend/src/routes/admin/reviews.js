@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { Prisma } from '@prisma/client';
 import { requireAdmin, requireCsrf } from '../../middleware/rbac.js';
 import { AppError } from '../../utils/errors.js';
 import { noHtml } from '../../utils/validation.js';
@@ -59,12 +60,42 @@ const KINDS = {
     model: (prisma) => prisma.productReview,
     targetType: 'ProductReview',
     action: 'review',
-    include: { product: { select: { id: true, name: true, images: true } }, user },
-    toDto: (r) => ({
-      ...baseReview(r),
-      product: r.product ? { id: r.product.id, name: r.product.name, image: r.product.images?.[0] || null } : null,
-      orderId: r.orderId,
-    }),
+    include: {
+      product: { select: { id: true, name: true, images: true } },
+      user,
+      // The purchase behind the review, so the admin sees it came from a
+      // real delivered order: when it was bought, received, and what for.
+      order: {
+        select: {
+          id: true,
+          createdAt: true,
+          paidAt: true,
+          deliveredAt: true,
+          total: true,
+          items: { select: { productId: true, qty: true, unitPrice: true, variant: true } },
+        },
+      },
+    },
+    toDto: (r) => {
+      const line = r.order?.items.find((i) => i.productId === r.productId) || null;
+      return {
+        ...baseReview(r),
+        product: r.product ? { id: r.product.id, name: r.product.name, image: r.product.images?.[0] || null } : null,
+        orderId: r.orderId,
+        order: r.order
+          ? {
+            id: r.order.id,
+            createdAt: r.order.createdAt,
+            paidAt: r.order.paidAt,
+            deliveredAt: r.order.deliveredAt,
+            total: r.order.total,
+            qty: line?.qty ?? null,
+            unitPrice: line?.unitPrice ?? null,
+            variant: line?.variant ?? null,
+          }
+          : null,
+      };
+    },
     /** ?productId */
     scope(query) {
       const id = Number.parseInt(query.productId, 10);
@@ -220,6 +251,84 @@ function registerKind(fastify, kind) {
 }
 
 export default async function adminReviewRoutes(fastify) {
+  /**
+   * GET /api/v1/admin/reviews/coverage — how many delivered shop orders came
+   * back with a review, overall and per product, with each product's score
+   * and how its stars spread. Registered before the generic routes so the
+   * path is not read as a review id.
+   *
+   * Only orders that could be reviewed count: delivered, not a VIP plan an
+   * admin gave away. A basket of two products is reviewed once per product.
+   */
+  fastify.get('/reviews/coverage', { preHandler: [requireAdmin] }, async (req) => {
+    // ?from=YYYY-MM-DD&to=YYYY-MM-DD: orders placed in that span, Vietnam days.
+    // With a span the stars come from those orders' reviews too, so a month's
+    // report reads that month's customers.
+    const day = (s) => (/^\d{4}-\d{2}-\d{2}$/.test(String(s || '')) ? new Date(`${s}T00:00:00+07:00`) : null);
+    const from = day(req.query.from);
+    const toDay = day(req.query.to);
+    const to = toDay ? new Date(toDay.getTime() + 86_400_000) : null;
+    if ((from && Number.isNaN(from.getTime())) || (to && Number.isNaN(to.getTime()))) {
+      throw new AppError('Ngày không hợp lệ.', 400);
+    }
+    const inSpan = Prisma.sql`${from ? Prisma.sql`AND o."createdAt" >= ${from}` : Prisma.empty} ${to ? Prisma.sql`AND o."createdAt" < ${to}` : Prisma.empty}`;
+    const spanned = Boolean(from || to);
+
+    const [orders, perProduct, stars] = await Promise.all([
+      fastify.prisma.$queryRaw`
+        SELECT
+          COUNT(DISTINCT o.id)::int AS "delivered",
+          COUNT(DISTINCT o.id) FILTER (WHERE EXISTS (
+            SELECT 1 FROM "ProductReview" r WHERE r."orderId" = o.id
+          ))::int AS "reviewed"
+        FROM "Order" o
+        JOIN "OrderItem" oi ON oi."orderId" = o.id
+        JOIN "Product" p ON p.id = oi."productId"
+        WHERE o.status = 'delivered' AND p.category <> 'membership'
+          AND o.note IS DISTINCT FROM 'admin.grant_vip' ${inSpan}
+      `,
+      fastify.prisma.$queryRaw`
+        SELECT
+          p.id::int AS "id", p.name AS "name", p.images[1] AS "image", p.category AS "category",
+          COUNT(DISTINCT o.id)::int AS "orders",
+          COALESCE(SUM(oi.qty), 0)::int AS "units"
+        FROM "Product" p
+        JOIN "OrderItem" oi ON oi."productId" = p.id
+        JOIN "Order" o ON o.id = oi."orderId"
+        WHERE o.status = 'delivered' AND p.category <> 'membership'
+          AND o.note IS DISTINCT FROM 'admin.grant_vip' ${inSpan}
+        GROUP BY p.id, p.name, p.images, p.category
+      `,
+      spanned
+        ? fastify.prisma.$queryRaw`
+          SELECT r."productId"::int AS "productId", r.rating::int AS "rating", COUNT(*)::int AS "count"
+          FROM "ProductReview" r JOIN "Order" o ON o.id = r."orderId"
+          WHERE r.status = 'published' ${inSpan}
+          GROUP BY 1, 2
+        `
+        : fastify.prisma.productReview
+          .groupBy({ by: ['productId', 'rating'], where: { status: 'published' }, _count: { _all: true } })
+          .then((rows) => rows.map((r) => ({ productId: r.productId, rating: r.rating, count: r._count._all }))),
+    ]);
+
+    const byProduct = new Map(perProduct.map((p) => [p.id, { ...p, reviews: 0, average: 0, stars: [0, 0, 0, 0, 0] }]));
+    for (const s of stars) {
+      const row = byProduct.get(s.productId);
+      if (!row) continue;
+      row.stars[s.rating - 1] += s.count;
+      row.reviews += s.count;
+    }
+    for (const row of byProduct.values()) {
+      const total = row.stars.reduce((sum, n, i) => sum + n * (i + 1), 0);
+      row.average = row.reviews ? Math.round((total / row.reviews) * 10) / 10 : 0;
+    }
+
+    return {
+      orders: orders[0] || { delivered: 0, reviewed: 0 },
+      products: [...byProduct.values()].sort((a, b) => b.orders - a.orders || a.name.localeCompare(b.name)),
+    };
+  });
+
   registerKind(fastify, KINDS.product);
   registerKind(fastify, KINDS.workshop);
 }

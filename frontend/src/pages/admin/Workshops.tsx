@@ -34,6 +34,7 @@ import {
 import { WorkshopStaffPicker, type StaffOption, type StaffRef } from './WorkshopStaffPicker';
 import { Stars } from '@/components/reviews/Stars';
 import { mapsLink } from '@/components/PlaceMap';
+import './Workshops.css';
 
 interface WorkshopRow {
   id: string;
@@ -51,6 +52,19 @@ interface WorkshopRow {
   /** Seats booked, counted in children rather than rows. */
   registrations: number;
   bookingCount: number;
+  /** Bookings still on (one family each), and what they paid and did. */
+  families?: number;
+  paidSeats?: number;
+  paidAmount?: number;
+  unpaidSeats?: number;
+  unpaidAmount?: number;
+  freeSeats?: number;
+  onlineSeats?: number;
+  onsiteSeats?: number;
+  checkedInFamilies?: number;
+  attendedSeats?: number;
+  cancelledFamilies?: number;
+  cancelledSeats?: number;
   pctFull: number;
   upcoming: boolean;
   /** Started already; with `upcoming` still true, it is running now. */
@@ -65,7 +79,10 @@ interface WorkshopRow {
 interface LocationRow {
   location: string;
   workshopCount: number;
+  totalCapacity?: number;
   totalRegistrations: number;
+  attendedSeats?: number;
+  paidAmount?: number;
 }
 
 interface Registration {
@@ -81,13 +98,101 @@ interface Registration {
   paymentMethod: 'online' | 'onsite';
   amount: number;
   paidAt?: string | null;
+  /** Staff marked the family in at the door; attendedCount is who came. */
+  checkedInAt?: string | null;
+  attendedCount?: number | null;
   user?: { name?: string; email?: string } | null;
 }
 
 interface Stats {
   workshops: WorkshopRow[];
   byLocation: LocationRow[];
-  totals: { workshopCount?: number; totalCapacity?: number; totalRegistrations?: number };
+  totals: {
+    workshopCount?: number;
+    liveCount?: number;
+    upcomingCount?: number;
+    pastCount?: number;
+    cancelledCount?: number;
+    draftCount?: number;
+    totalCapacity?: number;
+    totalRegistrations?: number;
+    totalFamilies?: number;
+    attendedSeats?: number;
+    pastBookedSeats?: number;
+    attendanceRate?: number;
+    paidAmount?: number;
+    unpaidAmount?: number;
+    rating?: { average: number; count: number } | null;
+  };
+}
+
+const money = (n: number) => `${(n || 0).toLocaleString('vi-VN')}đ`;
+/** "3,75 tr" / "850k" — the same amount, short enough for a narrow tile. */
+const shortMoney = (n: number) =>
+  n >= 1_000_000
+    ? `${(n / 1_000_000).toLocaleString('vi-VN', { maximumFractionDigits: 2 })} tr`
+    : n >= 1000 ? `${Math.round(n / 1000)}k` : money(n);
+const WEEKDAY_LONG = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+
+/** "còn 3 ngày", "hôm nay", "12 ngày trước" — how far the session is from now. */
+function fromNow(iso: string) {
+  const day = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  const diff = Math.round((day(new Date(iso)) - day(new Date())) / 86_400_000);
+  if (diff === 0) return 'hôm nay';
+  if (diff === 1) return 'ngày mai';
+  if (diff === -1) return 'hôm qua';
+  return diff > 0 ? `còn ${diff} ngày` : `${-diff} ngày trước`;
+}
+
+/** "2 giờ", "1,5 giờ" — the session's length, when the end is known. */
+function lengthOf(w: Pick<WorkshopRow, 'dateTime' | 'endTime'>) {
+  if (!w.endTime) return '';
+  const minutes = Math.round((new Date(w.endTime).getTime() - new Date(w.dateTime).getTime()) / 60_000);
+  return minutes > 0 ? durationLabel(minutes) : '';
+}
+
+/**
+ * Which case a session is in, and what that case means for the people
+ * running it. The stored status only says published/draft/cancelled; the
+ * clock and the bookings decide the rest.
+ */
+function caseOf(w: WorkshopRow): { key: string; label: string; tone: string; note: string } {
+  const left = Math.max(0, w.capacity - w.registrations);
+  if (w.status === 'cancelled') {
+    return { key: 'cancelled', label: 'Đã huỷ', tone: 'rose', note: w.cancelledFamilies ? `${w.cancelledFamilies} lượt đăng ký đã huỷ theo` : 'Không nhận đăng ký' };
+  }
+  if (w.status === 'draft') {
+    return w.upcoming
+      ? { key: 'draft', label: 'Bản nháp', tone: 'amber', note: 'Khách chưa thấy buổi này' }
+      : { key: 'draft-past', label: 'Nháp · đã qua ngày', tone: 'grey', note: 'Chưa từng mở cho khách' };
+  }
+  if (!w.upcoming) {
+    const came = w.attendedSeats || 0;
+    return {
+      key: 'ended',
+      label: 'Đã kết thúc',
+      tone: 'grey',
+      note: w.registrations ? `${came}/${w.registrations} bé có mặt` : 'Không có ai đăng ký',
+    };
+  }
+  if (w.started) return { key: 'running', label: 'Đang diễn ra', tone: 'blue', note: `${w.attendedSeats || 0}/${w.registrations} bé đã điểm danh` };
+  if (w.registrations >= w.capacity) return { key: 'full', label: 'Kín chỗ', tone: 'orange', note: 'Đã đủ bé, không nhận thêm' };
+  if (w.registrations === 0) return { key: 'empty', label: 'Chưa có ai đăng ký', tone: 'amber', note: `Còn trống cả ${w.capacity} chỗ` };
+  return { key: 'open', label: 'Đang mở đăng ký', tone: 'green', note: `Còn ${left} chỗ trống` };
+}
+
+/** Whether a booking's family came, as the door list shows it. */
+function attendanceOf(r: Registration, ended: boolean): { label: string; tone: string } | null {
+  if (r.status === 'cancelled') return null;
+  if (r.checkedInAt) {
+    const came = r.attendedCount ?? r.childCount;
+    const at = new Date(r.checkedInAt);
+    return {
+      label: `Đã đến · ${came}${came < r.childCount ? `/${r.childCount}` : ''} bé · ${at.getHours()}:${String(at.getMinutes()).padStart(2, '0')}`,
+      tone: 'green',
+    };
+  }
+  return ended ? { label: 'Vắng', tone: 'rose' } : { label: 'Chưa điểm danh', tone: 'grey' };
 }
 
 /** Green under 60% full, amber to 90%, rose above — a quick capacity read. */
@@ -253,32 +358,6 @@ const EMPTY_FORM = {
   status: 'published',
 };
 
-const WS_STATUS_LABEL: Record<string, string> = {
-  published: 'Đang mở đăng ký',
-  draft: 'Bản nháp',
-  cancelled: 'Đã huỷ',
-};
-
-const WS_STATUS_TONE: Record<string, string> = {
-  published: 'green',
-  draft: 'amber',
-  cancelled: 'rose',
-};
-
-/**
- * What a session is now, in one pill. The stored status only says whether it
- * was published; time does the rest. A finished session used to read
- * "Đang mở đăng ký" next to "Đã diễn ra", with a warning under it to explain
- * which of the two was true.
- */
-function rowStatus(w: WorkshopRow): { label: string; tone: string } {
-  if (w.status === 'cancelled') return { label: 'Đã huỷ', tone: 'rose' };
-  if (w.status === 'draft') return w.upcoming ? { label: 'Bản nháp', tone: 'amber' } : { label: 'Nháp · đã qua ngày', tone: 'grey' };
-  if (!w.upcoming) return { label: 'Đã kết thúc', tone: 'grey' };
-  if (w.started) return { label: 'Đang diễn ra', tone: 'blue' };
-  return { label: WS_STATUS_LABEL.published, tone: WS_STATUS_TONE.published };
-}
-
 const WS_STATUS_CHOICES = [
   { value: 'published', label: 'Đang mở đăng ký', hint: 'Hiện trên trang Workshop, khách đăng ký được' },
   { value: 'draft', label: 'Bản nháp', hint: 'Chỉ nhân viên thấy, khách không thấy' },
@@ -298,6 +377,163 @@ function bookingState(r: { status: string; paidAt?: string | null; amount: numbe
   if (r.paidAt) return { label: 'Đã thanh toán', tone: 'green' };
   if (r.amount === 0) return { label: 'Miễn phí', tone: 'blue' };
   return { label: 'Chưa thanh toán', tone: 'amber' };
+}
+
+/**
+ * One session as a card: when and where, which case it is in, and four
+ * numbers — seats, money, who came, revenue. The table it replaces put a
+ * session's state in a pill and left the reader to work out the rest from a
+ * "0/12" and a date.
+ */
+function WorkshopCard({ w, onDetail, onEdit, onRemove }: {
+  w: WorkshopRow;
+  onDetail: () => void;
+  onEdit: () => void;
+  onRemove: () => void;
+}) {
+  const c = caseOf(w);
+  const start = new Date(w.dateTime);
+  const end = w.endTime ? new Date(w.endTime) : null;
+  const hm = (d: Date) => `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`;
+  const ended = !w.upcoming && w.status === 'published';
+  const live = w.status === 'published';
+  const came = w.attendedSeats || 0;
+  const absent = Math.max(0, w.registrations - came);
+  const expected = (w.paidAmount || 0) + (w.unpaidAmount || 0);
+
+  return (
+    <article className={`wsc is-${c.key}`}>
+      <div className="wsc-date" aria-hidden="true">
+        <span>{WEEKDAY_SHORT[start.getDay()]}</span>
+        <b>{start.getDate()}</b>
+        <span>Th{start.getMonth() + 1}</span>
+      </div>
+
+      <div className="wsc-cover">
+        {w.imageUrl ? <img src={w.imageUrl} alt="" /> : <AdminIcon name="workshop" size={22} />}
+      </div>
+
+      <div className="wsc-main">
+        <div className="wsc-pills">
+          <Pill tone={c.tone}>{c.label}</Pill>
+          {w.needsStaff && <Pill tone="amber">Chưa có người trực</Pill>}
+          {live && w.upcoming && !w.started && (w.unpaidSeats || 0) > 0 && (
+            <Pill tone="amber">{w.unpaidSeats} bé chưa thanh toán</Pill>
+          )}
+        </div>
+        <h3 className="wsc-title">{w.title}</h3>
+        <p className="wsc-when">
+          <AdminIcon name="calendar" size={14} />
+          <span>
+            {WEEKDAY_LONG[start.getDay()]}, {start.toLocaleDateString('vi-VN')} · {hm(start)}{end ? ` – ${hm(end)}` : ''}
+            {lengthOf(w) && <em> ({lengthOf(w)})</em>}
+            <em className="wsc-rel"> · {fromNow(w.dateTime)}</em>
+          </span>
+        </p>
+        <p className="wsc-where">
+          <AdminIcon name="pin" size={14} />
+          <span>{formatWorkshopLocation(w)}</span>
+        </p>
+        <p className="wsc-tags">
+          {w.ageRange && <span>{w.ageRange}</span>}
+          <span>{w.price > 0 ? `${money(w.price)}/bé` : 'Miễn phí'}</span>
+          <span>{w.capacity} chỗ</span>
+        </p>
+        {(w.staff?.length ?? 0) > 0 && (
+          <p className="ws-row-staff">
+            <AdminIcon name="users" size={13} />
+            <span>
+              Người trực:{' '}
+              {w.staff!.map((s, i) => (
+                <span key={s.id} className={s.active ? '' : 'is-gone'}>
+                  {i > 0 && ', '}
+                  {s.name}
+                  {!s.active && ' (ngưng hoạt động)'}
+                </span>
+              ))}
+            </span>
+          </p>
+        )}
+      </div>
+
+      <dl className="wsc-facts">
+        <div>
+          <dt>Đăng ký</dt>
+          <dd>
+            <b>{w.registrations}</b>/{w.capacity} bé
+          </dd>
+          <MeterBar value={w.registrations} max={Math.max(1, w.capacity)} tone={fillTone(w.pctFull)} />
+          <span className="wsc-sub">
+            {w.families || 0} gia đình · {Math.round(w.pctFull)}% lấp đầy
+            {w.cancelledFamilies ? ` · ${w.cancelledFamilies} huỷ` : ''}
+          </span>
+        </div>
+        <div>
+          <dt>Thanh toán</dt>
+          <dd>
+            <b>{w.paidSeats || 0}</b> bé đã trả
+          </dd>
+          <span className="wsc-sub">
+            {(w.unpaidSeats || 0) > 0 ? `${w.unpaidSeats} bé trả tại lớp` : w.registrations ? 'Không còn ai nợ' : '—'}
+            {(w.freeSeats || 0) > 0 && w.price > 0 ? ` · ${w.freeSeats} bé miễn phí` : ''}
+          </span>
+        </div>
+        <div>
+          <dt>{ended || w.started ? 'Điểm danh' : 'Còn trống'}</dt>
+          {ended || w.started ? (
+            <>
+              <dd>
+                <b>{came}</b>/{w.registrations} bé có mặt
+              </dd>
+              <span className="wsc-sub">
+                {ended ? (absent ? `${absent} bé vắng` : w.registrations ? 'Đủ mặt' : '—') : `${w.checkedInFamilies || 0}/${w.families || 0} gia đình đã vào`}
+              </span>
+            </>
+          ) : (
+            <>
+              <dd>
+                <b>{Math.max(0, w.capacity - w.registrations)}</b> chỗ
+              </dd>
+              <span className="wsc-sub">{live ? fromNow(w.dateTime) : 'Không nhận đăng ký'}</span>
+            </>
+          )}
+        </div>
+        <div>
+          <dt>Doanh thu</dt>
+          <dd className="wsc-money">{money(w.paidAmount || 0)}</dd>
+          <span className="wsc-sub">
+            {(w.unpaidAmount || 0) > 0 ? `chờ thu ${money(w.unpaidAmount || 0)} · dự kiến ${money(expected)}` : w.paidAmount ? 'Đã thu đủ' : '—'}
+          </span>
+        </div>
+      </dl>
+
+      <div className="wsc-foot">
+        <span className="wsc-note">{c.note}</span>
+        {w.rating && (
+          <Link
+            to={`/admin/reviews?type=workshop&workshopId=${w.id}`}
+            className="ws-row-rating"
+            title="Xem đánh giá của phụ huynh về buổi này"
+          >
+            <Stars value={w.rating.average} size={12} />
+            <b>{w.rating.average.toLocaleString('vi-VN', { minimumFractionDigits: 1 })}</b>
+            <span>· {w.rating.count} đánh giá</span>
+          </Link>
+        )}
+        <span className="wsc-actions">
+          <button className="act-btn act-edit" onClick={onDetail}>
+            Chi tiết & danh sách
+          </button>
+          <button className="act-btn act-edit" onClick={onEdit}>
+            Sửa
+          </button>
+          <button className="act-btn act-del" onClick={onRemove}>
+            Xoá
+          </button>
+        </span>
+      </div>
+    </article>
+  );
 }
 
 type Filter = '' | 'upcoming' | 'past' | 'unstaffed';
@@ -592,13 +828,14 @@ export default function Workshops() {
   const locationOptions = [...locationCounts].map(([value, count]) => ({ value, count }));
 
   const totals = stats?.totals;
-  const loading = state === 'loading';
+  const loading = !stats && !statsError;
 
   // How full the programme is overall — the number staff actually act on.
   const fillRate =
     totals?.totalCapacity && totals.totalCapacity > 0
       ? Math.round(((totals.totalRegistrations || 0) / totals.totalCapacity) * 100)
       : 0;
+  const viewingEnded = viewing ? !viewing.upcoming : false;
 
   const filters: Array<FilterOption<Filter>> = [
     { value: '', label: 'Tất cả', count: allCount },
@@ -630,36 +867,54 @@ export default function Workshops() {
         </div>
       )}
 
+      {/* Seats are children, cancelled bookings left out, over the sessions
+          that are really on — the same counting the cards below use. */}
       <StatGrid>
         <StatCard
           icon={<AdminIcon name="workshop" />}
           tone="orange"
           loading={loading}
-          value={totals?.workshopCount ?? '—'}
-          label="Tổng workshop"
-          hint={`${upcomingCount} buổi sắp tới${unstaffedCount ? ` · ${unstaffedCount} chưa có người trực` : ''}`}
+          value={totals?.liveCount ?? '—'}
+          label="Buổi đang mở"
+          hint={totals ? `${totals.upcomingCount || 0} sắp tới · ${totals.pastCount || 0} đã diễn ra${totals.cancelledCount ? ` · ${totals.cancelledCount} huỷ` : ''}` : undefined}
         />
         <StatCard
           icon={<AdminIcon name="seat" />}
           tone="blue"
           loading={loading}
-          value={totals ? (totals.totalCapacity || 0).toLocaleString('vi-VN') : '—'}
-          label="Tổng sức chứa"
+          value={totals ? `${totals.totalRegistrations || 0}/${totals.totalCapacity || 0}` : '—'}
+          label="Bé đã đăng ký / sức chứa"
+          hint={totals ? `${fillRate}% lấp đầy · ${totals.totalFamilies || 0} gia đình` : undefined}
         />
         <StatCard
-          icon={<AdminIcon name="clock" />}
+          icon={<AdminIcon name="check" />}
           tone="green"
           loading={loading}
-          value={totals ? (totals.totalRegistrations || 0).toLocaleString('vi-VN') : '—'}
-          label="Tổng lượt đăng ký"
+          value={totals ? (totals.attendedSeats || 0).toLocaleString('vi-VN') : '—'}
+          label="Bé đã tham gia"
+          hint={totals?.pastBookedSeats ? `${totals.attendanceRate}% có mặt ở các buổi đã diễn ra` : 'Chưa có buổi nào kết thúc'}
         />
         <StatCard
-          icon={<AdminIcon name="chart" />}
+          icon={<AdminIcon name="sales" />}
           tone="amber"
           loading={loading}
-          value={`${fillRate}%`}
-          label="Tỷ lệ lấp đầy"
-          hint={fillRate >= 90 ? 'Gần kín chỗ' : fillRate < 30 ? 'Còn nhiều chỗ trống' : undefined}
+          value={
+            totals ? (
+              <>
+                <span className="wsk-full">{money(totals.paidAmount || 0)}</span>
+                {/* A phone's half-width tile cannot hold "3.750.000đ". */}
+                <span className="wsk-short">{shortMoney(totals.paidAmount || 0)}</span>
+              </>
+            ) : '—'
+          }
+          label="Doanh thu workshop"
+          hint={
+            totals?.unpaidAmount
+              ? `${money(totals.unpaidAmount)} chờ thu tại lớp`
+              : totals?.rating
+                ? `Phụ huynh chấm ${totals.rating.average.toLocaleString('vi-VN', { minimumFractionDigits: 1 })}/5 · ${totals.rating.count} đánh giá`
+                : undefined
+          }
         />
       </StatGrid>
 
@@ -673,117 +928,33 @@ export default function Workshops() {
       </Toolbar>
 
       <Panel title="Danh sách workshop" flush>
-        <table className="admin-table">
-          <thead>
-            <tr>
-              <th>Tên</th>
-              <th>Thời gian</th>
-              <th>Địa điểm</th>
-              <th style={{ textAlign: 'right', minWidth: 170 }}>Đăng ký</th>
-              <th>Thao tác</th>
-            </tr>
-          </thead>
-          <tbody>
-            <TableStates
-              state={state}
-              error={error}
-              isEmpty={visible.length === 0}
-              columns={5}
-              emptyIcon={<AdminIcon name="workshop" size={24} />}
-              emptyTitle={filter || search ? 'Không có buổi nào' : 'Chưa có workshop'}
-              emptyHint={
-                filter || search
-                  ? 'Thử bỏ bộ lọc hoặc đổi từ khoá.'
-                  : 'Bấm “Tạo workshop” để mở buổi đầu tiên.'
-              }
-              onRetry={load}
-            />
-            {state === 'ready' &&
-              visible.map((w) => (
-                <tr key={w.id}>
-                  <td>
-                    <div className="ws-row">
-                      <div className="ws-row-thumb">
-                        {w.imageUrl ? <img src={w.imageUrl} alt="" /> : <AdminIcon name="workshop" size={22} />}
-                      </div>
-                      <div style={{ minWidth: 0 }}>
-                        <div className="ad-cell-main">{w.title}</div>
-                        <div className="ad-cell-sub">
-                          {w.ageRange ? `${w.ageRange} · ` : ''}
-                          {w.price > 0 ? `${w.price.toLocaleString('vi-VN')}đ` : 'Miễn phí'}
-                        </div>
-                        <div className="ws-row-pills">
-                          <Pill tone={rowStatus(w).tone}>{rowStatus(w).label}</Pill>
-                          {w.needsStaff && <Pill tone="amber">Chưa có người trực</Pill>}
-                        </div>
-                        {w.rating && (
-                          <Link
-                            to={`/admin/reviews?type=workshop&workshopId=${w.id}`}
-                            className="ws-row-rating"
-                            title="Xem đánh giá của phụ huynh về buổi này"
-                          >
-                            <Stars value={w.rating.average} size={12} />
-                            <b>{w.rating.average.toLocaleString('vi-VN', { minimumFractionDigits: 1 })}</b>
-                            <span>· {w.rating.count} đánh giá</span>
-                          </Link>
-                        )}
-                        {(w.staff?.length ?? 0) > 0 && (
-                          <div className="ws-row-staff">
-                            <AdminIcon name="users" size={13} />
-                            <span>
-                              {w.staff!.map((s, i) => (
-                                <span key={s.id} className={s.active ? '' : 'is-gone'}>
-                                  {i > 0 && ', '}
-                                  {s.name}
-                                  {!s.active && ' (ngưng hoạt động)'}
-                                </span>
-                              ))}
-                            </span>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  </td>
-                  <td className="ad-cell-sub" style={{ whiteSpace: 'nowrap' }}>
-                    {new Date(w.dateTime).toLocaleString('vi-VN', {
-                      day: '2-digit',
-                      month: '2-digit',
-                      year: 'numeric',
-                      hour: '2-digit',
-                      minute: '2-digit',
-                    })}
-                  </td>
-                  <td className="ws-location">{formatWorkshopLocation(w)}</td>
-                  <td>
-                    <div className="ws-fill">
-                      <span className="ws-fill-count">
-                        {w.registrations}/{w.capacity}
-                      </span>
-                      <MeterBar
-                        value={w.registrations}
-                        max={Math.max(1, w.capacity)}
-                        tone={fillTone(w.pctFull)}
-                      />
-                      <span className="ad-cell-sub">{Math.round(w.pctFull)}% đã lấp</span>
-                    </div>
-                  </td>
-                  <td>
-                    <div className="admin-inline-actions">
-                      <button className="act-btn act-edit" onClick={() => openRegistrations(w)}>
-                        Người đăng ký
-                      </button>
-                      <button className="act-btn act-edit" onClick={() => openEditor(w)}>
-                        Sửa
-                      </button>
-                      <button className="act-btn act-del" onClick={() => remove(w)}>
-                        Xoá
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
-          </tbody>
-        </table>
+        <BlockStates
+          state={state}
+          error={error}
+          isEmpty={visible.length === 0}
+          emptyIcon={<AdminIcon name="workshop" size={24} />}
+          emptyTitle={filter || search ? 'Không có buổi nào' : 'Chưa có workshop'}
+          emptyHint={
+            filter || search
+              ? 'Thử bỏ bộ lọc hoặc đổi từ khoá.'
+              : 'Bấm “Tạo workshop” để mở buổi đầu tiên.'
+          }
+          onRetry={load}
+        />
+        {state === 'ready' && visible.length > 0 && (
+          <ul className="wsc-list">
+            {visible.map((w) => (
+              <li key={w.id}>
+                <WorkshopCard
+                  w={w}
+                  onDetail={() => openRegistrations(w)}
+                  onEdit={() => openEditor(w)}
+                  onRemove={() => remove(w)}
+                />
+              </li>
+            ))}
+          </ul>
+        )}
 
         <Pagination page={page} pages={pages} total={total} unit="buổi" onChange={setPage} />
       </Panel>
@@ -794,29 +965,33 @@ export default function Workshops() {
             <tr>
               <th>Địa điểm</th>
               <th style={{ textAlign: 'right' }}>Số buổi</th>
-              <th style={{ textAlign: 'right' }}>Lượt đăng ký</th>
+              <th style={{ textAlign: 'right' }}>Bé đăng ký / chỗ</th>
+              <th style={{ textAlign: 'right' }}>Bé đã tham gia</th>
+              <th style={{ textAlign: 'right' }}>Doanh thu</th>
             </tr>
           </thead>
           <tbody>
             <TableStates
-              state={state}
-              error={error}
+              state={statsError ? 'error' : stats ? 'ready' : 'loading'}
+              error={statsError}
               isEmpty={(stats?.byLocation.length ?? 0) === 0}
-              columns={3}
+              columns={5}
               emptyIcon={<AdminIcon name="pin" size={24} />}
               emptyTitle="Chưa có dữ liệu"
-              onRetry={load}
+              onRetry={loadStats}
             />
-            {state === 'ready' &&
-              stats?.byLocation.map((row) => (
-                <tr key={row.location}>
-                  <td className="ad-cell-main">{row.location}</td>
-                  <td className="ad-num">{row.workshopCount}</td>
-                  <td className="ad-num" style={{ color: 'var(--orange)' }}>
-                    {row.totalRegistrations}
-                  </td>
-                </tr>
-              ))}
+            {stats?.byLocation.map((row) => (
+              <tr key={row.location}>
+                <td className="ad-cell-main">{row.location}</td>
+                <td className="ad-num">{row.workshopCount}</td>
+                <td className="ad-num">
+                  {row.totalRegistrations}
+                  {row.totalCapacity ? <span className="ad-cell-sub"> / {row.totalCapacity}</span> : null}
+                </td>
+                <td className="ad-num">{row.attendedSeats ?? 0}</td>
+                <td className="ad-num" style={{ color: 'var(--orange)' }}>{money(row.paidAmount || 0)}</td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </Panel>
@@ -1092,16 +1267,86 @@ export default function Workshops() {
 
       {viewing && (
         <Modal
-          title="Danh sách đăng ký"
-          subtitle={`${viewing.title} · ${viewing.registrations}/${viewing.capacity} chỗ`}
+          title={viewing.title}
+          subtitle={`${formatWorkshopWhen(viewing)} · ${caseOf(viewing).label}`}
           width={940}
           onClose={() => setViewing(null)}
           footer={
-            <button className="btn btn-ghost" onClick={() => setViewing(null)}>
-              Đóng
-            </button>
+            <>
+              <button className="btn btn-ghost" onClick={() => { const w = viewing; setViewing(null); openEditor(w); }}>
+                Sửa buổi này
+              </button>
+              <button className="btn btn-ghost" onClick={() => setViewing(null)}>
+                Đóng
+              </button>
+            </>
           }
         >
+          {/* The session itself first, so the list below has its context. */}
+          <div className="wsd-head">
+            <div className="wsd-cover">
+              {viewing.imageUrl ? <img src={viewing.imageUrl} alt="" /> : <AdminIcon name="workshop" size={24} />}
+            </div>
+            <div className="wsd-info">
+              <div className="wsc-pills">
+                <Pill tone={caseOf(viewing).tone}>{caseOf(viewing).label}</Pill>
+                {viewing.needsStaff && <Pill tone="amber">Chưa có người trực</Pill>}
+              </div>
+              <p><AdminIcon name="calendar" size={14} /> {formatWorkshopWhen(viewing)}{lengthOf(viewing) ? ` (${lengthOf(viewing)})` : ''} · {fromNow(viewing.dateTime)}</p>
+              <p><AdminIcon name="pin" size={14} /> {formatWorkshopLocation(viewing)}</p>
+              <p><AdminIcon name="user" size={14} /> {viewing.ageRange || 'Mọi độ tuổi'} · {viewing.price > 0 ? `${money(viewing.price)}/bé` : 'Miễn phí'} · {viewing.capacity} chỗ</p>
+              <p>
+                <AdminIcon name="users" size={14} /> Người trực:{' '}
+                {viewing.staff?.length ? viewing.staff.map((s) => s.name).join(', ') : 'chưa giao cho ai'}
+              </p>
+              {viewing.description && <p className="wsd-desc">{viewing.description}</p>}
+            </div>
+          </div>
+
+          <div className="wsd-tiles">
+            <div>
+              <span>Đăng ký</span>
+              <b>{viewing.registrations}/{viewing.capacity} bé</b>
+              <em>{viewing.families || 0} gia đình{viewing.cancelledFamilies ? ` · ${viewing.cancelledFamilies} huỷ` : ''}</em>
+            </div>
+            <div>
+              <span>Thanh toán</span>
+              <b>{viewing.paidSeats || 0} bé đã trả</b>
+              <em>
+                {viewing.onlineSeats || 0} chuyển khoản · {viewing.onsiteSeats || 0} trả tại lớp
+                {viewing.freeSeats ? ` · ${viewing.freeSeats} miễn phí` : ''}
+              </em>
+            </div>
+            <div>
+              <span>{viewingEnded || viewing.started ? 'Có mặt' : 'Còn trống'}</span>
+              <b>
+                {viewingEnded || viewing.started
+                  ? `${viewing.attendedSeats || 0}/${viewing.registrations} bé`
+                  : `${Math.max(0, viewing.capacity - viewing.registrations)} chỗ`}
+              </b>
+              <em>
+                {viewingEnded
+                  ? `${Math.max(0, viewing.registrations - (viewing.attendedSeats || 0))} bé vắng`
+                  : `${viewing.checkedInFamilies || 0} gia đình đã điểm danh`}
+              </em>
+            </div>
+            <div>
+              <span>Doanh thu</span>
+              <b>{money(viewing.paidAmount || 0)}</b>
+              <em>{viewing.unpaidAmount ? `chờ thu ${money(viewing.unpaidAmount)}` : 'Không còn khoản chờ thu'}</em>
+            </div>
+            {viewing.rating && (
+              <div>
+                <span>Đánh giá</span>
+                <b>{viewing.rating.average.toLocaleString('vi-VN', { minimumFractionDigits: 1 })}/5</b>
+                <em>
+                  <Link to={`/admin/reviews?type=workshop&workshopId=${viewing.id}`}>{viewing.rating.count} phụ huynh đánh giá</Link>
+                </em>
+              </div>
+            )}
+          </div>
+
+          <h3 className="wsd-section">Danh sách đăng ký</h3>
           <BlockStates
             state={regState}
             error={regError}
@@ -1135,6 +1380,9 @@ export default function Workshops() {
                     {r.guestName || r.user?.name || 'Khách vãng lai'}
                   </span>
                   <Pill tone={bookingState(r).tone}>{bookingState(r).label}</Pill>
+                  {attendanceOf(r, viewingEnded) && (
+                    <Pill tone={attendanceOf(r, viewingEnded)!.tone}>{attendanceOf(r, viewingEnded)!.label}</Pill>
+                  )}
                   {r.paymentMethod === 'onsite' && !r.paidAt && r.status !== 'cancelled' && (
                     <span className="ws-reg-onsite">trả tại buổi học</span>
                   )}
@@ -1193,8 +1441,11 @@ export default function Workshops() {
                   {r.amount > 0 && (
                     <span>
                       <AdminIcon name="sales" size={14} /> {r.amount.toLocaleString('vi-VN')}đ
+                      {' · '}
+                      {r.paymentMethod === 'online' ? 'chuyển khoản' : 'tại lớp'}
                     </span>
                   )}
+                  {r.amount === 0 && r.status !== 'cancelled' && <span>Suất miễn phí</span>}
                   <span className="ws-reg-when">
                     {new Date(r.createdAt).toLocaleString('vi-VN', {
                       day: '2-digit',

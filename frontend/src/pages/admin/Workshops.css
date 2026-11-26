@@ -1,0 +1,139 @@
+/* Workshop: one card per session — when, which case it is in, and the four
+   numbers that say how it is going. */
+
+.wsc-list { margin: 0; padding: 0; list-style: none }
+.wsc-list > li + li { border-top: 1px solid var(--border-c) }
+
+.wsc {
+  display: grid;
+  grid-template-columns: 64px 132px minmax(0, 1fr) minmax(0, 1.25fr);
+  grid-template-areas:
+    "date cover main facts"
+    "date cover foot foot";
+  gap: 10px 16px;
+  padding: 16px 18px;
+  border-left: 3px solid transparent;
+}
+.wsc.is-open { border-left-color: #22A55B }
+.wsc.is-full { border-left-color: #EA8A2E }
+.wsc.is-empty { border-left-color: #E5B53A }
+.wsc.is-running { border-left-color: #3B82F6; background: #F5F9FF }
+.wsc.is-ended { border-left-color: #A8A29E }
+.wsc.is-cancelled { border-left-color: #E11D48; background: #FFFAFA }
+.wsc.is-cancelled .wsc-title, .wsc.is-cancelled .wsc-cover img { opacity: .6 }
+.wsc.is-draft, .wsc.is-draft-past { border-left-color: #D6D3D1; background: #FCFBF8 }
+
+.wsc-date {
+  grid-area: date; align-self: start; display: grid; justify-items: center; gap: 1px; padding: 8px 0 7px;
+  border-radius: 12px; background: var(--cream-2); color: var(--ink-3); font-size: .7rem; font-weight: 700;
+}
+.wsc-date b { font-family: var(--font-h); font-size: 1.5rem; line-height: 1.05; color: var(--ink) }
+.wsc.is-running .wsc-date { background: #DBEAFE; color: #1D4ED8 }
+.wsc.is-open .wsc-date { background: #DCFCE7; color: #15803D }
+
+.wsc-cover {
+  grid-area: cover; align-self: start; display: grid; place-items: center; width: 132px; aspect-ratio: 4 / 3;
+  border-radius: 12px; overflow: hidden; background: var(--cream-2); color: var(--ink-4);
+}
+.wsc-cover img { width: 100%; height: 100%; object-fit: cover }
+
+.wsc-main { grid-area: main; min-width: 0 }
+.wsc-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px }
+.wsc-title { margin: 0 0 6px; font-family: var(--font-h); font-size: 1rem; font-weight: 800; color: var(--ink); overflow-wrap: anywhere }
+.wsc-when, .wsc-where {
+  display: flex; align-items: flex-start; gap: 6px; margin: 0 0 3px; font-size: .82rem; color: var(--ink-2); line-height: 1.45;
+}
+.wsc-when svg, .wsc-where svg { flex: none; margin-top: 2px; color: var(--ink-4) }
+.wsc-when em { font-style: normal; color: var(--ink-4) }
+.wsc-rel { font-weight: 700 }
+.wsc.is-open .wsc-rel, .wsc.is-full .wsc-rel { color: #15803D }
+.wsc-where { color: var(--ink-3) }
+.wsc-tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 0 }
+.wsc-tags span {
+  padding: 2px 8px; border-radius: 99px; background: var(--cream-2); color: var(--ink-3); font-size: .72rem; font-weight: 700;
+}
+
+.wsc-facts {
+  grid-area: facts; align-self: start; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0;
+}
+.wsc-facts > div {
+  display: grid; gap: 3px; align-content: start; min-width: 0; padding: 9px 11px; border-radius: 10px;
+  border: 1px solid var(--border-c); background: var(--surface);
+}
+.wsc-facts dt { font-size: .68rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-4) }
+.wsc-facts dd { margin: 0; font-size: .84rem; color: var(--ink-3) }
+.wsc-facts dd b { font-family: var(--font-h); font-size: 1.15rem; color: var(--ink); font-variant-numeric: tabular-nums }
+.wsc-facts .wsc-money { font-family: var(--font-h); font-size: 1.05rem; font-weight: 800; color: #B45309 }
+.wsc-sub { font-size: .72rem; color: var(--ink-4); line-height: 1.35 }
+
+.wsc-foot { grid-area: foot; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; min-width: 0 }
+.wsc-note { font-size: .8rem; font-weight: 700; color: var(--ink-3) }
+.wsc.is-full .wsc-note { color: #C2410C }
+.wsc.is-empty .wsc-note { color: #B45309 }
+.wsc-foot .ws-row-rating { margin: 0 }
+.wsc-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto }
+.wsc-actions .act-btn { min-height: 40px; white-space: nowrap }
+
+/* iPad portrait and small laptops: numbers go under the text. */
+@media (max-width: 1180px) {
+  .wsc {
+    grid-template-columns: 58px 112px minmax(0, 1fr);
+    grid-template-areas:
+      "date cover main"
+      "facts facts facts"
+      "foot foot foot";
+  }
+  .wsc-cover { width: 112px }
+  .wsc-facts { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+}
+@media (max-width: 760px) {
+  .wsc-facts { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+/* Phones: the date and the cover share a row, the text runs full width. */
+@media (max-width: 560px) {
+  .wsc {
+    grid-template-columns: 52px minmax(0, 1fr);
+    grid-template-areas:
+      "date cover"
+      "main main"
+      "facts facts"
+      "foot foot";
+    padding: 14px;
+  }
+  .wsc-cover { width: 100%; max-width: 220px; aspect-ratio: 16 / 9 }
+  .wsc-actions { margin-left: 0; width: 100% }
+  .wsc-actions .act-btn { flex: 1 }
+}
+
+/* ── The session's detail dialog ─────────────────────────────────────── */
+.wsd-head { display: flex; gap: 16px; margin-bottom: 14px }
+.wsd-cover {
+  flex: none; display: grid; place-items: center; width: 180px; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden;
+  background: var(--cream-2); color: var(--ink-4);
+}
+.wsd-cover img { width: 100%; height: 100%; object-fit: cover }
+.wsd-info { min-width: 0 }
+.wsd-info p { display: flex; align-items: flex-start; gap: 6px; margin: 0 0 4px; font-size: .84rem; color: var(--ink-2); line-height: 1.45 }
+.wsd-info p svg { flex: none; margin-top: 2px; color: var(--ink-4) }
+.wsd-info .wsd-desc { display: block; margin-top: 8px; color: var(--ink-3) }
+
+.wsd-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 16px }
+.wsd-tiles > div { display: grid; gap: 2px; padding: 10px 12px; border-radius: 10px; background: var(--cream-2) }
+.wsd-tiles span { font-size: .68rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-4) }
+.wsd-tiles b { font-family: var(--font-h); font-size: 1.05rem; color: var(--ink) }
+.wsd-tiles em { font-style: normal; font-size: .74rem; color: var(--ink-4) }
+.wsd-tiles a { color: var(--primary-600, #15803D); font-weight: 700 }
+.wsd-section { margin: 0 0 4px; font-size: .74rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-4) }
+
+@media (max-width: 640px) {
+  .wsd-head { flex-direction: column }
+  .wsd-cover { width: 100% ; aspect-ratio: 16 / 9 }
+  .wsd-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+
+/* The revenue tile: the full amount, or a short one on a phone. */
+.wsk-short { display: none }
+@media (max-width: 640px) {
+  .wsk-full { display: none }
+  .wsk-short { display: inline }
+}

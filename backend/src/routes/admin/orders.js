@@ -1,4 +1,5 @@
 import { allowedOrderTransitions, orderNeedsShipping } from '../../services/order-policy.js';
+import { Prisma } from '@prisma/client';
 import { z } from 'zod';
 import { AppError } from '../../utils/errors.js';
 import { requireEmployee, requireStaff, requireAdmin, requireCsrf } from '../../middleware/rbac.js';
@@ -15,15 +16,32 @@ const updateStatusSchema = z.object({
   trackingCode: noHtml('Mã vận đơn').and(z.string().trim().max(60)).optional().nullable(),
 });
 
+/**
+ * The two businesses the order list carries, told apart by what was bought:
+ * a VIP plan is a membership, everything else (kits, books) is the web shop.
+ * A basket holding both belongs to both lists, the same way the summary below
+ * splits its money by item.
+ */
+function kindFilter(kind) {
+  if (kind === 'vip') return { items: { some: { product: { category: 'membership' } } } };
+  if (kind === 'shop') return { items: { some: { product: { category: { not: 'membership' } } } } };
+  return null;
+}
+
+/** Money that came in: paid, not cancelled, and not a VIP plan an admin gave away. */
+const COUNTS_AS_SALE = Prisma.sql`o."paidAt" IS NOT NULL AND o.status <> 'cancelled' AND o.note IS DISTINCT FROM 'admin.grant_vip'`;
+
 export default async function adminOrderRoutes(fastify) {
   // GET /api/v1/admin/orders
   fastify.get('/orders', { preHandler: [requireStaff] }, async (req) => {
     await settleArrived(fastify.prisma);
-    const { status, search, payment, sort, page = '1', limit = '10' } = req.query;
+    const { status, search, payment, sort, kind, page = '1', limit = '10' } = req.query;
     const pageNum = Math.max(1, parseInt(page, 10));
     const pageSize = Math.min(100, Math.max(1, parseInt(limit, 10)));
 
     const where = {};
+    const byKind = kindFilter(kind);
+    if (byKind) Object.assign(where, byKind);
     if (status) where.status = status;
     if (payment === 'unpaid') {
       where.paidAt = null;
@@ -47,7 +65,7 @@ export default async function adminOrderRoutes(fastify) {
         include: {
           user: { select: { id: true, email: true, name: true } },
           items: {
-            include: { product: { select: { id: true, name: true, category: true, images: true } } },
+            include: { product: { select: { id: true, name: true, category: true, images: true, membershipDays: true } } },
           },
         },
         // 'oldest' for a work queue: first come, first sent.
@@ -71,10 +89,14 @@ export default async function adminOrderRoutes(fastify) {
 
   // GET /api/v1/admin/orders/counts — how many orders sit in each status, so the
   // filter tabs can show the size of each queue without one request per tab.
-  fastify.get('/orders/counts', { preHandler: [requireStaff] }, async () => {
+  // ?kind=shop|vip narrows the queues to one list; `summary` always carries
+  // both lists, so the page can show the shop and the VIP plans side by side.
+  fastify.get('/orders/counts', { preHandler: [requireStaff] }, async (req) => {
     await settleArrived(fastify.prisma);
+    const scope = kindFilter(req.query.kind) || {};
     const rows = await fastify.prisma.order.groupBy({
       by: ['status'],
+      where: scope,
       _count: { _all: true },
     });
     const counts = { pending: 0, processing: 0, shipped: 0, delivered: 0, cancelled: 0 };
@@ -87,11 +109,41 @@ export default async function adminOrderRoutes(fastify) {
     // in, and today's orders (Vietnam's day, not the server's).
     const offsetMs = 7 * 3_600_000;
     const dayStart = new Date(Math.floor((Date.now() + offsetMs) / 86_400_000) * 86_400_000 - offsetMs);
-    const [unpaid, today] = await Promise.all([
-      fastify.prisma.order.count({ where: { paidAt: null, status: { not: 'cancelled' } } }),
-      fastify.prisma.order.count({ where: { createdAt: { gte: dayStart } } }),
+    // Revenue is the admin's figure, as on the sales report; staff working the
+    // queue get the counts only.
+    const isAdmin = req.user?.role === 'admin';
+    const [unpaid, today, split] = await Promise.all([
+      fastify.prisma.order.count({ where: { ...scope, paidAt: null, status: { not: 'cancelled' } } }),
+      fastify.prisma.order.count({ where: { ...scope, createdAt: { gte: dayStart } } }),
+      // Per item, so a basket holding a kit and a plan puts each one's money
+      // in its own list. Same rule as the sales report: paid, not cancelled,
+      // and a VIP plan an admin gave away is not a sale.
+      !isAdmin ? Promise.resolve(null) : fastify.prisma.$queryRaw`
+        SELECT
+          (p.category = 'membership') AS "vip",
+          COUNT(DISTINCT o.id)::int AS "orders",
+          COUNT(DISTINCT o.id) FILTER (WHERE ${COUNTS_AS_SALE})::int AS "paidOrders",
+          COALESCE(SUM(oi.qty::numeric * oi."unitPrice") FILTER (WHERE ${COUNTS_AS_SALE}), 0)::double precision AS "revenue",
+          COALESCE(SUM(oi.qty) FILTER (WHERE ${COUNTS_AS_SALE}), 0)::int AS "units",
+          COUNT(DISTINCT o.id) FILTER (WHERE o."paidAt" IS NULL AND o.status <> 'cancelled')::int AS "unpaid",
+          COUNT(DISTINCT o.id) FILTER (WHERE o.status = 'cancelled')::int AS "cancelled",
+          COUNT(DISTINCT o.id) FILTER (WHERE o.note = 'admin.grant_vip')::int AS "gifted",
+          COUNT(DISTINCT o."userId") FILTER (WHERE ${COUNTS_AS_SALE})::int AS "buyers"
+        FROM "Order" o
+        JOIN "OrderItem" oi ON oi."orderId" = o.id
+        JOIN "Product" p ON p.id = oi."productId"
+        GROUP BY 1
+      `,
     ]);
-    return { counts, total, unpaid, today };
+    if (!split) return { counts, total, unpaid, today };
+    const empty = { orders: 0, paidOrders: 0, revenue: 0, units: 0, unpaid: 0, cancelled: 0, gifted: 0, buyers: 0 };
+    const pick = (vip) => {
+      const row = split.find((r) => Boolean(r.vip) === vip);
+      if (!row) return { ...empty };
+      const { vip: _vip, ...rest } = row;
+      return rest;
+    };
+    return { counts, total, unpaid, today, summary: { shop: pick(false), vip: pick(true) } };
   });
 
   // PATCH /api/v1/admin/orders/:id/status

@@ -99,6 +99,17 @@ export interface AdminReview {
   customer: { id: string; name: string; email: string } | null;
   product?: { id: number; name: string; image: string | null } | null;
   orderId?: string | null;
+  /** The delivered order behind a product review, and its line for this product. */
+  order?: {
+    id: string;
+    createdAt: string;
+    paidAt: string | null;
+    deliveredAt: string | null;
+    total: number;
+    qty: number | null;
+    unitPrice: number | null;
+    variant: string | null;
+  } | null;
   workshop?: {
     id: string;
     title: string;

@@ -303,6 +303,8 @@ export const API = {
     /** Every review, with who wrote it; answer and moderate. */
     reviews: {
       list(params = {})         { return _fetch('/admin/reviews?' + new URLSearchParams(params)); },
+      /** Delivered shop orders that came back with a review, overall and per product. */
+      coverage(params = {})     { return _fetch('/admin/reviews/coverage?' + new URLSearchParams(params)); },
       reply(id, reply)          { return _fetch(`/admin/reviews/${id}/reply`, { method: 'PATCH', body: JSON.stringify({ reply }) }); },
       setStatus(id, status, reason = undefined) {
         return _fetch(`/admin/reviews/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status, reason }) });
@@ -351,7 +353,7 @@ export const API = {
     },
     orders: {
       list(params = {})        { return _fetch('/admin/orders?' + new URLSearchParams(params)); },
-      counts()                 { return _fetch('/admin/orders/counts'); },
+      counts(params = {})      { return _fetch('/admin/orders/counts?' + new URLSearchParams(params)); },
       markPaid(id)             { return _fetch(`/admin/orders/${id}/mark-paid`, { method: 'POST' }); },
       updateStatus(id, status, parcel = {}) { return _fetch(`/admin/orders/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status, ...parcel }) }); },
     },

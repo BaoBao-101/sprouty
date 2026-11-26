@@ -6,9 +6,50 @@ import { auditLog } from '../../services/audit.js';
 import { createAsset } from '../../services/storage/index.js';
 import { readPaging, paged, searchOr } from './paging.js';
 
+/**
+ * Who booked, who paid and who turned up, in children rather than rows (one
+ * booking can carry several). Cancelled bookings are counted apart: they free
+ * their seats but are still part of the session's story.
+ */
+function bookingFacts(registrations) {
+  const live = registrations.filter((r) => r.status !== 'cancelled');
+  const sum = (rows, f) => rows.reduce((n, r) => n + f(r), 0);
+  const checkedIn = live.filter((r) => r.checkedInAt);
+  return {
+    families: live.length,
+    paidSeats: sum(live, (r) => (r.paidAt ? r.childCount : 0)),
+    paidAmount: sum(live, (r) => (r.paidAt ? r.amount : 0)),
+    // Still owed: a booking with a price and no money yet (usually "trả tại lớp").
+    unpaidSeats: sum(live, (r) => (!r.paidAt && r.amount > 0 ? r.childCount : 0)),
+    unpaidAmount: sum(live, (r) => (!r.paidAt && r.amount > 0 ? r.amount : 0)),
+    // A seat that costs nothing: a free session, or a "mua 3 tặng 1" reward.
+    freeSeats: sum(live, (r) => (r.amount === 0 ? r.childCount : 0)),
+    // How the paying seats pay; a free seat is counted above, not here.
+    onlineSeats: sum(live, (r) => (r.amount > 0 && r.paymentMethod === 'online' ? r.childCount : 0)),
+    onsiteSeats: sum(live, (r) => (r.amount > 0 && r.paymentMethod === 'onsite' ? r.childCount : 0)),
+    checkedInFamilies: checkedIn.length,
+    attendedSeats: sum(checkedIn, (r) => r.attendedCount ?? r.childCount),
+    cancelledFamilies: registrations.length - live.length,
+    cancelledSeats: sum(registrations.filter((r) => r.status === 'cancelled'), (r) => r.childCount),
+  };
+}
+
+/** What the session list needs from each booking. */
+const BOOKING_SELECT = {
+  status: true,
+  childCount: true,
+  paidAt: true,
+  amount: true,
+  paymentMethod: true,
+  checkedInAt: true,
+  attendedCount: true,
+};
+
 /** Seats, money and whether it has happened yet — the shape the table reads. */
 function enrichWorkshop(w, now) {
-  const taken = w.registrations.reduce((sum, r) => sum + r.childCount, 0);
+  const facts = bookingFacts(w.registrations);
+  const live = w.registrations.filter((r) => r.status !== 'cancelled');
+  const taken = live.reduce((sum, r) => sum + r.childCount, 0);
   return {
     id: w.id,
     title: w.title,
@@ -23,11 +64,10 @@ function enrichWorkshop(w, now) {
     price: w.price,
     status: w.status,
     registrations: taken,
-    bookingCount: w.registrations.length,
-    // Seats actually paid for, and money in the bank for this session — an
-    // onsite booking is only a promise until someone turns up.
-    paidSeats: w.registrations.reduce((sum, r) => sum + (r.paidAt ? r.childCount : 0), 0),
-    paidAmount: w.registrations.reduce((sum, r) => sum + (r.paidAt ? r.amount : 0), 0),
+    bookingCount: live.length,
+    // Seats actually paid for, money in the bank, and who came — an onsite
+    // booking is only a promise until someone turns up.
+    ...facts,
     pctFull: w.capacity > 0 ? Math.round((taken / w.capacity) * 100) : 0,
     // Measured against the end time where one is known, matching the public
     // route — otherwise a session in progress reads as "đã diễn ra" here
@@ -240,15 +280,15 @@ export default async function adminWorkshopRoutes(fastify) {
       fastify.prisma.workshop.findMany({
         where,
         include: {
-          // Seats, not rows: one booking can carry several children.
-          registrations: {
-            where: { status: { not: 'cancelled' } },
-            select: { childCount: true, paidAt: true, amount: true },
-          },
+          // Seats, not rows: one booking can carry several children. The
+          // cancelled ones come too, counted apart by bookingFacts.
+          registrations: { select: BOOKING_SELECT },
           staff: STAFF_INCLUDE,
         },
-        // Creation order is independent of the date the session takes place.
-        orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+        // By the day it happens, not the order sessions were typed in: coming
+        // up soonest first, past ones most recent first, and everything with
+        // the latest date on top.
+        orderBy: [{ dateTime: ['upcoming', 'unstaffed'].includes(req.query.when) ? 'asc' : 'desc' }, { id: 'desc' }],
         skip: paging.skip,
         take: paging.take,
       }),
@@ -308,49 +348,69 @@ export default async function adminWorkshopRoutes(fastify) {
   });
 
   fastify.get('/workshops/stats', { preHandler: [requireAdmin] }, async () => {
-    const [workshops, byLocation, totals] = await Promise.all([
+    const [workshops, scores] = await Promise.all([
       fastify.prisma.workshop.findMany({
         orderBy: { dateTime: 'asc' },
         include: {
-          // Seats, not rows — a parent can book several children on one row.
-          registrations: {
-            where: { status: { not: 'cancelled' } },
-            select: { childCount: true, paidAt: true, amount: true },
-          },
+          registrations: { select: BOOKING_SELECT },
           staff: STAFF_INCLUDE,
         },
       }),
-
-      fastify.prisma.$queryRaw`
-        SELECT
-          w.location AS "location",
-          COUNT(DISTINCT w.id)::int AS "workshopCount",
-          COALESCE(SUM(w.capacity), 0)::int AS "totalCapacity",
-          COUNT(r.id)::int AS "totalRegistrations"
-        FROM "Workshop" w
-        LEFT JOIN "WorkshopRegistration" r ON r."workshopId" = w.id
-        GROUP BY w.location
-        ORDER BY "totalRegistrations" DESC, w.location ASC
-      `,
-
-      fastify.prisma.$queryRaw`
-        SELECT
-          COUNT(DISTINCT w.id)::int AS "workshopCount",
-          COALESCE(SUM(w.capacity), 0)::int AS "totalCapacity",
-          COUNT(r.id)::int AS "totalRegistrations"
-        FROM "Workshop" w
-        LEFT JOIN "WorkshopRegistration" r ON r."workshopId" = w.id
-      `,
+      fastify.prisma.workshopReview.aggregate({
+        where: { status: 'published' },
+        _avg: { rating: true },
+        _count: { _all: true },
+      }),
     ]);
 
     const now = new Date();
     const enrichedWorkshops = workshops.map((w) => enrichWorkshop(w, now));
 
-    return {
-      workshops: enrichedWorkshops,
-      byLocation,
-      totals: totals[0] || { workshopCount: 0, totalCapacity: 0, totalRegistrations: 0 },
+    // Totals over the sessions that are really on — a cancelled one or a draft
+    // has seats nobody can book, and counting them made the programme look
+    // emptier than it is. Seats are children, cancelled bookings left out:
+    // these used to count booking rows, cancelled ones included, so a parent
+    // bringing two children counted once and a cancellation still counted.
+    const live = enrichedWorkshops.filter((w) => w.status === 'published');
+    const past = live.filter((w) => !w.upcoming);
+    const sum = (rows, f) => rows.reduce((n, w) => n + f(w), 0);
+    const pastBooked = sum(past, (w) => w.registrations);
+    const totals = {
+      workshopCount: enrichedWorkshops.length,
+      liveCount: live.length,
+      upcomingCount: live.filter((w) => w.upcoming).length,
+      pastCount: past.length,
+      cancelledCount: enrichedWorkshops.filter((w) => w.status === 'cancelled').length,
+      draftCount: enrichedWorkshops.filter((w) => w.status === 'draft').length,
+      totalCapacity: sum(live, (w) => w.capacity),
+      totalRegistrations: sum(live, (w) => w.registrations),
+      totalFamilies: sum(live, (w) => w.families),
+      attendedSeats: sum(past, (w) => w.attendedSeats),
+      pastBookedSeats: pastBooked,
+      attendanceRate: pastBooked ? Math.round((sum(past, (w) => w.attendedSeats) / pastBooked) * 100) : 0,
+      paidAmount: sum(enrichedWorkshops, (w) => w.paidAmount),
+      unpaidAmount: sum(live, (w) => w.unpaidAmount),
+      rating: scores._count._all
+        ? { average: Math.round(scores._avg.rating * 10) / 10, count: scores._count._all }
+        : null,
     };
+
+    // Per venue, in children too, so it agrees with the tiles above it.
+    const venues = new Map();
+    for (const w of live) {
+      const row = venues.get(w.location) || { location: w.location, workshopCount: 0, totalCapacity: 0, totalRegistrations: 0, attendedSeats: 0, paidAmount: 0 };
+      row.workshopCount += 1;
+      row.totalCapacity += w.capacity;
+      row.totalRegistrations += w.registrations;
+      row.attendedSeats += w.attendedSeats;
+      row.paidAmount += w.paidAmount;
+      venues.set(w.location, row);
+    }
+    const byLocation = [...venues.values()].sort(
+      (a, b) => b.totalRegistrations - a.totalRegistrations || a.location.localeCompare(b.location),
+    );
+
+    return { workshops: enrichedWorkshops, byLocation, totals };
   });
 
   // GET /api/v1/admin/workshops/:id/registrations — who is coming, so staff can

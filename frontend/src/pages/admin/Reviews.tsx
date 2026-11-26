@@ -45,7 +45,7 @@ type Template = { when: (r: number) => boolean; label: string; text: string };
 
 /** What changes between the two tabs. Replies start from a template and are edited before sending. */
 const KINDS: Record<Kind, {
-  api: typeof API.admin.reviews;
+  api: Pick<typeof API.admin.reviews, 'list' | 'reply' | 'setStatus'>;
   tab: string;
   subtitle: string;
   search: string;
@@ -109,6 +109,128 @@ const KINDS: Record<Kind, {
 };
 
 const short = (id: string) => id.slice(-8).toUpperCase();
+const vnd = (n: number) => `${(n || 0).toLocaleString('vi-VN')}đ`;
+
+interface CoverageProduct {
+  id: number;
+  name: string;
+  image: string | null;
+  category: string;
+  orders: number;
+  units: number;
+  reviews: number;
+  average: number;
+  /** How many reviews gave 1..5 stars. */
+  stars: number[];
+}
+interface Coverage {
+  orders: { delivered: number; reviewed: number };
+  products: CoverageProduct[];
+}
+
+/**
+ * Which delivered orders came back with a review, overall and per product:
+ * the proof that every score on the shop comes from a real purchase. A
+ * product's row narrows the list below to its reviews.
+ */
+function ReviewCoverage({ productId, onPick }: { productId: string; onPick: (id: string) => void }) {
+  const [data, setData] = useState<Coverage | null>(null);
+  const [failed, setFailed] = useState(false);
+  // Orders placed between these days (inclusive); empty means all time.
+  const [from, setFrom] = useState('');
+  const [to, setTo] = useState('');
+  useEffect(() => {
+    const params: Record<string, string> = {};
+    if (from) params.from = from;
+    if (to) params.to = to;
+    API.admin.reviews.coverage(params).then((d: Coverage) => { setData(d); setFailed(false); }).catch(() => setFailed(true));
+  }, [from, to]);
+  if (failed || !data) return null;
+
+  const { delivered, reviewed } = data.orders;
+  const pct = delivered ? Math.round((reviewed / delivered) * 100) : 0;
+  return (
+    <Panel title="Đơn đã giao & đánh giá" flush>
+      <div className="arv-cover-head">
+        <div className="arv-cover-span" role="group" aria-label="Khoảng ngày đặt hàng">
+          <label>
+            <span>Đặt từ</span>
+            <input className="form-input" type="date" value={from} max={to || undefined} onChange={(e) => setFrom(e.target.value)} />
+          </label>
+          <label>
+            <span>đến</span>
+            <input className="form-input" type="date" value={to} min={from || undefined} onChange={(e) => setTo(e.target.value)} />
+          </label>
+          {(from || to) && (
+            <button type="button" className="btn btn-ghost btn-sm" onClick={() => { setFrom(''); setTo(''); }}>
+              Mọi thời gian
+            </button>
+          )}
+        </div>
+        <div>
+          <b>{reviewed}/{delivered}</b> đơn đã giao có đánh giá
+          <span className="arv-cover-pct">{pct}%</span>
+        </div>
+        <span className="arv-cover-bar" aria-hidden="true"><i style={{ width: `${pct}%` }} /></span>
+        <p className="arv-help">Chỉ khách đã nhận hàng mới đánh giá được, nên mỗi đánh giá gắn với một đơn thật. Bấm một sản phẩm để xem đánh giá của nó.</p>
+      </div>
+      {data.products.length === 0 && <p className="arv-help arv-cover-empty">Không có đơn nào đã giao trong khoảng này.</p>}
+      <div className="arv-cover-scroll" hidden={data.products.length === 0}>
+        <table className="admin-table arv-cover-table">
+          <thead>
+            <tr>
+              <th>Sản phẩm</th>
+              <th className="ad-num">Đơn đã giao</th>
+              <th className="ad-num">Đánh giá</th>
+              <th>Điểm</th>
+              <th>Phân bố sao</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.products.map((p) => {
+              const on = productId === String(p.id);
+              return (
+                <tr
+                  key={p.id}
+                  className={`ad-row-click${on ? ' is-on' : ''}`}
+                  onClick={() => onPick(on ? '' : String(p.id))}
+                  aria-selected={on}
+                >
+                  <td>
+                    <span className="arv-cover-name">
+                      <span className="arv-row-thumb">{p.image ? <img src={p.image} alt="" /> : <AdminIcon name="products" size={16} />}</span>
+                      <b>{p.name}</b>
+                    </span>
+                  </td>
+                  <td className="ad-num">{p.orders}<span className="ad-cell-sub"> · {p.units} sp</span></td>
+                  <td className="ad-num">
+                    {p.reviews}
+                    {p.reviews >= p.orders ? <span className="arv-cover-ok"> · đủ</span> : <span className="arv-cover-miss"> · thiếu {p.orders - p.reviews}</span>}
+                  </td>
+                  <td>
+                    {p.reviews ? (
+                      <span className="arv-cover-score"><Stars value={p.average} size={12} /> <b>{p.average.toLocaleString('vi-VN', { minimumFractionDigits: 1 })}</b></span>
+                    ) : '—'}
+                  </td>
+                  <td>
+                    <span className="arv-dist" title={p.stars.map((n, i) => `${i + 1}★: ${n}`).reverse().join(' · ')}>
+                      {[5, 4, 3, 2, 1].map((s) => (
+                        <span key={s} className={`arv-dist-col is-${s}`}>
+                          <i style={{ height: `${p.stars[s - 1] ? Math.max(8, (p.stars[s - 1] / p.reviews) * 100) : 0}%` }} />
+                          <em>{s}★</em>
+                        </span>
+                      ))}
+                    </span>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </Panel>
+  );
+}
 
 /** "12/10" — enough to tell two runs of the same session apart in a row. */
 const dayMonth = (iso: string) => reviewDate(iso).slice(0, 5);
@@ -196,11 +318,13 @@ function ReviewBoard({
   const [view, setView] = useState<View>('all');
   const [rating, setRating] = useState('');
   const [search, setSearch] = useState('');
+  // One product's reviews, picked from the coverage table.
+  const [productId, setProductId] = useState('');
 
   const list = usePagedList<AdminReview>(
     (params) => conf.api.list(params),
     'reviews',
-    { view, rating, search: search.trim(), workshopId },
+    { view, rating, search: search.trim(), workshopId, productId: kind === 'product' ? productId : '' },
     { errorText: 'Không tải được đánh giá.' },
   );
   const stats = list.raw?.stats;
@@ -303,6 +427,18 @@ function ReviewBoard({
         />
       </StatGrid>
 
+      {kind === 'product' && <ReviewCoverage productId={productId} onPick={setProductId} />}
+
+      {kind === 'product' && productId && (
+        <p className="arv-scope">
+          <AdminIcon name="products" size={15} />
+          <span>Chỉ đánh giá của <b>{list.items[0]?.product?.name || 'sản phẩm đã chọn'}</b></span>
+          <button type="button" className="btn btn-ghost btn-sm" onClick={() => setProductId('')}>
+            <AdminIcon name="close" size={14} /> Xem mọi sản phẩm
+          </button>
+        </p>
+      )}
+
       {workshopId && (
         <p className="arv-scope">
           <AdminIcon name="ticket" size={15} />
@@ -359,6 +495,11 @@ function ReviewBoard({
                     <span className="arv-row-who">
                       <b>{r.customer?.name || 'Khách đã xoá tài khoản'}</b>
                       <em>{reviewDate(r.createdAt)}</em>
+                      {r.order && (
+                        <em className="arv-row-order">
+                          Đơn #{short(r.order.id)} · mua {dayMonth(r.order.createdAt)}
+                        </em>
+                      )}
                     </span>
                     <span className="arv-row-flags">
                       {r.images.length > 0 && (
@@ -434,7 +575,28 @@ function ReviewBoard({
                   <div><dt>Bé tham gia</dt><dd>{open.registration ? `${open.registration.children} bé · vé #${short(open.registration.id)}` : '—'}</dd></div>
                 </>
               ) : (
-                <div><dt>Đơn hàng</dt><dd>{open.orderId ? `#${short(open.orderId)}` : '—'}</dd></div>
+                <>
+                  <div><dt>Đơn hàng</dt><dd>{open.orderId ? `#${short(open.orderId)}` : '—'}</dd></div>
+                  {open.order && (
+                    <>
+                      <div>
+                        <dt>Đã mua</dt>
+                        <dd>
+                          {open.order.qty ?? 1} × {vnd(open.order.unitPrice ?? 0)}
+                          {open.order.variant === 'smart' ? ' · bản Smart' : open.order.variant === 'standard' ? ' · bản Standard' : ''}
+                          {' · '}đơn {vnd(open.order.total)}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>Ngày mua → nhận hàng</dt>
+                        <dd>
+                          {reviewDate(open.order.createdAt)}
+                          {open.order.deliveredAt ? ` → ${reviewDate(open.order.deliveredAt)}` : ''}
+                        </dd>
+                      </div>
+                    </>
+                  )}
+                </>
               )}
             </dl>
 
