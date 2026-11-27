@@ -84,6 +84,7 @@ const ACTION_LABEL: Record<string, string> = {
   'user.revoke_vip': 'Thu hồi VIP tặng',
   'membership.checkout': 'Đặt mua gói VIP',
   'order.marked_paid': 'Ghi nhận đơn đã thanh toán',
+  'order.report_seed.backup': 'Sao lưu đơn cũ trước khi tạo dữ liệu báo cáo',
   'order.status.updated': 'Cập nhật trạng thái đơn',
   'order.shipping.updated': 'Khách đổi địa chỉ giao',
   'order.received': 'Khách xác nhận đã nhận hàng',

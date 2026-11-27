@@ -1,11 +1,14 @@
 /**
  * Data for the sales report: one month of the shop, 20/10 → 20/11/2026.
  *
+ *   - the orders already in the shop are removed, with the product reviews
+ *     written on them, so the report holds this month and nothing else;
  *   - four more products on sale (two kits, two books), so the shop sells ten;
  *   - 26 sample customers and 34 paid, delivered orders across those ten
  *     products — standard and Smart, one to three units, single and mixed
  *     baskets, repeat buyers, every carrier and every way an order arrives —
  *     plus two orders cancelled before payment;
+ *   - 20 of those customers buy VIP Garden (13 monthly, 7 yearly plans);
  *   - a review on every one of the 34 orders (one per product in the basket),
  *     from five stars to two, most answered by Sprouty;
  *   - a workshop on Saturday 14/11/2026, 15:00–17:00: 21 children booked by
@@ -13,19 +16,25 @@
  *     "mua 3 tặng 1" reward, and eight parents' reviews.
  *
  *   node scripts/seed-report-data.js            create (or re-create) it all
- *   node scripts/seed-report-data.js --undo     remove everything it created
+ *   node scripts/seed-report-data.js --undo     put the shop back as it was
  *
  * Every row it creates has an id starting with "crpt", so --undo removes
- * exactly those and nothing else; running it again first removes the last
+ * exactly those and nothing else; running it again first undoes the last
  * run, so the result is the same however often it runs. The four products
  * are found by name: --undo deletes them when no other order uses them, and
  * otherwise only takes them off sale.
  *
- * Sample customers are <name>@sprouty.local with the demo password
- * (DEMO_PASSWORD, default 123456).
+ * The orders and reviews it removes are copied first into one activity-log
+ * row ("order.report_seed.backup"), and --undo writes them back from there:
+ * same ids, same dates, VIP time and star ratings recomputed.
  *
- * Refuses to run in production, because the orders count in the sales
- * report — unless REPORT_SEED_FORCE=1 says that is wanted:
+ * Sample customers sign in with a Gmail-style address and the demo password
+ * (DEMO_PASSWORD, default 123456). The demo customers already in the database
+ * (customer accounts on @sprouty.local) move to a Gmail-style address too;
+ * --undo gives them their old one back. Nothing here sends email.
+ *
+ * Refuses to run in production, because it replaces the orders the sales
+ * report counts — unless REPORT_SEED_FORCE=1 says that is wanted:
  *
  *   REPORT_SEED_FORCE=1 node scripts/seed-report-data.js
  */
@@ -35,11 +44,12 @@ import { PrismaClient } from '@prisma/client';
 import bcrypt from 'bcryptjs';
 import { recomputeProductRating } from '../src/services/reviews.js';
 import { syncWorkshopRewards } from '../src/services/rewards.js';
+import { recomputeVipUntil } from '../src/services/membership.js';
 
 const UNDO = process.argv.includes('--undo');
 
 if (process.env.NODE_ENV === 'production' && process.env.REPORT_SEED_FORCE !== '1') {
-  console.error('Script này tạo đơn hàng mẫu cho báo cáo — không chạy trên production (REPORT_SEED_FORCE=1 để chạy có chủ đích).');
+  console.error('Script này xoá đơn hiện có và tạo đơn hàng mẫu cho báo cáo — không chạy trên production (REPORT_SEED_FORCE=1 để chạy có chủ đích).');
   process.exit(1);
 }
 
@@ -57,6 +67,9 @@ function rid(label) {
   return PREFIX + BigInt(`0x${hex}`).toString(36).slice(0, 21);
 }
 const mine = { startsWith: PREFIX };
+/** The activity-log row holding what the run removed, for --undo. */
+const BACKUP_ID = rid('backup');
+const BACKUP_ACTION = 'order.report_seed.backup';
 
 /** Vietnam wall-clock time: vn('10-20 09:12') is 20/10/2026 09:12 +07. */
 const vn = (s) => new Date(`2026-${s.slice(0, 5)}T${s.slice(6)}:00+07:00`);
@@ -148,6 +161,37 @@ const CUSTOMERS = {
 };
 const phoneOf = (key) => `09123456${String(9 + Number(key.slice(1))).padStart(2, '0')}`;
 
+/** "Nguyễn Thị Hồng Nhung" → "hongnhung.nguyen": given name, family name, no accents. */
+function nameSlug(name) {
+  const words = name
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/[đĐ]/g, 'd')
+    .toLowerCase()
+    .replace(/[^a-z\s]/g, '')
+    .split(/\s+/)
+    .filter(Boolean);
+  if (words.length < 2) return words[0] || 'khachhang';
+  const given = words.length === 2 ? words[1] : words.slice(-2).join('');
+  return `${given}.${words[0]}`;
+}
+
+/**
+ * A Gmail-style address for a sample account — the slug and two digits, as
+ * people pick them — that no other account here holds. Stable from run to
+ * run for the same slug.
+ */
+async function freeGmail(slug, taken) {
+  for (let n = 0; n < 20; n++) {
+    const email = `${slug}${80 + ((jitter(`gmail:${slug}`, 20) + n) % 20)}@gmail.com`;
+    if (taken.has(email)) continue;
+    if (await prisma.user.findUnique({ where: { email }, select: { id: true } })) continue;
+    taken.add(email);
+    return email;
+  }
+  throw new Error(`Không tìm được email trống cho ${slug}.`);
+}
+
 // ── The orders ───────────────────────────────────────────────────────────
 //
 // [when (VN), customer, [[product, qty, 'smart'?]], options]
@@ -196,6 +240,37 @@ const CANCELLED = [
   ['10-29 10:00', 'c10', [['pepper', 2]]],
   ['11-09 22:10', 'c18', [['sunflower', 1, 'smart']]],
 ];
+
+/**
+ * VIP Garden: 20 of the 26 buy a plan through the VIP checkout, most a few
+ * days after their first kit. [when (VN), customer, 'month' | 'year']
+ * Monthly plans bought in October have run out by now, as they would have.
+ */
+const VIP = [
+  ['10-21 07:50', 'c02', 'month'],
+  ['10-22 21:30', 'c01', 'year'],
+  ['10-23 09:15', 'c05', 'year'],
+  ['10-25 20:10', 'c03', 'month'],
+  ['10-26 22:05', 'c06', 'month'],
+  ['10-27 19:25', 'c08', 'year'],
+  ['10-28 12:40', 'c07', 'month'],
+  ['10-29 21:20', 'c11', 'month'],
+  ['10-30 08:55', 'c09', 'month'],
+  ['11-01 20:45', 'c13', 'month'],
+  ['11-02 10:35', 'c12', 'year'],
+  ['11-03 22:10', 'c16', 'year'],
+  ['11-04 07:30', 'c15', 'month'],
+  ['11-06 13:20', 'c19', 'month'],
+  ['11-08 20:05', 'c20', 'month'],
+  ['11-09 09:45', 'c21', 'year'],
+  ['11-12 18:50', 'c23', 'month'],
+  ['11-14 22:30', 'c24', 'year'],
+  ['11-16 08:10', 'c26', 'month'],
+  ['11-19 21:15', 'c18', 'month'],
+];
+// What the VIP checkout writes on its orders (routes/membership.js).
+const VIP_NOTE = 'vip.checkout';
+const VIP_NO_DELIVERY = 'Gói thành viên VIP Garden — tự động nâng cấp tài khoản, không giao hàng.';
 
 // One review per order and product: [stars, tags, text, days after delivery, options]
 // options: reply (default true from 3★ down, otherwise as given), anonymous.
@@ -323,6 +398,7 @@ async function undo() {
   }
   const orders = await prisma.order.deleteMany({ where: { id: mine } });
   const people = await prisma.user.deleteMany({ where: { id: mine } });
+  const restored = await restoreBackup();
 
   // The four products: gone when nothing else was sold with them.
   const removed = [];
@@ -345,20 +421,59 @@ async function undo() {
     }
   }
 
-  return { reviews: r1.count, workshopReviews: r2.count, bookings: regs.count, workshops: ws.count, orders: orders.count, users: people.count, removed, hidden };
+  return { reviews: r1.count, workshopReviews: r2.count, bookings: regs.count, workshops: ws.count, orders: orders.count, users: people.count, removed, hidden, restored };
+}
+
+/**
+ * Writes back what the last run removed: the old orders with their items, the
+ * reviews on them, and the demo customers' old addresses. Then the VIP time
+ * and star ratings those rows feed are recomputed, and the copy is dropped.
+ */
+async function restoreBackup() {
+  const row = await prisma.auditLog.findUnique({ where: { id: BACKUP_ID } });
+  if (!row) return null;
+  const { orders = [], items = [], reviews = [], renamed = [] } = row.metadata || {};
+  for (const r of renamed) {
+    await prisma.user.updateMany({ where: { id: r.id, email: r.to }, data: { email: r.from } });
+  }
+  // skipDuplicates: a row already back (a run stopped half-way) is left be.
+  if (orders.length) await prisma.order.createMany({ data: orders, skipDuplicates: true });
+  if (items.length) await prisma.orderItem.createMany({ data: items, skipDuplicates: true });
+  if (reviews.length) await prisma.productReview.createMany({ data: reviews, skipDuplicates: true });
+  for (const userId of new Set(orders.map((o) => o.userId))) await recomputeVipUntil(prisma, userId);
+  for (const productId of new Set(reviews.map((r) => r.productId))) {
+    if (await prisma.product.findUnique({ where: { id: productId }, select: { id: true } })) {
+      await recomputeProductRating(prisma, productId);
+    }
+  }
+  await prisma.auditLog.delete({ where: { id: BACKUP_ID } });
+  return { orders: orders.length, reviews: reviews.length, renamed };
 }
 
 // ── Create ───────────────────────────────────────────────────────────────
 
-async function ensureProducts() {
-  // The six kits first: a catalogue that differs from the expected one stops
-  // the run before anything is written.
+/** The six kits on sale. A catalogue that differs stops the run before anything is written. */
+async function findKits() {
   const out = {};
   for (const [key, name] of Object.entries(KITS)) {
     const found = await prisma.product.findFirst({ where: { name, category: 'kit', status: 'published' }, orderBy: { id: 'asc' } });
     if (!found) throw new Error(`Không tìm thấy sản phẩm đang bán "${name}" — catalog khác với dự kiến.`);
     out[key] = found;
   }
+  return out;
+}
+
+/** The monthly and the yearly VIP plan on sale. */
+async function findPlans() {
+  const plans = await prisma.product.findMany({ where: { category: 'membership', status: 'published' }, orderBy: { id: 'asc' } });
+  const month = plans.find((p) => p.membershipDays === 30) || plans.find((p) => /tháng/i.test(p.name));
+  const year = plans.find((p) => p.membershipDays === 365) || plans.find((p) => /năm/i.test(p.name));
+  if (!month || !year) throw new Error('Không tìm thấy đủ hai gói VIP đang bán (1 tháng và 1 năm) — kiểm tra trang Sản phẩm.');
+  return { month, year };
+}
+
+async function ensureProducts(kits) {
+  const out = { ...kits };
   const bean = out.bean;
   for (const [key, spec] of Object.entries(NEW_PRODUCTS)) {
     const fields = {
@@ -453,24 +568,109 @@ async function createOrder(i, [when, cust, lines, opts = {}], products, users, c
   });
 }
 
+/**
+ * Clears the shop for the report: every order not made here, and every
+ * product review not made here (a review stands on an order). Copies them,
+ * and the demo customers' current addresses, into one activity-log row
+ * first, so --undo can put them back.
+ */
+async function clearShop(admin, renamed) {
+  const orders = await prisma.order.findMany({ where: { NOT: { id: mine } }, orderBy: { createdAt: 'asc' } });
+  const orderIds = orders.map((o) => o.id);
+  const items = orderIds.length ? await prisma.orderItem.findMany({ where: { orderId: { in: orderIds } } }) : [];
+  const reviews = await prisma.productReview.findMany({ where: { NOT: { id: mine } }, orderBy: { createdAt: 'asc' } });
+  const buyers = [...new Set(orders.map((o) => o.userId))];
+  const vipBefore = await prisma.user.findMany({
+    where: { id: { in: buyers }, vipUntil: { gt: NOW } },
+    select: { id: true, name: true },
+  });
+
+  await prisma.auditLog.create({
+    data: {
+      id: BACKUP_ID,
+      actorUserId: admin.id,
+      action: BACKUP_ACTION,
+      targetType: 'Order',
+      targetId: 'report-seed',
+      // Dates go in as ISO strings, which is also what createMany takes back.
+      metadata: JSON.parse(JSON.stringify({
+        note: 'Bản sao các đơn và đánh giá đã xoá để tạo dữ liệu báo cáo 20/10–20/11/2026. Chạy scripts/seed-report-data.js --undo để khôi phục.',
+        orders,
+        items,
+        reviews,
+        renamed,
+      })),
+    },
+  });
+
+  if (reviews.length) await prisma.productReview.deleteMany({ where: { id: { in: reviews.map((r) => r.id) } } });
+  if (orderIds.length) await prisma.order.deleteMany({ where: { id: { in: orderIds } } });
+  for (const userId of buyers) await recomputeVipUntil(prisma, userId);
+  for (const productId of new Set(reviews.map((r) => r.productId))) await recomputeProductRating(prisma, productId);
+  for (const r of renamed) await prisma.user.update({ where: { id: r.id }, data: { email: r.to } });
+
+  const vipAfter = new Set(
+    (await prisma.user.findMany({ where: { id: { in: vipBefore.map((u) => u.id) }, vipUntil: { gt: NOW } }, select: { id: true } })).map((u) => u.id),
+  );
+  return { orders: orders.length, reviews: reviews.length, lostVip: vipBefore.filter((u) => !vipAfter.has(u.id)).map((u) => u.name) };
+}
+
+async function createVipOrder(i, [when, cust, plan], plans, users) {
+  const product = plans[plan];
+  const createdAt = vn(when);
+  // Paid by transfer at the checkout; with nothing to post, the payment
+  // closes the order (routes/orders.js, settleIfNothingToShip).
+  const paidAt = plus(createdAt, (1 + jitter(`vip:${i}`, 6)) * MIN);
+  return prisma.order.create({
+    data: {
+      id: rid(`vip:${i}`),
+      userId: users[cust].id,
+      status: 'delivered',
+      total: product.price,
+      shippingName: CUSTOMERS[cust][1],
+      shippingPhone: '',
+      shippingAddress: VIP_NO_DELIVERY,
+      note: VIP_NOTE,
+      paidAt,
+      createdAt,
+      updatedAt: paidAt,
+      items: { create: [{ productId: product.id, qty: 1, unitPrice: product.price }] },
+    },
+  });
+}
+
 async function create() {
-  const products = await ensureProducts();
+  // Everything that can stop the run is looked up before anything is written.
+  const admin = await prisma.user.findFirst({ where: { role: 'admin', status: 'active' }, orderBy: { createdAt: 'asc' } });
+  if (!admin) throw new Error('Không có tài khoản admin đang hoạt động.');
+  const kits = await findKits();
+  const plans = await findPlans();
+  const taken = new Set();
+  const emails = {};
+  for (const [key, [slug]] of Object.entries(CUSTOMERS)) emails[key] = await freeGmail(slug, taken);
+  const demo = await prisma.user.findMany({
+    where: { role: 'customer', email: { endsWith: '@sprouty.local' }, NOT: { id: mine } },
+    orderBy: { createdAt: 'asc' },
+    select: { id: true, name: true, email: true },
+  });
+  const renamed = [];
+  for (const u of demo) renamed.push({ id: u.id, name: u.name, from: u.email, to: await freeGmail(nameSlug(u.name), taken) });
+
+  const cleared = await clearShop(admin, renamed);
+  const products = await ensureProducts(kits);
 
   // People.
   const passwordHash = await bcrypt.hash(PASSWORD, 12);
   const firstOrder = {};
-  for (const [when, cust] of [...ORDERS, ...CANCELLED]) {
+  for (const [when, cust] of [...ORDERS, ...CANCELLED, ...VIP]) {
     const t = vn(when);
     if (!firstOrder[cust] || t < firstOrder[cust]) firstOrder[cust] = t;
   }
   const users = {};
-  for (const [key, [slug, name]] of Object.entries(CUSTOMERS)) {
-    const email = `${slug}@sprouty.local`;
-    const clash = await prisma.user.findUnique({ where: { email }, select: { id: true } });
-    if (clash) throw new Error(`Email ${email} đã có tài khoản khác — đổi tên trong CUSTOMERS rồi chạy lại.`);
+  for (const [key, [, name]] of Object.entries(CUSTOMERS)) {
     const joined = plus(firstOrder[key], -(20 * MIN + jitter(`join:${key}`, 3 * 24 * 60) * MIN));
     users[key] = await prisma.user.create({
-      data: { id: rid(`user:${key}`), email, name, passwordHash, role: 'customer', status: 'active', createdAt: joined },
+      data: { id: rid(`user:${key}`), email: emails[key], name, passwordHash, role: 'customer', status: 'active', createdAt: joined },
     });
   }
 
@@ -483,12 +683,20 @@ async function create() {
     ...preferred.map((e) => staff.find((s) => s.email === e)).filter(Boolean),
     ...staff.filter((s) => !preferred.includes(s.email)),
   ].slice(0, 2);
-  const admin = await prisma.user.findFirst({ where: { role: 'admin', status: 'active' }, orderBy: { createdAt: 'asc' } });
 
   // Orders and their reviews.
   const orders = [];
   for (const [i, spec] of ORDERS.entries()) orders.push(await createOrder(i, spec, products, users));
   for (const [i, spec] of CANCELLED.entries()) await createOrder(i, spec, products, users, true);
+
+  // VIP Garden, and the date each account's VIP runs until.
+  const vipOrders = [];
+  for (const [i, spec] of VIP.entries()) vipOrders.push(await createVipOrder(i, spec, plans, users));
+  let vipActive = 0;
+  for (const key of new Set(VIP.map(([, cust]) => cust))) {
+    const until = await recomputeVipUntil(prisma, users[key].id);
+    if (until && until > NOW) vipActive += 1;
+  }
 
   let reviewCount = 0;
   let replyNo = 0;
@@ -643,7 +851,18 @@ async function create() {
   }
 
   const revenue = orders.reduce((n, o) => n + o.total, 0);
-  return { products, orders: orders.length, reviews: reviewCount, revenue, seats, came, staff: onDuty.map((s) => s.name) };
+  const vip = {
+    orders: vipOrders.length,
+    month: VIP.filter(([, , plan]) => plan === 'month').length,
+    year: VIP.filter(([, , plan]) => plan === 'year').length,
+    revenue: vipOrders.reduce((n, o) => n + o.total, 0),
+    active: vipActive,
+    plans: `${plans.month.name} ${plans.month.price.toLocaleString('vi-VN')}đ, ${plans.year.name} ${plans.year.price.toLocaleString('vi-VN')}đ`,
+  };
+  return {
+    products, orders: orders.length, reviews: reviewCount, revenue, seats, came, staff: onDuty.map((s) => s.name),
+    vip, cleared, renamed, users,
+  };
 }
 
 async function main() {
@@ -654,18 +873,35 @@ async function main() {
     console.log(`  ${removed.workshops} workshop, ${removed.bookings} lượt đăng ký, ${removed.workshopReviews} đánh giá workshop`);
     if (removed.removed.length) console.log(`  Đã xoá sản phẩm: ${removed.removed.join(', ')}`);
     if (removed.hidden.length) console.log(`  Chuyển về nháp (vẫn còn đơn khác): ${removed.hidden.join(', ')}`);
+    if (removed.restored) {
+      console.log(`  Đã khôi phục ${removed.restored.orders} đơn cũ và ${removed.restored.reviews} đánh giá đi kèm`);
+      for (const r of removed.restored.renamed) console.log(`  Trả lại email: ${r.to} → ${r.from}`);
+    }
     return;
   }
 
   const made = await create();
   const onSale = await prisma.product.count({ where: { status: 'published', category: { not: 'membership' } } });
+  const money = (n) => `${n.toLocaleString('vi-VN')}đ`;
   console.log('\nĐã tạo dữ liệu báo cáo 20/10 → 20/11/2026.');
+  console.log(`  Đã xoá ${made.cleared.orders} đơn cũ và ${made.cleared.reviews} đánh giá trên các đơn đó (bản sao nằm trong Nhật ký hoạt động; --undo khôi phục)`);
+  if (made.cleared.lostVip.length) console.log(`  Hết VIP vì đơn VIP/quà tặng VIP đã xoá: ${made.cleared.lostVip.join(', ')}`);
   console.log(`  Sản phẩm đang bán: ${onSale} (thêm ${NEW_PRODUCT_NAMES.join(', ')})`);
-  console.log(`  ${Object.keys(CUSTOMERS).length} khách mẫu · mật khẩu ${PASSWORD}`);
-  console.log(`  ${made.orders} đơn đã thanh toán & đã giao · doanh thu ${made.revenue.toLocaleString('vi-VN')}đ · ${CANCELLED.length} đơn huỷ`);
+  console.log(`  ${made.orders} đơn mua cây & sản phẩm đã thanh toán, đã giao · doanh thu ${money(made.revenue)} · ${CANCELLED.length} đơn huỷ`);
+  console.log(`  ${made.vip.orders} đơn VIP (${made.vip.month} gói tháng, ${made.vip.year} gói năm — ${made.vip.plans}) · doanh thu ${money(made.vip.revenue)} · ${made.vip.active} khách còn VIP hôm nay`);
+  console.log(`  Tổng doanh thu: ${money(made.revenue + made.vip.revenue)}`);
   console.log(`  ${made.reviews} đánh giá sản phẩm (mỗi đơn đều có)`);
   console.log(`  Workshop "${WORKSHOP.title}" 14/11 15:00–17:00: ${made.seats} bé đăng ký, ${made.came} bé có mặt · trực: ${made.staff.join(', ') || 'chưa có nhân viên'}`);
-  console.log('\nGỡ toàn bộ: node scripts/seed-report-data.js --undo');
+  console.log(`\n${Object.keys(CUSTOMERS).length} khách mẫu · mật khẩu ${PASSWORD}:`);
+  const vipBuyers = new Set(VIP.map(([, cust]) => cust));
+  for (const [key, u] of Object.entries(made.users)) {
+    console.log(`  ${u.email.padEnd(34)} ${u.name}${vipBuyers.has(key) ? ' · VIP' : ''}`);
+  }
+  if (made.renamed.length) {
+    console.log('\nKhách demo có sẵn đổi sang email mới (mật khẩu giữ nguyên):');
+    for (const r of made.renamed) console.log(`  ${r.from.padEnd(30)} → ${r.to}  ${r.name}`);
+  }
+  console.log('\nGỡ toàn bộ và khôi phục như cũ: node scripts/seed-report-data.js --undo');
 }
 
 main()
