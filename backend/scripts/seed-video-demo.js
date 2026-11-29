@@ -56,10 +56,10 @@ const CUSTOMERS = {
 };
 
 const EMPLOYEES = [
-  { email: 'ha.nguyen@sprouty.local', name: 'Nguyễn Thu Hà' },
-  { email: 'khoa.tran@sprouty.local', name: 'Trần Minh Khoa' },
-  { email: 'ngoc.le@sprouty.local', name: 'Lê Bảo Ngọc' },
-  { email: 'huy.pham@sprouty.local', name: 'Phạm Gia Huy' },
+  { email: 'phuoc.huynh@gmail.com', name: 'Huỳnh Trọng Phước' },
+  { email: 'ngan.nguyen@gmail.com', name: 'Nguyễn Thị Thanh Ngân' },
+  { email: 'dai.le@gmail.com', name: 'Lê Huỳnh Quốc Đại' },
+  { email: 'tung.pham@gmail.com', name: 'Phạm Xuân Tùng' },
 ];
 
 /** Test products that should not be on camera. */
@@ -215,7 +215,7 @@ async function main() {
     dateTime: start,
     endTime: new Date(start.getTime() + 2 * HOUR),
     capacity: 12,
-    location: 'Sprouty Studio – TP.HCM',
+    location: 'Thành Phố Hồ Chí Minh',
     ageRange: '4–8 tuổi',
     price: 150000,
     status: 'published',

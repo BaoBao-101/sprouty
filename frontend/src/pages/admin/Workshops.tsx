@@ -524,9 +524,11 @@ function WorkshopCard({ w, onDetail, onEdit, onRemove }: {
           <button className="act-btn act-edit" onClick={onDetail}>
             Chi tiết & danh sách
           </button>
-          <button className="act-btn act-edit" onClick={onEdit}>
-            Sửa
-          </button>
+          {w.upcoming && (
+            <button className="act-btn act-edit" onClick={onEdit}>
+              Sửa
+            </button>
+          )}
           <button className="act-btn act-del" onClick={onRemove}>
             Xoá
           </button>
@@ -619,6 +621,7 @@ export default function Workshops() {
   }
 
   function openEditor(workshop?: WorkshopRow) {
+    if (workshop && !workshop.upcoming) return;
     loadStaffOptions();
     setStaffIds((workshop?.staff || []).filter((s) => s.active).map((s) => s.id));
     setDroppedStaff((workshop?.staff || []).filter((s) => !s.active));
@@ -739,7 +742,10 @@ export default function Workshops() {
   }
 
   async function remove(workshop: WorkshopRow) {
-    if (!await confirmAction(`Xoá workshop “${workshop.title}”?\n\nThao tác này không hoàn tác được.`)) return;
+    const extra = !workshop.upcoming && workshop.bookingCount > 0
+      ? `\n\nBuổi này đã có ${workshop.bookingCount} lượt đăng ký — xoá buổi sẽ xoá luôn lịch sử đăng ký và đánh giá đi kèm.`
+      : '';
+    if (!await confirmAction(`Xoá workshop “${workshop.title}”?${extra}\n\nThao tác này không hoàn tác được.`)) return;
     try {
       await API.admin.workshops.remove(workshop.id);
       showToast('Đã xoá workshop', 'success');
@@ -1136,7 +1142,7 @@ export default function Workshops() {
               value={form.location}
               onChange={set('location')}
               options={locationOptions}
-              placeholder="VD: Sprouty Studio – 12 Nguyễn Huệ, Quận 1, TP.HCM"
+              placeholder="VD: Thành Phố Hồ Chí Minh"
               emptyHint="Chưa có địa điểm nào — gõ để thêm địa điểm đầu tiên."
             />
             <span className="field-hint">
@@ -1273,9 +1279,11 @@ export default function Workshops() {
           onClose={() => setViewing(null)}
           footer={
             <>
-              <button className="btn btn-ghost" onClick={() => { const w = viewing; setViewing(null); openEditor(w); }}>
-                Sửa buổi này
-              </button>
+              {!viewingEnded && (
+                <button className="btn btn-ghost" onClick={() => { const w = viewing; setViewing(null); openEditor(w); }}>
+                  Sửa buổi này
+                </button>
+              )}
               <button className="btn btn-ghost" onClick={() => setViewing(null)}>
                 Đóng
               </button>
@@ -1387,6 +1395,7 @@ export default function Workshops() {
                     <span className="ws-reg-onsite">trả tại buổi học</span>
                   )}
                   <span className="ws-reg-spacer" />
+                  {!viewingEnded && (
                   <span className="ws-reg-btns">
                     {/* Paid at the door, or transferred without the reference —
                         either way the webhook never saw it. */}
@@ -1424,6 +1433,7 @@ export default function Workshops() {
                       <AdminIcon name="trash" size={16} />
                     </button>
                   </span>
+                  )}
                 </div>
 
                 <div className="ws-reg-meta">

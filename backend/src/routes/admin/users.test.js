@@ -108,3 +108,21 @@ test('concurrent account updates return a retryable conflict', async () => {
   const db = { async $transaction() { throw Object.assign(new Error('conflict'), { code: 'P2034' }); } };
   assert.equal((await request(db, 'PATCH', '/users/target', { role: 'employee' })).statusCode, 409);
 });
+
+test('changing email normalises it, revokes sessions, and rejects duplicates', async () => {
+  const target = { id: 'target', name: 'Old', email: 'old@sprouty.local', role: 'employee', status: 'active' };
+  const db = database(target);
+  db.user.findUnique = async ({ where }) => {
+    if (where.id) return target;
+    if (where.email === 'taken@gmail.com') return { id: 'someone-else', email: 'taken@gmail.com' };
+    return null;
+  };
+
+  assert.equal((await request(db, 'PATCH', '/users/target', { email: 'taken@gmail.com' })).statusCode, 409);
+  assert.equal(db.events.length, 0);
+
+  const ok = await request(db, 'PATCH', '/users/target', { name: 'Huỳnh Trọng Phước', email: ' Phuoc.Huynh@Gmail.com ' });
+  assert.equal(ok.statusCode, 200);
+  assert.equal(ok.json().user.email, 'phuoc.huynh@gmail.com');
+  assert.deepEqual(db.events.map(e => e[0]), ['update', 'audit', 'sessions']);
+});

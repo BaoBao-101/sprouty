@@ -61,7 +61,7 @@ const PRODUCTS = [
 // frontend/src/data/workshop.ts. That page reads the API now, so they live here
 // — otherwise switching it over would have replaced six illustrated sessions
 // with three bare rows.
-const VENUE = 'Sprouty Studio – TP.HCM';
+const VENUE = 'Thành Phố Hồ Chí Minh';
 const WORKSHOPS = [
   {
     title: 'Vẽ Chậu & Gieo Hạt Đầu Tiên',

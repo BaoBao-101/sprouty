@@ -31,7 +31,9 @@ const grantVipSchema = z.object({
 const updateUserSchema = z.object({
   role: z.enum(['customer', 'employee', 'admin']).optional(),
   status: z.enum(['active', 'disabled']).optional(),
-  name: z.string().min(2).max(100).optional(),
+  name: z.string().trim().min(2, 'Tên phải có ít nhất 2 ký tự.').max(100)
+    .refine(s => !/[<>]/.test(s), { message: 'Tên không được chứa ký tự < hoặc >.' }).optional(),
+  email: z.string().trim().email('Email không hợp lệ.').optional(),
 }).refine(data => Object.keys(data).length > 0, { message: 'Không có thay đổi nào.' });
 
 async function logAudit(prisma, actorId, action, targetType, targetId, metadata) {
@@ -329,19 +331,32 @@ export default async function adminUserRoutes(fastify) {
           throw new AppError('Khách hàng còn VIP. Hãy dùng tài khoản nhân sự riêng để giữ quyền lợi đã mua.', 409);
         }
 
+        const data = { ...parsed.data };
+        if (data.email !== undefined) {
+          data.email = data.email.toLowerCase().trim();
+          if (data.email !== target.email) {
+            const clash = await tx.user.findUnique({ where: { email: data.email } });
+            if (clash && clash.id !== id) {
+              throw new AppError('Email đã được sử dụng.', 409);
+            }
+          }
+        }
+
+        const emailChanged = data.email !== undefined && data.email !== target.email;
+
         const updated = await tx.user.update({
           where: { id },
-          data: parsed.data,
+          data,
           select: { id: true, email: true, name: true, role: true, status: true },
         });
 
         await logAudit(tx, req.user.id, 'user.update', 'User', id, {
-          changes: parsed.data,
-          before: { role: target.role, status: target.status },
+          changes: data,
+          before: { role: target.role, status: target.status, ...(emailChanged ? { email: target.email } : {}) },
         });
 
-        // Invalidate sessions when disabled or moved to another workspace.
-        if (parsed.data.status === 'disabled' || (parsed.data.role && parsed.data.role !== target.role)) {
+        // Invalidate sessions when disabled, moved to another workspace, or login email changed.
+        if (data.status === 'disabled' || (data.role && data.role !== target.role) || emailChanged) {
           await tx.session.deleteMany({ where: { userId: id } });
         }
 

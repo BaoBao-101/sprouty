@@ -95,6 +95,11 @@ function isOnStaff(user) {
   return user.role === 'employee' && user.status === 'active';
 }
 
+/** Past sessions (ended) are read-only records: viewable and deletable, never editable. */
+function isPastWorkshop(workshop, now = new Date()) {
+  return (workshop.endTime ?? workshop.dateTime) <= now;
+}
+
 const STAFF_INCLUDE = {
   include: { user: { select: { id: true, name: true, email: true, role: true, status: true } } },
   orderBy: { assignedAt: 'asc' },
@@ -473,6 +478,9 @@ export default async function adminWorkshopRoutes(fastify) {
       include: { _count: { select: { registrations: true } } },
     });
     if (!existing) return reply.code(404).send({ message: 'Không tìm thấy workshop.' });
+    if (isPastWorkshop(existing)) {
+      throw new AppError('Workshop đã diễn ra nên không thể chỉnh sửa.', 409);
+    }
 
     const { staffIds, ...data } = normalise(parseOrThrow(updateWorkshopSchema, req.body));
     assertTimeOrder({ ...existing, ...data });
@@ -520,9 +528,10 @@ export default async function adminWorkshopRoutes(fastify) {
     });
     if (!existing) return reply.code(404).send({ message: 'Không tìm thấy workshop.' });
 
-    // Deleting would drop the registrations with it, and those people are
-    // expecting to turn up. Cancelling is a conversation, not a button.
-    if (existing._count.registrations > 0) {
+    // Upcoming sessions with bookings cannot be dropped outright because those
+    // people are still expecting to turn up. Past sessions can be deleted
+    // directly (cascading their registration and review history).
+    if (!isPastWorkshop(existing) && existing._count.registrations > 0) {
       throw new AppError(
         `Không xoá được: đã có ${existing._count.registrations} người đăng ký. Hãy liên hệ họ trước rồi huỷ từng lượt đăng ký.`,
         409,
@@ -551,17 +560,20 @@ export default async function adminWorkshopRoutes(fastify) {
 
     const registration = await fastify.prisma.workshopRegistration.findUnique({
       where: { id: req.params.registrationId },
+      include: { workshop: { select: { dateTime: true, endTime: true, capacity: true } } },
     });
     if (!registration || registration.workshopId !== req.params.id) {
       return reply.code(404).send({ message: 'Không tìm thấy lượt đăng ký.' });
+    }
+    if (isPastWorkshop(registration.workshop)) {
+      throw new AppError('Workshop đã diễn ra nên không thể chỉnh sửa danh sách đăng ký.', 409);
     }
 
     // Re-opening a cancelled booking has to fit in what is left, or the session
     // would end up oversold by the back door.
     if (registration.status === 'cancelled' && status !== 'cancelled') {
-      const workshop = await fastify.prisma.workshop.findUnique({ where: { id: registration.workshopId } });
       const taken = await seatsTaken(fastify.prisma, registration.workshopId);
-      const left = workshop.capacity - taken;
+      const left = registration.workshop.capacity - taken;
       if (registration.childCount > left) {
         throw new AppError(`Chỉ còn ${left} chỗ — không đủ cho ${registration.childCount} bé.`, 409);
       }
@@ -586,9 +598,13 @@ export default async function adminWorkshopRoutes(fastify) {
   fastify.post('/workshops/:id/registrations/:registrationId/mark-paid', { preHandler: writeAuth }, async (req, reply) => {
     const registration = await fastify.prisma.workshopRegistration.findUnique({
       where: { id: req.params.registrationId },
+      include: { workshop: { select: { dateTime: true, endTime: true } } },
     });
     if (!registration || registration.workshopId !== req.params.id) {
       return reply.code(404).send({ message: 'Không tìm thấy lượt đăng ký.' });
+    }
+    if (isPastWorkshop(registration.workshop)) {
+      throw new AppError('Workshop đã diễn ra nên không thể chỉnh sửa thanh toán.', 409);
     }
     if (registration.paidAt) {
       return reply.code(409).send({ message: 'Lượt này đã ghi nhận thanh toán rồi.' });
@@ -615,9 +631,13 @@ export default async function adminWorkshopRoutes(fastify) {
   fastify.delete('/workshops/:id/registrations/:registrationId', { preHandler: writeAuth }, async (req, reply) => {
     const registration = await fastify.prisma.workshopRegistration.findUnique({
       where: { id: req.params.registrationId },
+      include: { workshop: { select: { dateTime: true, endTime: true } } },
     });
     if (!registration || registration.workshopId !== req.params.id) {
       return reply.code(404).send({ message: 'Không tìm thấy lượt đăng ký.' });
+    }
+    if (isPastWorkshop(registration.workshop)) {
+      throw new AppError('Workshop đã diễn ra nên không thể chỉnh sửa danh sách đăng ký.', 409);
     }
 
     await fastify.prisma.workshopRegistration.delete({ where: { id: registration.id } });

@@ -678,7 +678,7 @@ async function create() {
     where: { role: 'employee', status: 'active' },
     orderBy: { createdAt: 'asc' },
   });
-  const preferred = ['ha.nguyen@sprouty.local', 'khoa.tran@sprouty.local'];
+  const preferred = ['phuoc.huynh@gmail.com', 'ngan.nguyen@gmail.com'];
   const onDuty = [
     ...preferred.map((e) => staff.find((s) => s.email === e)).filter(Boolean),
     ...staff.filter((s) => !preferred.includes(s.email)),
@@ -761,7 +761,7 @@ async function create() {
     where: { status: 'published', NOT: { id: mine } },
     orderBy: { dateTime: 'desc' },
     select: { location: true, address: true },
-  })) || { location: 'Sprouty Studio – TP.HCM', address: null };
+  })) || { location: 'Thành Phố Hồ Chí Minh', address: null };
   const workshop = await prisma.workshop.create({
     data: {
       id: rid('workshop'),
