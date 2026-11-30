@@ -607,7 +607,10 @@ export default function Dashboard() {
               {wsSummary && wsSummary.recentPast.length > 0 && (
                 <>
                   <div className="db-ws-group-label">Đã diễn ra gần đây</div>
-                  {wsSummary.recentPast.slice(0, 2).map((workshop) => (
+                  {[...wsSummary.recentPast]
+                    .sort((a, b) => Number((b.seatsTaken || 0) > 0) - Number((a.seatsTaken || 0) > 0))
+                    .slice(0, 2)
+                    .map((workshop) => (
                     <Link className="db-workshop is-past" to="/admin/workshops" key={workshop.id}>
                       <div className="db-date-block is-past">
                         <strong>{new Date(workshop.dateTime).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', day: '2-digit' })}</strong>
