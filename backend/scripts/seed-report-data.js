@@ -133,31 +133,13 @@ const NEW_PRODUCT_NAMES = Object.values(NEW_PRODUCTS).map((p) => p.name);
 const HCM = 'TP Hồ Chí Minh';
 const CUSTOMERS = {
   c01: ['nhung.nguyen', 'Nguyễn Thị Hồng Nhung', '15 Nguyễn Thị Thập, Phường Tân Mỹ', HCM, 1],
-  c02: ['quan.tran', 'Trần Minh Quân', '72 Xô Viết Nghệ Tĩnh, Phường Gia Định', HCM, 1],
   c03: ['yen.le', 'Lê Hoàng Yến', '18 Võ Văn Ngân, Phường Thủ Đức', HCM, 2],
-  c04: ['huy.phamquoc', 'Phạm Quốc Huy', '36 Trần Thái Tông, Phường Cầu Giấy', 'Hà Nội', 3],
   c05: ['tam.do', 'Đỗ Thanh Tâm', '120 Nam Kỳ Khởi Nghĩa, Phường Xuân Hoà', HCM, 1],
-  c06: ['han.vo', 'Võ Ngọc Hân', '54 Lê Duẩn, Phường Hải Châu', 'Đà Nẵng', 3],
   c07: ['thu.bui', 'Bùi Anh Thư', '9 Phan Đăng Lưu, Phường Phú Nhuận', HCM, 1],
-  c08: ['bao.huynh', 'Huỳnh Gia Bảo', '215 Ba Tháng Hai, Phường Hoà Hưng', HCM, 1],
   c09: ['linh.dang', 'Đặng Mỹ Linh', '33 Quang Trung, Phường Gò Vấp', HCM, 2],
-  c10: ['phuc.ngo', 'Ngô Văn Phúc', '88 Phạm Văn Thuận, Phường Trấn Biên', 'Đồng Nai', 1],
-  c11: ['thao.mai', 'Mai Phương Thảo', '12 Tây Sơn, Phường Đống Đa', 'Hà Nội', 3],
   c12: ['oanh.phan', 'Phan Thị Kim Oanh', '45 Cộng Hoà, Phường Tân Sơn Hoà', HCM, 1],
-  c13: ['ducanh.truong', 'Trương Đức Anh', '27 Trần Hưng Đạo, Phường Ninh Kiều', 'Cần Thơ', 2],
-  c14: ['ha.ly', 'Lý Thu Hà', '61 Nguyễn Văn Cừ, Phường Long Biên', 'Hà Nội', 3],
-  c15: ['diep.ho', 'Hồ Ngọc Diệp', '7 Lê Thánh Tôn, Phường Bến Thành', HCM, 1],
   c16: ['dang.vu', 'Vũ Hải Đăng', '102 Huỳnh Tấn Phát, Phường Tân Thuận', HCM, 1],
-  c17: ['ngoc.chau', 'Châu Bảo Ngọc', '19 Thùy Vân, Phường Vũng Tàu', HCM, 4],
-  c18: ['long.duong', 'Dương Thành Long', '40 Tô Hiệu, Phường Lê Chân', 'Hải Phòng', 3],
-  c19: ['khoi.ta', 'Tạ Minh Khôi', '25 Yersin, Phường Thủ Dầu Một', HCM, 2],
-  c20: ['mai.lam', 'Lâm Tuyết Mai', '160 Tên Lửa, Phường Bình Tân', HCM, 1],
   c21: ['nam.nguyenhoang', 'Nguyễn Hoàng Nam', '8 Trần Não, Phường An Khánh', HCM, 1],
-  c22: ['quynh.kieu', 'Kiều Diễm Quỳnh', '66 Trần Phú, Phường Nha Trang', 'Khánh Hoà', 3],
-  c23: ['thanh.dinh', 'Đinh Công Thành', '14 Lê Lợi, Phường Thuận Hoá', 'Huế', 3],
-  c24: ['lananh.to', 'Tô Thị Lan Anh', '230 Trần Hưng Đạo, Phường Chợ Lớn', HCM, 1],
-  c25: ['hung.ha', 'Hà Gia Hưng', '5 Quảng An, Phường Tây Hồ', 'Hà Nội', 3],
-  c26: ['vy.luu', 'Lưu Khánh Vy', '91 Phạm Thế Hiển, Phường Chánh Hưng', HCM, 1],
 };
 const phoneOf = (key) => `09123456${String(9 + Number(key.slice(1))).padStart(2, '0')}`;
 
@@ -199,120 +181,50 @@ async function freeGmail(slug, taken) {
 // delivery: customer/staff/auto), manual (paid by hand, no webhook), carrier.
 
 const ORDERS = [
-  ['10-20 09:12', 'c01', [['tomato', 1]]],
-  ['10-20 20:41', 'c02', [['bean', 1, 'smart']]],
-  ['10-21 08:05', 'c03', [['sunflower', 1], ['storybook', 1]]],
-  ['10-22 12:30', 'c05', [['bean', 2]], { note: 'Mua cho 2 bé sinh đôi, shop gói riêng từng bộ giúp mình nhé.' }],
-  ['10-23 19:55', 'c04', [['carrot', 1]], { manual: true }],
-  ['10-24 21:10', 'c06', [['herb', 1, 'smart']]],
-  ['10-25 10:20', 'c07', [['corn', 1]], { by: 'staff' }],
-  ['10-25 16:45', 'c08', [['pepper', 1], ['notebook', 1]]],
-  ['10-26 09:00', 'c09', [['mystery', 1]]],
-  ['10-27 22:15', 'c11', [['tomato', 1, 'smart']]],
-  ['10-28 07:40', 'c12', [['carrot', 3]], { note: 'Nhà có 3 bé, mỗi bé một bộ ạ.' }],
-  ['10-29 13:05', 'c13', [['sunflower', 1, 'smart']]],
-  ['10-30 20:20', 'c01', [['herb', 1]], { by: 'auto' }],
-  ['10-31 11:11', 'c14', [['storybook', 1]], { by: 'staff' }],
-  ['11-01 09:30', 'c15', [['bean', 1], ['carrot', 1]]],
-  ['11-01 15:50', 'c16', [['corn', 1, 'smart']]],
-  ['11-02 10:05', 'c17', [['mystery', 1]], { manual: true }],
-  ['11-03 18:30', 'c05', [['sunflower', 1]]],
-  ['11-04 21:45', 'c19', [['pepper', 1, 'smart']], { ship: 5 }],
-  ['11-05 08:25', 'c20', [['tomato', 1]]],
-  ['11-06 19:00', 'c21', [['bean', 1]], { by: 'staff' }],
-  ['11-07 14:15', 'c02', [['notebook', 1]]],
-  ['11-08 09:50', 'c22', [['herb', 1]]],
-  ['11-08 20:35', 'c08', [['corn', 1]], { by: 'auto' }],
-  ['11-09 11:40', 'c23', [['carrot', 1, 'smart']]],
-  ['11-10 16:10', 'c03', [['mystery', 1]]],
-  ['11-11 20:00', 'c24', [['sunflower', 2]], { note: 'Quà sinh nhật cho 2 cháu, nhờ shop kèm thiệp chúc mừng nếu có ạ.' }],
-  ['11-12 10:30', 'c25', [['tomato', 1, 'smart'], ['notebook', 1]]],
-  ['11-13 19:20', 'c12', [['storybook', 1]], { by: 'staff' }],
-  ['11-14 08:45', 'c26', [['bean', 1]], { manual: true }],
-  ['11-15 21:05', 'c15', [['herb', 1]]],
-  ['11-17 12:00', 'c10', [['pepper', 1]]],
-  ['11-18 20:50', 'c18', [['corn', 1]]],
-  ['11-20 09:35', 'c20', [['mystery', 1, 'smart']]],
+  ['10-21 09:15', 'c05', [['bean', 1, 'smart']]],
+  ['10-24 14:20', 'c01', [['tomato', 1]]],
+  ['10-27 19:40', 'c05', [['sunflower', 1], ['carrot', 1]], { note: 'Mua thêm 2 bộ cho hai bé sinh đôi, gói riêng giúp mình nhé.' }],
+  ['10-31 10:05', 'c03', [['corn', 1]], { by: 'staff' }],
+  ['11-03 16:30', 'c07', [['pepper', 1], ['notebook', 1]]],
+  ['11-07 11:10', 'c09', [['herb', 1]], { by: 'auto' }],
+  ['11-11 20:15', 'c12', [['mystery', 1]], { manual: true }],
+  ['11-15 09:50', 'c01', [['bean', 1]], { by: 'staff' }],
+  ['11-18 15:20', 'c16', [['storybook', 1]]],
 ];
 
-/** Placed and never paid; the customers came back and ordered again. */
+/** Placed and never paid. */
 const CANCELLED = [
-  ['10-29 10:00', 'c10', [['pepper', 2]]],
-  ['11-09 22:10', 'c18', [['sunflower', 1, 'smart']]],
+  ['11-09 22:10', 'c21', [['sunflower', 1]]],
 ];
 
 /**
- * VIP Garden: 20 of the 26 buy a plan through the VIP checkout, most a few
- * days after their first kit. [when (VN), customer, 'month' | 'year']
- * Monthly plans bought in October have run out by now, as they would have.
+ * VIP Garden: 6 paid plans (5 monthly + 1 yearly = 280.000đ).
  */
 const VIP = [
-  ['10-21 07:50', 'c02', 'month'],
-  ['10-22 21:30', 'c01', 'year'],
-  ['10-23 09:15', 'c05', 'year'],
-  ['10-25 20:10', 'c03', 'month'],
-  ['10-26 22:05', 'c06', 'month'],
-  ['10-27 19:25', 'c08', 'year'],
-  ['10-28 12:40', 'c07', 'month'],
-  ['10-29 21:20', 'c11', 'month'],
-  ['10-30 08:55', 'c09', 'month'],
-  ['11-01 20:45', 'c13', 'month'],
-  ['11-02 10:35', 'c12', 'year'],
-  ['11-03 22:10', 'c16', 'year'],
-  ['11-04 07:30', 'c15', 'month'],
-  ['11-06 13:20', 'c19', 'month'],
-  ['11-08 20:05', 'c20', 'month'],
-  ['11-09 09:45', 'c21', 'year'],
-  ['11-12 18:50', 'c23', 'month'],
-  ['11-14 22:30', 'c24', 'year'],
-  ['11-16 08:10', 'c26', 'month'],
-  ['11-19 21:15', 'c18', 'month'],
+  ['10-22 21:30', 'c05', 'year'],
+  ['10-25 20:10', 'c01', 'month'],
+  ['11-02 10:35', 'c03', 'month'],
+  ['11-05 19:20', 'c07', 'month'],
+  ['11-10 08:40', 'c09', 'month'],
+  ['11-16 20:15', 'c12', 'month'],
 ];
 // What the VIP checkout writes on its orders (routes/membership.js).
 const VIP_NOTE = 'vip.checkout';
 const VIP_NO_DELIVERY = 'Gói thành viên VIP Garden — tự động nâng cấp tài khoản, không giao hàng.';
 
 // One review per order and product: [stars, tags, text, days after delivery, options]
-// options: reply (default true from 3★ down, otherwise as given), anonymous.
 const REVIEWS = {
-  '0:tomato': [5, ['Bé rất thích', 'Hạt nảy mầm tốt', 'Cây 3D sinh động'], 'Bé nhà mình 6 tuổi, ngày nào đi học về cũng chạy ra xem chậu cà chua. Hạt lên mầm sau 5 ngày, cây 3D trên web cũng lớn theo nên bé rất hào hứng. Hướng dẫn từng bước rõ ràng, mẹ không phải đọc giúp nhiều.', 7, { reply: true }],
-  '1:bean': [5, ['Cây 3D sinh động', 'Hướng dẫn dễ hiểu', 'Đáng tiền'], 'Mua bản Smart có cảm biến độ ẩm, bé tự xem số trên web rồi biết khi nào cần tưới. Đậu leo lớn rất nhanh, hai tuần đã leo lên giàn. Đáng tiền hơn mình nghĩ.', 16, { reply: true }],
-  '2:sunflower': [5, ['Bé rất thích', 'Đóng gói cẩn thận'], 'Hộp đóng gói đẹp, có thẻ Plant Buddy dễ thương. Bé tự vẽ lên chậu rồi gieo hạt, giờ cây hướng dương đã cao gần 20cm.', 20, { reply: true }],
-  '2:storybook': [4, ['Hướng dẫn dễ hiểu', 'Bé rất thích'], 'Sách tranh màu đẹp, chữ to dễ đọc, bé 5 tuổi nghe mẹ đọc là hiểu hạt nảy mầm thế nào. Mong sách dày thêm vài trang nữa.', 4],
-  '3:bean': [5, ['Đóng gói cẩn thận', 'Giao hàng nhanh', 'Bé rất thích'], 'Shop gói riêng 2 bộ đúng như mình dặn. Hai bé thi nhau xem cây của ai cao hơn, cả nhà vui lắm.', 6, { reply: true }],
-  '4:carrot': [4, ['Hướng dẫn dễ hiểu', 'Cây 3D sinh động'], 'Cà rốt lên mầm hơi chậm (khoảng 9 ngày) nhưng thẻ hướng dẫn đã dặn trước nên bé không nản. Phần theo dõi củ phình trên web làm rất hay.', 11, { reply: true }],
-  '5:herb': [5, ['Cây 3D sinh động', 'Hạt nảy mầm tốt', 'Đáng tiền'], 'Rau thơm mọc dày, tuần thứ ba đã hái được vài lá húng bỏ vào canh. Bé tự hào lắm vì "rau con trồng". Cảm biến báo độ ẩm khá chính xác.', 22, { reply: true }],
-  '6:corn': [5, ['Bé rất thích', 'Hướng dẫn dễ hiểu'], 'Bắp lên nhanh, cây thẳng và khoẻ. Bé học được cách đọc nhiệt độ, độ ẩm trên trang web, cô giáo ở lớp còn khen.', 9],
-  '7:pepper': [4, ['Cây 3D sinh động', 'Hướng dẫn dễ hiểu'], 'Gieo 4 hạt lên 3 cây, cây ớt khoẻ. Bé thích nhất phần tự thụ phấn trên web. Trừ 1 sao vì trời lạnh hạt lên hơi chậm.', 10],
-  '7:notebook': [5, ['Đáng tiền', 'Bé rất thích'], 'Sổ có ô dán ảnh, ô vẽ lá và bảng ghi chiều cao từng tuần. Bé ghi chép đều đặn, tập được thói quen quan sát.', 12],
-  '8:mystery': [5, ['Bé rất thích', 'Hạt nảy mầm tốt'], 'Ý tưởng hạt bí ẩn quá hay! Bé đoán mãi tới khi ra lá thật mới biết là cây gì. Cả nhà cùng đoán rất vui.', 12, { reply: true }],
-  '9:tomato': [4, ['Cây 3D sinh động', 'Đáng tiền'], 'Bản Smart dùng ổn, kết nối nhanh. Mình trừ 1 sao vì phần hướng dẫn gắn cảm biến hơi ngắn, phải xem video mới làm được.', 3, { reply: true, anonymous: true }],
-  '10:carrot': [5, ['Đóng gói cẩn thận', 'Bé rất thích', 'Đáng tiền'], 'Mua 3 bộ cho 3 bé, mỗi đứa một chậu, giờ ban công như vườn rau mini. Mua 3 còn được tặng một suất workshop nữa, rất đáng.', 8, { reply: true }],
-  '11:sunflower': [5, ['Giao hàng nhanh', 'Cây 3D sinh động'], 'Giao về Cần Thơ chỉ 2 ngày. Hướng dương lớn nhanh, tối nào bé cũng so cây thật với cây 3D trên web.', 14, { reply: true }],
-  '12:herb': [5, ['Hạt nảy mầm tốt', 'Hướng dẫn dễ hiểu'], 'Mua thêm bộ thứ hai sau bộ cà chua. Rau thơm dễ trồng hơn, hợp với bé nhỏ. Sẽ còn ủng hộ shop.', 10],
-  '13:storybook': [5, ['Bé rất thích', 'Đáng tiền'], 'Tranh vẽ dễ thương, câu chuyện hạt mầm đi tìm nắng làm bé nhớ cả tuần. Tối nào cũng đòi đọc lại.', 5, { reply: true }],
-  '14:bean': [5, ['Hạt nảy mầm tốt', 'Giao hàng nhanh'], 'Đậu nảy mầm chỉ sau 3 ngày, bé ngạc nhiên lắm. Giao hàng nhanh, hộp không móp.', 5],
-  '14:carrot': [4, ['Hướng dẫn dễ hiểu'], 'Cà rốt cần kiên nhẫn hơn đậu, nhưng thẻ hướng dẫn chia mốc ngày rõ ràng nên bé vẫn theo được.', 12],
-  '15:corn': [5, ['Cây 3D sinh động', 'Đáng tiền', 'Hướng dẫn dễ hiểu'], 'Con trai 8 tuổi mê vụ cảm biến, sáng nào cũng mở web xem biểu đồ độ ẩm. Một món quà vừa chơi vừa học.', 9, { reply: true }],
-  '16:mystery': [4, ['Bé rất thích'], 'Bé rất thích trò đoán cây. Giao về Vũng Tàu mất 4 ngày, hơi lâu một chút.', 6, { reply: true }],
-  '17:sunflower': [5, ['Bé rất thích', 'Hướng dẫn dễ hiểu'], 'Lần thứ hai mua ở Sprouty. Lần này bé tự gieo hạt không cần mẹ giúp, nhìn bé tự lập mà vui.', 5],
-  '18:pepper': [3, ['Giao hàng chậm', 'Hướng dẫn dễ hiểu'], 'Hàng giao trễ hơn hẹn 2 ngày. Cây thì phát triển tốt, cảm biến chạy ổn.', 7, { anonymous: true }],
-  '19:tomato': [5, ['Bé rất thích', 'Hạt nảy mầm tốt', 'Cây 3D sinh động'], 'Chậu cà chua lên đều, bé đặt tên cây là "Đỏ Đỏ" và kể cho cả lớp nghe. Cảm ơn Sprouty!', 8, { reply: true }],
-  '20:bean': [5, ['Đóng gói cẩn thận', 'Đáng tiền'], 'Giá hợp lý cho một bộ đầy đủ: hạt, viên đất nén, màu vẽ chậu, thẻ mốc chăm cây. Bé chơi được cả tháng.', 6],
-  '21:notebook': [4, ['Đáng tiền'], 'Sổ đẹp, giấy dày. Nếu có thêm sticker trang trí thì bé sẽ còn thích hơn nữa.', 3, { reply: true }],
-  '22:herb': [5, ['Hạt nảy mầm tốt', 'Giao hàng nhanh'], 'Rau thơm mọc xanh tốt ở ban công. Sáng nào bé cũng ra ngửi lá húng.', 8],
-  '23:corn': [5, ['Bé rất thích', 'Đáng tiền'], 'Mua lần hai cho bé anh. Bắp cao nhanh, hai anh em so cây suốt.', 5],
-  '24:carrot': [4, ['Cây 3D sinh động', 'Hướng dẫn dễ hiểu'], 'Bản Smart đắt hơn nhưng bé học được nhiều về độ ẩm đất qua cảm biến. Mầm lên hơi lâu, giờ đã có lá thật.', 9, { reply: true }],
-  '25:mystery': [5, ['Bé rất thích'], 'Lần này mua hạt bí ẩn, hoá ra là cây đậu! Bé đoán đúng nên vui lắm.', 10],
-  '26:sunflower': [5, ['Đóng gói cẩn thận', 'Bé rất thích'], 'Shop có kèm thiệp viết tay đúng như mình nhờ. Hai cháu nhận quà thích lắm.', 2, { reply: true }],
-  '27:tomato': [5, ['Cây 3D sinh động', 'Hạt nảy mầm tốt'], 'Cảm biến gắn dễ, web hiện nhiệt độ và độ ẩm liên tục. Cây lên đều, đã có 4 lá thật.', 8, { reply: true }],
-  '27:notebook': [3, ['Chưa đáng tiền'], 'Sổ ổn nhưng hơi mỏng so với giá. Nên bán kèm với bộ kit thì hợp lý hơn.', 4, { anonymous: true }],
-  '28:storybook': [5, ['Bé rất thích'], 'Ba bé tranh nhau nghe kể chuyện hạt mầm. Hình minh hoạ đẹp, giấy tốt.', 4],
-  '29:bean': [2, ['Hộp bị móp, hư hỏng', 'Thiếu đồ trong hộp'], 'Hộp giao tới bị móp một góc, thiếu 1 viên đất nén. Mình đã nhắn shop, mong được gửi bù.', 1],
-  '30:herb': [5, ['Hạt nảy mầm tốt', 'Hướng dẫn dễ hiểu'], 'Bộ thứ ba của nhà mình rồi. Rau thơm hợp trồng trong nhà, lên đều và nhanh.', 6],
-  '31:pepper': [5, ['Giao hàng nhanh', 'Bé rất thích'], 'Lần trước lỡ đặt nhầm số lượng nên huỷ, lần này đặt lại 1 bộ. Giao về Biên Hoà rất nhanh, bé mong từng ngày để thấy trái ớt đầu tiên.', 3],
-  '32:corn': [5, ['Bé rất thích', 'Đóng gói cẩn thận'], 'Đặt lại bản thường sau khi huỷ đơn trước, shop hỗ trợ nhanh. Hàng về Hải Phòng sau 3 ngày, cây lên đều.', 3, { reply: true }],
-  '33:mystery': [5, ['Cây 3D sinh động', 'Bé rất thích'], 'Mua thêm hạt bí ẩn bản Smart. Bé hồi hộp chờ từng ngày để biết cây gì.', 2],
+  '0:bean': [5, ['Cây 3D sinh động', 'Hướng dẫn dễ hiểu', 'Đáng tiền'], 'Mua bản Smart có cảm biến độ ẩm, bé tự xem số trên web rồi biết khi nào cần tưới. Đậu leo lớn rất nhanh, hai tuần đã leo lên giàn. Đáng tiền hơn mình nghĩ.', 14, { reply: true }],
+  '1:tomato': [5, ['Bé rất thích', 'Hạt nảy mầm tốt', 'Cây 3D sinh động'], 'Bé nhà mình 6 tuổi, ngày nào đi học về cũng chạy ra xem chậu cà chua. Hạt lên mầm sau 5 ngày, cây 3D trên web cũng lớn theo nên bé rất hào hứng.', 7, { reply: true }],
+  '2:sunflower': [5, ['Bé rất thích', 'Đóng gói cẩn thận'], 'Mua thêm bộ thứ hai và thứ ba cho hai bé ở nhà. Hộp đóng gói đẹp, có thẻ Plant Buddy dễ thương. Mua đủ 3 kit còn được tặng suất workshop nữa!', 10, { reply: true }],
+  '2:carrot': [4, ['Hướng dẫn dễ hiểu', 'Cây 3D sinh động'], 'Cà rốt lên mầm hơi chậm (khoảng 9 ngày) nhưng thẻ hướng dẫn đã dặn trước nên bé không nản. Phần theo dõi củ phình trên web làm rất hay.', 11, { reply: true }],
+  '3:corn': [5, ['Bé rất thích', 'Hướng dẫn dễ hiểu'], 'Bắp lên nhanh, cây thẳng và khoẻ. Bé học được cách đọc nhiệt độ, độ ẩm trên trang web, cô giáo ở lớp còn khen.', 8],
+  '4:pepper': [4, ['Cây 3D sinh động', 'Hướng dẫn dễ hiểu'], 'Gieo 4 hạt lên 3 cây, cây ớt khoẻ. Bé thích nhất phần tự thụ phấn trên web. Trừ 1 sao vì trời lạnh hạt lên hơi chậm.', 9],
+  '4:notebook': [5, ['Đáng tiền', 'Bé rất thích'], 'Sổ có ô dán ảnh, ô vẽ lá và bảng ghi chiều cao từng tuần. Bé ghi chép đều đặn, tập được thói quen quan sát.', 9, { reply: true }],
+  '5:herb': [5, ['Hạt nảy mầm tốt', 'Giao hàng nhanh'], 'Rau thơm mọc xanh tốt ở ban công, dễ trồng nhất cho bé mới bắt đầu. Sáng nào bé cũng ra kiểm tra lá non.', 7],
+  '6:mystery': [5, ['Bé rất thích', 'Hạt nảy mầm tốt'], 'Ý tưởng hạt bí ẩn quá hay! Bé đoán mãi tới khi ra lá thật mới biết là cây gì. Cả nhà cùng đoán rất vui.', 6, { reply: true }],
+  '7:bean': [5, ['Giao hàng nhanh', 'Bé rất thích'], 'Mua lần hai cho bé anh trồng cùng em. Đậu nảy mầm chỉ sau 3 ngày, hai anh em so cây trên web suốt.', 4, { reply: true }],
+  '8:storybook': [5, ['Bé rất thích', 'Đáng tiền'], 'Tranh vẽ dễ thương, câu chuyện hạt mầm đi tìm nắng làm bé nhớ cả tuần. Tối nào cũng đòi đọc lại.', 3],
 };
 
 /** Sprouty's answers, by how the review went. */
@@ -330,14 +242,14 @@ const REPLIES = {
 // ── The workshop ─────────────────────────────────────────────────────────
 
 const WORKSHOP = {
-  title: 'Vườn Rau Mầm Cuối Tuần',
-  description: 'Bé gieo hạt rau mầm vào khay, tự vẽ trang trí chậu và làm thí nghiệm nhỏ về ánh sáng và nước. Mỗi bé mang về một khay rau mầm và một thẻ nhật ký cây để chăm tiếp ở nhà.',
+  title: 'Vườn Rau Mầm Cuối Tuần — Buổi trải nghiệm',
+  description: 'Buổi trải nghiệm dùng thử (thu phí nguyên liệu ưu đãi 50.000đ/bé): bé gieo hạt rau mầm vào khay, tự vẽ trang trí chậu và làm thí nghiệm nhỏ về ánh sáng và nước. Mỗi bé mang về một khay rau mầm và thẻ nhật ký chăm cây ở nhà.',
   imageUrl: '/assets/images/workshop/2.jpg',
   dateTime: vn('11-14 15:00'),
   endTime: vn('11-14 17:00'),
   capacity: 24,
   ageRange: '4–9 tuổi',
-  price: 150000,
+  price: 50000,
 };
 
 // [family, children, ages, 'online'|'onsite'|'reward', booked at, checked in at | null, came, options]
@@ -405,7 +317,8 @@ async function undo() {
   const hidden = [];
   for (const name of NEW_PRODUCT_NAMES) {
     for (const p of await prisma.product.findMany({ where: { name }, select: { id: true } })) {
-      const used = await prisma.orderItem.count({ where: { productId: p.id } });
+      const used = (await prisma.orderItem.count({ where: { productId: p.id } }))
+        + (await prisma.virtualPlant.count({ where: { productId: p.id } }));
       if (used) {
         await prisma.product.update({ where: { id: p.id }, data: { status: 'draft' } });
         hidden.push(name);
@@ -665,6 +578,11 @@ async function create() {
   for (const [when, cust] of [...ORDERS, ...CANCELLED, ...VIP]) {
     const t = vn(when);
     if (!firstOrder[cust] || t < firstOrder[cust]) firstOrder[cust] = t;
+  }
+  for (const [family, , , , booked] of BOOKINGS) {
+    if (Array.isArray(family)) continue;
+    const t = vn(booked);
+    if (!firstOrder[family] || t < firstOrder[family]) firstOrder[family] = t;
   }
   const users = {};
   for (const [key, [, name]] of Object.entries(CUSTOMERS)) {
