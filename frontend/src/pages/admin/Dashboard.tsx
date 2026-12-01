@@ -446,7 +446,7 @@ export default function Dashboard() {
               <div className="db-stream-grid">
                 <Link className="db-stream-card is-shop" to="/admin/orders?kind=shop">
                   <div className="db-stream-head">
-                    <span className="db-stream-tag"><i />Cửa hàng Kit &amp; Sách</span>
+                    <span className="db-stream-tag"><i />Cửa hàng Bộ Kit</span>
                     <span className="db-stream-pct">{n(pct(shopStream.revenue, totalStreamRev))}%</span>
                   </div>
                   <strong className="db-stream-money">{formatPrice(shopStream.revenue)}</strong>

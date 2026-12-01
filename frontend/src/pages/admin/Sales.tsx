@@ -283,7 +283,7 @@ export default function Sales() {
     const kits = byCat('kit');
     const vip = byCat('membership');
     const books = byCat('book');
-    return [
+    const segments: Segment[] = [
       {
         key: 'kit',
         label: 'Bộ Kit trồng cây',
@@ -310,15 +310,18 @@ export default function Sales() {
         color: '#b67c19',
         to: '/admin/orders?kind=vip',
       },
-      {
+    ];
+    if (books.revenue > 0 || books.qty > 0) {
+      segments.push({
         key: 'book',
         label: 'Sách & Sổ tay',
         revenue: books.revenue,
         detail: `${number(books.qty)} cuốn đã bán`,
         color: '#4d7c8a',
         to: '/admin/orders?kind=shop',
-      },
-    ];
+      });
+    }
+    return segments;
   }, [rows, wsPaid, wsPending, wsTotals]);
 
   const loading = state === 'loading';
@@ -437,7 +440,7 @@ export default function Sales() {
                 ['all', 'Tất cả'],
                 ['kit', 'Bộ Kit'],
                 ['membership', 'Gói VIP'],
-                ['book', 'Sách & Sổ tay'],
+                ...(categoryCounts.book > 0 ? [['book', 'Sách & Sổ tay'] as [CategoryFilter, string]] : []),
               ] as Array<[CategoryFilter, string]>).map(([key, label]) => (
                 <button
                   key={key}

@@ -442,17 +442,19 @@ export default function Shop() {
         </div>
       </fieldset>
 
-      <fieldset className="sp-group">
-        <legend>Loại sản phẩm</legend>
-        <div className="sp-kinds">
-          {CATEGORIES.map((c) => (
-            <button key={c.value} type="button" aria-pressed={category === c.value} className={`sp-kind${category === c.value ? ' is-on' : ''}`} onClick={() => setCategory(c.value)}>
-              <span>{c.label}</span>
-              <em>{countIf('category', (p) => c.value === 'all' || p.cat === c.value)}</em>
-            </button>
-          ))}
-        </div>
-      </fieldset>
+      {products.some((p) => p.cat === 'book') && (
+        <fieldset className="sp-group">
+          <legend>Loại sản phẩm</legend>
+          <div className="sp-kinds">
+            {CATEGORIES.map((c) => (
+              <button key={c.value} type="button" aria-pressed={category === c.value} className={`sp-kind${category === c.value ? ' is-on' : ''}`} onClick={() => setCategory(c.value)}>
+                <span>{c.label}</span>
+                <em>{countIf('category', (p) => c.value === 'all' || p.cat === c.value)}</em>
+              </button>
+            ))}
+          </div>
+        </fieldset>
+      )}
     </>
   );
 

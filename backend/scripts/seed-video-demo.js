@@ -56,10 +56,10 @@ const CUSTOMERS = {
 };
 
 const EMPLOYEES = [
-  { email: 'phuoc.huynh@gmail.com', name: 'Huỳnh Trọng Phước' },
-  { email: 'ngan.nguyen@gmail.com', name: 'Nguyễn Thị Thanh Ngân' },
-  { email: 'dai.le@gmail.com', name: 'Lê Huỳnh Quốc Đại' },
-  { email: 'tung.pham@gmail.com', name: 'Phạm Xuân Tùng' },
+  { email: 'phuochuynh@gmail.com', name: 'Huỳnh Trọng Phước' },
+  { email: 'ngannguyen@gmail.com', name: 'Nguyễn Thị Thanh Ngân' },
+  { email: 'daile@gmail.com', name: 'Lê Huỳnh Quốc Đại' },
+  { email: 'tungpham@gmail.com', name: 'Phạm Xuân Tùng' },
 ];
 
 /** Test products that should not be on camera. */

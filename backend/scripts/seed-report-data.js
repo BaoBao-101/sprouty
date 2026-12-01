@@ -93,7 +93,7 @@ const KITS = {
 
 const KIT_PHOTOS = ['/assets/images/sprouty-icons/StandardVariant.png', '/assets/images/sprouty-icons/SmartVariant.png'];
 
-/** The four this script puts on sale, taking the shop from six to ten. */
+/** The two extra kits this script puts on sale, taking the shop from six to eight. */
 const NEW_PRODUCTS = {
   herb: {
     name: 'Rau Thơm Mix',
@@ -109,41 +109,26 @@ const NEW_PRODUCTS = {
     ageRange: '4–10 tuổi', collection: 'Bộ khởi đầu', emoji: '🌱', badge: null, bgColor: '#FEF5EA',
     images: [KIT_PHOTOS[1], KIT_PHOTOS[0]],
   },
-  storybook: {
-    name: 'Sách Tranh: Hành Trình Của Hạt Mầm',
-    description: 'Truyện tranh kể chuyện một hạt mầm nhỏ đi tìm nắng, nước và đất — giúp bé hiểu cây lớn lên thế nào trước khi tự tay gieo hạt.',
-    price: 95000, oldPrice: null, kit: false,
-    ageRange: '3–8 tuổi', collection: 'Sách & sổ tay', emoji: '📖', badge: null, bgColor: '#FFFBEB',
-    includes: ['Truyện tranh in màu khổ lớn', 'Câu hỏi gợi mở cuối sách', 'Trang tô màu hạt mầm'],
-    images: ['/assets/images/sprouty-icons/Tree.png'],
-  },
-  notebook: {
-    name: 'Sổ Tay Nhà Vườn Nhí',
-    description: 'Sổ để bé ghi chiều cao cây mỗi tuần, vẽ lá, dán ảnh và đánh dấu các mốc nảy mầm — tập thói quen quan sát như một nhà khoa học nhỏ.',
-    price: 79000, oldPrice: null, kit: false,
-    ageRange: '5–12 tuổi', collection: 'Sách & sổ tay', emoji: '📒', badge: null, bgColor: '#F0FDF4',
-    includes: ['Bảng theo dõi chiều cao theo tuần', 'Ô vẽ lá và dán ảnh', 'Trang ghi các mốc nảy mầm'],
-    images: ['/assets/images/sprouty-icons/MyTree.png'],
-  },
 };
 const NEW_PRODUCT_NAMES = Object.values(NEW_PRODUCTS).map((p) => p.name);
+const RETIRED_BOOK_NAMES = ['Sách Tranh: Hành Trình Của Hạt Mầm', 'Sổ Tay Nhà Vườn Nhí'];
 
 // ── The customers ────────────────────────────────────────────────────────
 
 const HCM = 'TP Hồ Chí Minh';
 const CUSTOMERS = {
-  c01: ['nhung.nguyen', 'Nguyễn Thị Hồng Nhung', '15 Nguyễn Thị Thập, Phường Tân Mỹ', HCM, 1],
-  c03: ['yen.le', 'Lê Hoàng Yến', '18 Võ Văn Ngân, Phường Thủ Đức', HCM, 2],
-  c05: ['tam.do', 'Đỗ Thanh Tâm', '120 Nam Kỳ Khởi Nghĩa, Phường Xuân Hoà', HCM, 1],
-  c07: ['thu.bui', 'Bùi Anh Thư', '9 Phan Đăng Lưu, Phường Phú Nhuận', HCM, 1],
-  c09: ['linh.dang', 'Đặng Mỹ Linh', '33 Quang Trung, Phường Gò Vấp', HCM, 2],
-  c12: ['oanh.phan', 'Phan Thị Kim Oanh', '45 Cộng Hoà, Phường Tân Sơn Hoà', HCM, 1],
-  c16: ['dang.vu', 'Vũ Hải Đăng', '102 Huỳnh Tấn Phát, Phường Tân Thuận', HCM, 1],
-  c21: ['nam.nguyenhoang', 'Nguyễn Hoàng Nam', '8 Trần Não, Phường An Khánh', HCM, 1],
+  c01: ['nhungnguyen', 'Nguyễn Thị Hồng Nhung', '15 Nguyễn Thị Thập, Phường Tân Mỹ', HCM, 1],
+  c03: ['yenle', 'Lê Hoàng Yến', '18 Võ Văn Ngân, Phường Thủ Đức', HCM, 2],
+  c05: ['tamdo', 'Đỗ Thanh Tâm', '120 Nam Kỳ Khởi Nghĩa, Phường Xuân Hoà', HCM, 1],
+  c07: ['thubui', 'Bùi Anh Thư', '9 Phan Đăng Lưu, Phường Phú Nhuận', HCM, 1],
+  c09: ['linhdang', 'Đặng Mỹ Linh', '33 Quang Trung, Phường Gò Vấp', HCM, 2],
+  c12: ['oanhphan', 'Phan Thị Kim Oanh', '45 Cộng Hoà, Phường Tân Sơn Hoà', HCM, 1],
+  c16: ['dangvu', 'Vũ Hải Đăng', '102 Huỳnh Tấn Phát, Phường Tân Thuận', HCM, 1],
+  c21: ['namnguyenhoang', 'Nguyễn Hoàng Nam', '8 Trần Não, Phường An Khánh', HCM, 1],
 };
 const phoneOf = (key) => `09123456${String(9 + Number(key.slice(1))).padStart(2, '0')}`;
 
-/** "Nguyễn Thị Hồng Nhung" → "hongnhung.nguyen": given name, family name, no accents. */
+/** "Nguyễn Thị Hồng Nhung" → "hongnhungnguyen": given name, family name, no accents or dots. */
 function nameSlug(name) {
   const words = name
     .normalize('NFD')
@@ -155,7 +140,7 @@ function nameSlug(name) {
     .filter(Boolean);
   if (words.length < 2) return words[0] || 'khachhang';
   const given = words.length === 2 ? words[1] : words.slice(-2).join('');
-  return `${given}.${words[0]}`;
+  return `${given}${words[0]}`;
 }
 
 /**
@@ -185,11 +170,11 @@ const ORDERS = [
   ['10-24 14:20', 'c01', [['tomato', 1]]],
   ['10-27 19:40', 'c05', [['sunflower', 1], ['carrot', 1]], { note: 'Mua thêm 2 bộ cho hai bé sinh đôi, gói riêng giúp mình nhé.' }],
   ['10-31 10:05', 'c03', [['corn', 1]], { by: 'staff' }],
-  ['11-03 16:30', 'c07', [['pepper', 1], ['notebook', 1]]],
+  ['11-03 16:30', 'c07', [['pepper', 1]]],
   ['11-07 11:10', 'c09', [['herb', 1]], { by: 'auto' }],
   ['11-11 20:15', 'c12', [['mystery', 1]], { manual: true }],
   ['11-15 09:50', 'c01', [['bean', 1]], { by: 'staff' }],
-  ['11-18 15:20', 'c16', [['storybook', 1]]],
+  ['11-18 15:20', 'c16', [['carrot', 1]]],
 ];
 
 /** Placed and never paid. */
@@ -220,11 +205,10 @@ const REVIEWS = {
   '2:carrot': [4, ['Hướng dẫn dễ hiểu', 'Cây 3D sinh động'], 'Cà rốt lên mầm hơi chậm (khoảng 9 ngày) nhưng thẻ hướng dẫn đã dặn trước nên bé không nản. Phần theo dõi củ phình trên web làm rất hay.', 11, { reply: true }],
   '3:corn': [5, ['Bé rất thích', 'Hướng dẫn dễ hiểu'], 'Bắp lên nhanh, cây thẳng và khoẻ. Bé học được cách đọc nhiệt độ, độ ẩm trên trang web, cô giáo ở lớp còn khen.', 8],
   '4:pepper': [4, ['Cây 3D sinh động', 'Hướng dẫn dễ hiểu'], 'Gieo 4 hạt lên 3 cây, cây ớt khoẻ. Bé thích nhất phần tự thụ phấn trên web. Trừ 1 sao vì trời lạnh hạt lên hơi chậm.', 9],
-  '4:notebook': [5, ['Đáng tiền', 'Bé rất thích'], 'Sổ có ô dán ảnh, ô vẽ lá và bảng ghi chiều cao từng tuần. Bé ghi chép đều đặn, tập được thói quen quan sát.', 9, { reply: true }],
   '5:herb': [5, ['Hạt nảy mầm tốt', 'Giao hàng nhanh'], 'Rau thơm mọc xanh tốt ở ban công, dễ trồng nhất cho bé mới bắt đầu. Sáng nào bé cũng ra kiểm tra lá non.', 7],
   '6:mystery': [5, ['Bé rất thích', 'Hạt nảy mầm tốt'], 'Ý tưởng hạt bí ẩn quá hay! Bé đoán mãi tới khi ra lá thật mới biết là cây gì. Cả nhà cùng đoán rất vui.', 6, { reply: true }],
   '7:bean': [5, ['Giao hàng nhanh', 'Bé rất thích'], 'Mua lần hai cho bé anh trồng cùng em. Đậu nảy mầm chỉ sau 3 ngày, hai anh em so cây trên web suốt.', 4, { reply: true }],
-  '8:storybook': [5, ['Bé rất thích', 'Đáng tiền'], 'Tranh vẽ dễ thương, câu chuyện hạt mầm đi tìm nắng làm bé nhớ cả tuần. Tối nào cũng đòi đọc lại.', 3],
+  '8:carrot': [5, ['Bé rất thích', 'Đóng gói cẩn thận'], 'Mua làm quà sinh nhật cho bé 5 tuổi, hộp chậu vẽ kèm màu nước rất dễ thương. Cả nhà cùng tô chậu và gieo hạt vui cả cuối tuần.', 3, { reply: true }],
 };
 
 /** Sprouty's answers, by how the review went. */
@@ -312,10 +296,10 @@ async function undo() {
   const people = await prisma.user.deleteMany({ where: { id: mine } });
   const restored = await restoreBackup();
 
-  // The four products: gone when nothing else was sold with them.
+  // Extra kits and retired book products: gone when nothing else uses them.
   const removed = [];
   const hidden = [];
-  for (const name of NEW_PRODUCT_NAMES) {
+  for (const name of [...NEW_PRODUCT_NAMES, ...RETIRED_BOOK_NAMES]) {
     for (const p of await prisma.product.findMany({ where: { name }, select: { id: true } })) {
       const used = (await prisma.orderItem.count({ where: { productId: p.id } }))
         + (await prisma.virtualPlant.count({ where: { productId: p.id } }));
@@ -596,7 +580,7 @@ async function create() {
     where: { role: 'employee', status: 'active' },
     orderBy: { createdAt: 'asc' },
   });
-  const preferred = ['phuoc.huynh@gmail.com', 'ngan.nguyen@gmail.com'];
+  const preferred = ['phuochuynh@gmail.com', 'ngannguyen@gmail.com'];
   const onDuty = [
     ...preferred.map((e) => staff.find((s) => s.email === e)).filter(Boolean),
     ...staff.filter((s) => !preferred.includes(s.email)),
