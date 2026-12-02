@@ -343,13 +343,6 @@ export default function AuditLog() {
               </div>
             </div>
           </div>
-
-          <div className="panel-subhead">Dữ liệu kèm theo</div>
-          {detail.metadata && Object.keys(detail.metadata as object).length > 0 ? (
-            <pre className="audit-meta">{JSON.stringify(detail.metadata, null, 2)}</pre>
-          ) : (
-            <div className="panel-empty">Không có dữ liệu kèm theo.</div>
-          )}
         </Modal>
       )}
     </>
