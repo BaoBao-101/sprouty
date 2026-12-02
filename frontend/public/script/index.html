@@ -1,31 +1,38 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="robots" content="noindex, nofollow" />
-  <meta name="theme-color" content="#2F5D3A" />
-  <title>Kịch bản Thuyết trình Outcome 3 · Sprouty</title>
+  <meta name="theme-color" content="#244933" />
+  <title>Sprouty — Kịch bản thuyết trình Outcome 3</title>
   <style>
     :root {
-      --bg: #F6F4EE;
-      --surface: #FFFCF7;
-      --surface-soft: #EEF4EA;
-      --surface-warm: #FBF4EB;
-      --border: #DCE6D7;
-      --border-warm: #EAD8C0;
-      --green: #2F5D3A;
-      --green-deep: #1E4127;
-      --sage: #588157;
-      --terra: #B85A2A;
-      --ink: #1C2A21;
-      --muted: #5A6B5F;
-      --earth: #6D5848;
-      --radius: 16px;
-      --font-scale: 1;
+      --bg: #f6f3ea;
+      --surface: #fdfbf6;
+      --surface-soft: #eef3ea;
+      --surface-warm: #f3ece0;
+      --ink: #1e2d23;
+      --ink-soft: #4e5f53;
+      --ink-muted: #6c7b70;
+      --green-deep: #244933;
+      --green-mid: #35684a;
+      --green-soft: #e2ede4;
+      --earth: #9d6230;
+      --earth-soft: #f6eadc;
+      --warn: #8c3f2e;
+      --warn-soft: #faece8;
+      --border: #dce3d7;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --script-size: 18px;
+      --max-w: 840px;
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     html, body {
       margin: 0;
@@ -33,490 +40,614 @@
       background: var(--bg);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      line-height: 1.6;
+      line-height: 1.55;
       overflow-x: hidden;
     }
 
-    button { font: inherit; color: inherit; cursor: pointer; }
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
 
-    /* Top Header */
+    svg.ico {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    /* Sticky Top Bar */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(255, 252, 247, 0.94);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      background: var(--green-deep);
+      color: #f7f4ec;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    .topbar-in {
-      max-width: 820px;
+    .topbar-inner {
+      max-width: var(--max-w);
       margin: 0 auto;
       padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       min-width: 0;
     }
 
-    .brand-mark {
+    .brand-badge {
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      background: var(--green);
-      color: #fff;
+      background: rgba(255, 255, 255, 0.12);
       display: grid;
       place-items: center;
+      color: #d6eadc;
       flex-shrink: 0;
     }
 
-    .brand-text { min-width: 0; }
     .brand-title {
       font-size: 15px;
-      font-weight: 800;
-      color: var(--green-deep);
-      line-height: 1.2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .brand-sub {
-      font-size: 11px;
-      color: var(--muted);
+      font-weight: 700;
+      letter-spacing: -0.01em;
       line-height: 1.2;
     }
 
-    .top-tools {
+    .brand-sub {
+      font-size: 11.5px;
+      color: #cde0d2;
+      line-height: 1.2;
+    }
+
+    .top-controls {
       display: flex;
       align-items: center;
       gap: 6px;
-      flex-shrink: 0;
+      flex-wrap: wrap;
     }
 
-    .icon-btn {
-      min-width: 40px;
-      min-height: 40px;
-      padding: 0 10px;
+    .lang-group {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.12);
       border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--green-deep);
-      font-size: 13px;
+      padding: 2px;
+    }
+
+    .lang-btn {
+      min-height: 36px;
+      min-width: 44px;
+      padding: 0 10px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #d8e8dc;
+      font-size: 12.5px;
       font-weight: 700;
+    }
+
+    .lang-btn.active {
+      background: #fdfbf6;
+      color: var(--green-deep);
+    }
+
+    .ctrl-btn {
+      min-height: 40px;
+      min-width: 40px;
+      padding: 0 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #f7f4ec;
+      font-size: 13px;
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 5px;
     }
-    .icon-btn:active { background: var(--surface-soft); }
-    .icon-btn[aria-pressed="true"] {
-      background: var(--green);
-      border-color: var(--green);
+
+    .ctrl-btn:active {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .timer-pill {
+      font-variant-numeric: tabular-nums;
+      padding: 0 11px;
+    }
+
+    .timer-pill.running {
+      background: #b8763e;
+      border-color: #d3965f;
       color: #fff;
     }
 
     /* Main Container */
     .wrap {
-      max-width: 820px;
+      max-width: var(--max-w);
       margin: 0 auto;
-      padding: 14px 14px 96px;
+      padding: 12px 14px 104px;
     }
 
-    /* Mode Switcher */
-    .modes {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      padding: 4px;
-      background: #E9EFE5;
-      border-radius: 12px;
-      margin-bottom: 14px;
-    }
-
-    .mode-btn {
-      min-height: 42px;
-      border: 0;
-      border-radius: 9px;
-      background: transparent;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: background 0.15s, color 0.15s;
-    }
-    .mode-btn.is-active {
-      background: var(--surface);
-      color: var(--green-deep);
-      box-shadow: 0 1px 3px rgba(30, 65, 39, 0.08);
-    }
-
-    /* Finance sub-bar (EN / VI switch + section banner) */
-    .fin-bar {
+    /* Progress + Numbers Panel */
+    .meta-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 12px;
-      padding: 10px 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-    }
-    .fin-bar-title {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--green-deep);
-    }
-    .fin-bar-sub {
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-    .lang-switch {
-      display: inline-flex;
-      gap: 4px;
-      padding: 3px;
-      background: #E9EFE5;
-      border-radius: 10px;
-    }
-    .lang-btn {
-      min-height: 36px;
-      padding: 0 12px;
-      border: 0;
-      border-radius: 8px;
-      background: transparent;
-      color: var(--muted);
-      font-size: 12.5px;
-      font-weight: 700;
-    }
-    .lang-btn.is-active {
-      background: var(--green);
-      color: #fff;
-    }
-    .transition-banner {
-      margin: 4px 0 14px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: var(--surface-soft);
-      border: 1px dashed var(--sage);
-      font-size: calc(15px * var(--font-scale));
-      color: var(--green-deep);
-    }
-    .transition-banner b {
-      display: block;
-      font-size: 11px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--sage);
-      margin-bottom: 4px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
     }
 
-    /* Cheat Numbers Panel */
-    .cheat-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      margin-bottom: 14px;
-      overflow: hidden;
-    }
-    .cheat-head {
-      width: 100%;
-      min-height: 46px;
-      padding: 10px 14px;
-      border: 0;
-      background: transparent;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+    .progress-chip {
       font-size: 13px;
-      font-weight: 800;
-      color: var(--green);
-      text-align: left;
-    }
-    .cheat-head-left {
+      color: var(--ink-soft);
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
-    .cheat-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      padding: 0 12px 12px;
-    }
-    .cheat-item {
-      background: var(--surface-soft);
+
+    .toggle-nums {
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 10px;
+      background: var(--surface);
+      color: var(--green-deep);
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
-    .cheat-item.warm {
-      background: var(--surface-warm);
-      border-color: var(--border-warm);
+
+    .nums-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
     }
-    .cheat-val {
+
+    @media (min-width: 640px) {
+      .nums-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .nums-grid.hidden {
+      display: none;
+    }
+
+    .num-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 11px;
+    }
+
+    .num-val {
       font-size: 16px;
       font-weight: 800;
       color: var(--green-deep);
-      font-variant-numeric: tabular-nums;
       line-height: 1.2;
     }
-    .cheat-item.warm .cheat-val { color: var(--terra); }
-    .cheat-lbl {
-      font-size: 11px;
-      color: var(--earth);
+
+    .num-lbl {
+      font-size: 11.5px;
+      color: var(--ink-muted);
       margin-top: 2px;
       line-height: 1.3;
     }
-    .cheat-box.is-collapsed .cheat-grid { display: none; }
-    .cheat-chevron { transition: transform 0.18s; }
-    .cheat-box.is-collapsed .cheat-chevron { transform: rotate(-90deg); }
 
-    /* Progress & Timer Strip */
-    .status-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .progress-pill {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--green);
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 12px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .timer-box {
-      display: inline-flex;
-      align-items: center;
+    /* Primary Mode Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 6px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 3px 6px 3px 12px;
-    }
-    .timer-val {
-      font-size: 13px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      color: var(--green-deep);
-      min-width: 42px;
-    }
-    .timer-val.is-over { color: var(--terra); }
-    .timer-btn {
-      min-height: 34px;
-      padding: 0 11px;
-      border-radius: 999px;
-      border: 0;
-      background: var(--green);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .timer-btn.is-ghost {
-      background: transparent;
-      color: var(--muted);
-      padding: 0 8px;
+      border-radius: 14px;
+      padding: 4px;
+      margin-bottom: 14px;
     }
 
-    /* Slide Number Rail (Horizontal Scrollable) */
+    .tab-btn {
+      min-height: 44px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      line-height: 1.15;
+      text-align: center;
+    }
+
+    @media (min-width: 640px) {
+      .tab-btn {
+        flex-direction: row;
+        gap: 6px;
+        font-size: 13.5px;
+      }
+    }
+
+    .tab-btn.active {
+      background: var(--green-deep);
+      color: #fdfbf6;
+    }
+
+    /* Slide Rail (Flashcard Mode) */
+    .rail-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 0 -2px 12px;
+      padding: 2px 2px 6px;
+      scrollbar-width: thin;
+    }
+
     .rail {
       display: flex;
       gap: 6px;
-      overflow-x: auto;
-      padding: 2px 0 10px;
-      margin-bottom: 6px;
-      scrollbar-width: none;
+      width: max-content;
     }
-    .rail::-webkit-scrollbar { display: none; }
+
     .rail-pill {
-      flex-shrink: 0;
       min-height: 40px;
-      padding: 0 12px;
+      padding: 0 11px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
-      color: var(--muted);
+      color: var(--ink-soft);
       font-size: 12.5px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      white-space: nowrap;
     }
-    .rail-pill.is-current {
-      background: var(--green);
-      border-color: var(--green);
-      color: #fff;
-    }
-    .rail-pill.is-done:not(.is-current) {
+
+    .rail-pill.learned {
+      border-color: #9ec0a8;
       background: var(--surface-soft);
-      border-color: #B9D1B3;
-      color: var(--green);
+      color: var(--green-deep);
     }
-    .dot-done {
+
+    .rail-pill.active {
+      background: var(--green-deep);
+      border-color: var(--green-deep);
+      color: #fdfbf6;
+    }
+
+    .rail-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
       background: currentColor;
+      opacity: 0.45;
     }
 
-    /* Script Card */
-    .card {
+    .rail-pill.learned .rail-dot {
+      opacity: 1;
+      background: var(--green-mid);
+    }
+
+    .rail-pill.active .rail-dot {
+      background: #c8e5cf;
+      opacity: 1;
+    }
+
+    /* Slide Card */
+    .slide-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: var(--radius-lg);
       padding: 18px 16px;
       margin-bottom: 14px;
     }
+
+    @media (min-width: 640px) {
+      .slide-card {
+        padding: 24px 24px;
+      }
+    }
+
     .card-top {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
-    }
-    .badge {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      color: var(--green);
-      background: var(--surface-soft);
-      border-radius: 999px;
-      padding: 4px 10px;
-    }
-    .time-tag {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--earth);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .card-title {
-      margin: 0 0 12px;
-      font-size: calc(18px * var(--font-scale));
-      font-weight: 800;
-      color: var(--green-deep);
-      line-height: 1.3;
-    }
-
-    /* Key Memory Bullets */
-    .keys {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-    .key-chip {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--green-deep);
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 4px 9px;
-    }
-
-    /* Spoken Script Paragraphs */
-    .speech {
-      font-size: calc(16.5px * var(--font-scale));
-      line-height: 1.75;
-      color: var(--ink);
-    }
-    .speech p {
-      margin: 0 0 12px;
-    }
-    .speech p:last-child { margin-bottom: 0; }
-    .speech strong {
-      color: var(--green-deep);
-      font-weight: 800;
-      background: #EAF3E6;
-      padding: 1px 4px;
-      border-radius: 4px;
-    }
-    .speech .hl-warm {
-      color: #8C3B14;
-      background: #FBE9D7;
-      font-weight: 800;
-      padding: 1px 4px;
-      border-radius: 4px;
-    }
-
-    /* Action Cue & Learned Toggle */
-    .cue {
-      margin-top: 14px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--surface-warm);
-      border: 1px solid var(--border-warm);
-      font-size: 13px;
-      color: var(--earth);
-      display: flex;
       align-items: flex-start;
-      gap: 8px;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
     }
-    .cue svg { flex-shrink: 0; margin-top: 2px; color: var(--terra); }
 
-    .card-foot {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
+    .badges {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
+      flex-wrap: wrap;
     }
-    .done-btn {
-      min-height: 42px;
-      padding: 0 14px;
+
+    .badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      line-height: 1.2;
+    }
+
+    .badge-part {
+      background: var(--green-soft);
+      color: var(--green-deep);
+    }
+
+    .badge-page {
+      background: var(--surface-warm);
+      color: var(--earth);
+    }
+
+    .badge-time {
+      background: #edf0ec;
+      color: var(--ink-soft);
+    }
+
+    .learned-btn {
+      min-height: 40px;
+      padding: 0 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      font-size: 13px;
+      background: var(--bg);
+      color: var(--ink-soft);
+      font-size: 12.5px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
     }
-    .done-btn.is-checked {
-      background: var(--surface-soft);
-      border-color: var(--sage);
+
+    .learned-btn.done {
+      background: var(--green-soft);
+      border-color: #9ec0a8;
       color: var(--green-deep);
+    }
+
+    .slide-title {
+      margin: 0 0 12px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+    }
+
+    .script-box {
+      background: #f9f7f1;
+      border-left: 3.5px solid var(--green-mid);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 15px 15px;
+      font-size: var(--script-size);
+      line-height: 1.68;
+      color: var(--ink);
+    }
+
+    .script-box p {
+      margin: 0 0 10px;
+    }
+
+    .script-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .hl {
+      color: var(--green-deep);
+      font-weight: 800;
+      background: #e5f0e7;
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+
+    .cue-box {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      line-height: 1.5;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .cue-transition {
+      background: var(--surface-soft);
+      border: 1px solid #c9decb;
+      color: var(--green-deep);
+    }
+
+    .cue-tip {
+      background: var(--earth-soft);
+      border: 1px solid #e6cfb5;
+      color: #6b431d;
+    }
+
+    .cue-warn {
+      background: var(--warn-soft);
+      border: 1px solid #e8c4bc;
+      color: var(--warn);
+    }
+
+    .cue-label {
+      font-weight: 800;
+      display: block;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 2px;
+    }
+
+    /* Full Script Section Headers */
+    .part-divider {
+      margin: 22px 0 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--green-deep);
+      color: #fdfbf6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .part-divider:first-child {
+      margin-top: 0;
+    }
+
+    .part-divider-title {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .part-divider-meta {
+      font-size: 12px;
+      color: #cce1d2;
+      font-weight: 600;
+    }
+
+    /* Responsive Summary Table */
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .section-h {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--green-deep);
+    }
+
+    .section-p {
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      min-width: 620px;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      background: #fff;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 11px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-soft);
+      color: var(--green-deep);
+      font-weight: 800;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tr.row-warn td {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .jump-link {
+      min-height: 36px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--green-deep);
+      font-weight: 700;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    /* Checklist alerts */
+    .checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .checklist li {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    .checklist li.urgent {
+      background: var(--warn-soft);
+      border-color: #e8c4bc;
+      color: var(--warn);
     }
 
     /* Q&A Accordion */
-    .qa-card {
+    .qa-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .qa-item {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      margin-bottom: 10px;
+      border-radius: var(--radius-lg);
       overflow: hidden;
     }
+
     .qa-q {
       width: 100%;
-      min-height: 54px;
+      min-height: 52px;
       padding: 14px 16px;
       border: 0;
       background: transparent;
@@ -524,793 +655,1048 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      font-size: calc(15px * var(--font-scale));
+      gap: 12px;
+      font-size: 15px;
       font-weight: 800;
-      color: var(--green-deep);
-      line-height: 1.4;
+      color: var(--ink);
+      line-height: 1.35;
     }
-    .qa-q svg { flex-shrink: 0; color: var(--sage); transition: transform 0.18s; }
-    .qa-card.is-open .qa-q svg { transform: rotate(180deg); }
+
+    .qa-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--earth);
+      background: var(--earth-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
     .qa-a {
       display: none;
       padding: 0 16px 16px;
-      font-size: calc(15.5px * var(--font-scale));
-      line-height: 1.7;
+      font-size: calc(var(--script-size) - 1px);
+      line-height: 1.65;
       color: var(--ink);
-      border-top: 1px solid #EEF3EB;
-      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      background: #f9f7f1;
+      padding-top: 13px;
     }
-    .qa-card.is-open .qa-a { display: block; }
-    .qa-a strong { color: var(--green-deep); }
 
-    /* Fixed Bottom Navigation for Single-Slide Mode */
+    .qa-item.open .qa-a {
+      display: block;
+    }
+
+    .qa-item.open .qa-chevron {
+      transform: rotate(180deg);
+    }
+
+    .qa-chevron {
+      transition: transform 0.18s ease;
+      color: var(--green-mid);
+    }
+
+    /* Bottom Fixed Nav for Flashcard Mode */
     .bottom-nav {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      z-index: 30;
-      background: rgba(255, 252, 247, 0.96);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      z-index: 25;
+      background: rgba(253, 251, 246, 0.96);
+      backdrop-filter: blur(8px);
       border-top: 1px solid var(--border);
       padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
     }
-    .bottom-nav-in {
-      max-width: 820px;
+
+    .bottom-nav.hidden {
+      display: none;
+    }
+
+    .bottom-inner {
+      max-width: var(--max-w);
       margin: 0 auto;
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
       gap: 10px;
     }
+
     .nav-btn {
       min-height: 46px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--green-deep);
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
     }
+
     .nav-btn.primary {
-      background: var(--green);
-      border-color: var(--green);
-      color: #fff;
+      background: var(--green-deep);
+      border-color: var(--green-deep);
+      color: #fdfbf6;
     }
+
     .nav-btn:disabled {
       opacity: 0.4;
       cursor: not-allowed;
     }
+
     .nav-pos {
       font-size: 13px;
       font-weight: 800;
-      color: var(--muted);
+      color: var(--ink-soft);
       font-variant-numeric: tabular-nums;
-      padding: 0 6px;
-    }
-
-    .hidden { display: none !important; }
-
-    @media (max-width: 520px) {
-      .modes { grid-template-columns: repeat(2, 1fr); }
-      .cheat-grid { grid-template-columns: repeat(2, 1fr); }
-      .card { padding: 16px 14px; }
+      text-align: center;
+      min-width: 64px;
     }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="topbar-in">
+    <div class="topbar-inner">
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22v-9" />
-            <path d="M12 13C12 8 16 5 21 5c0 5-3 9-9 8z" />
-            <path d="M12 15C12 11 8.5 8 4 8c0 4.5 2.5 7.5 8 7z" />
+        <div class="brand-badge" aria-hidden="true">
+          <svg class="ico" viewBox="0 0 24 24">
+            <path d="M12 21V11" />
+            <path d="M12 11C12 6.8 15.2 4 20 4c0 4.8-2.8 8-8 7Z" />
+            <path d="M12 14C12 10.2 9.2 7.5 4.5 7.5c0 4.2 2.5 6.8 7.5 6.5Z" />
           </svg>
         </div>
-        <div class="brand-text">
-          <div class="brand-title">Kịch bản Outcome 3 · Sprouty</div>
-          <div class="brand-sub">Phần Dev · 10 Slide · ~5 phút nói</div>
+        <div>
+          <div class="brand-title" id="brandTitle">Sprouty · Outcome 3</div>
+          <div class="brand-sub" id="brandSub">18 slide · ~7 phút · Bản chuẩn live</div>
         </div>
       </div>
-      <div class="top-tools">
-        <button type="button" class="icon-btn" id="btn-font-down" aria-label="Giảm cỡ chữ">A-</button>
-        <button type="button" class="icon-btn" id="btn-font-up" aria-label="Tăng cỡ chữ">A+</button>
+
+      <div class="top-controls">
+        <div class="lang-group" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" id="btnVi">VI</button>
+          <button type="button" class="lang-btn" id="btnEn">EN</button>
+        </div>
+        <button type="button" class="ctrl-btn" id="fontDown" aria-label="Decrease font size">A-</button>
+        <button type="button" class="ctrl-btn" id="fontUp" aria-label="Increase font size">A+</button>
+        <button type="button" class="ctrl-btn timer-pill" id="timerToggle" aria-label="Start or pause timer">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M9 2h6"/></svg>
+          <span id="timerText">00:00</span>
+        </button>
+        <button type="button" class="ctrl-btn" id="timerReset" aria-label="Reset timer">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
   <main class="wrap">
-    <!-- Mode Tabs -->
-    <div class="modes" role="tablist" aria-label="Chế độ học">
-      <button type="button" class="mode-btn is-active" data-mode="single" role="tab" aria-selected="true">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9h8M8 13h5"/></svg>
-        Từng slide
-      </button>
-      <button type="button" class="mode-btn" data-mode="all" role="tab" aria-selected="false">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-        Xem hết
-      </button>
-      <button type="button" class="mode-btn" data-mode="finance" role="tab" aria-selected="false">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg>
-        Tài chính
-      </button>
-      <button type="button" class="mode-btn" data-mode="qa" role="tab" aria-selected="false">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .8c0 1.7-2.5 2.2-2.5 3.7"/><path d="M12 17h.01"/></svg>
-        Hỏi đáp
+    <div class="meta-bar">
+      <div class="progress-chip" id="progressText"></div>
+      <button type="button" class="toggle-nums" id="toggleNums">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M7 16V9"/><path d="M12 16V5"/><path d="M17 16v-4"/></svg>
+        <span id="toggleNumsLabel">Số liệu nhớ nhanh</span>
       </button>
     </div>
 
-    <!-- 6 Golden Numbers Cheat Sheet -->
-    <section class="cheat-box" id="cheat-box">
-      <button type="button" class="cheat-head" id="cheat-toggle" aria-expanded="true">
-        <span class="cheat-head-left">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
-          6 con số vàng cần thuộc lòng
-        </span>
-        <svg class="cheat-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    <section class="nums-grid" id="numsGrid" aria-label="Key numbers"></section>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="cards" role="tab">
+        <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10"/><path d="M7 14h6"/></svg>
+        <span id="tabLblCards">Từng slide</span>
       </button>
-      <div class="cheat-grid">
-        <div class="cheat-item">
-          <div class="cheat-val">1.408.000đ</div>
-          <div class="cheat-lbl">Tổng đã thu (2 nguồn · 0đ nợ)</div>
-        </div>
-        <div class="cheat-item">
-          <div class="cheat-val">1.208.000đ</div>
-          <div class="cheat-lbl">Bộ Kit (85,8% · 10 đơn · 12 bộ)</div>
-        </div>
-        <div class="cheat-item warm">
-          <div class="cheat-val">200.000đ</div>
-          <div class="cheat-lbl">VIP tháng (14,2% · 10 gói · 20k)</div>
-        </div>
-        <div class="cheat-item">
-          <div class="cheat-val">21 → 8</div>
-          <div class="cheat-lbl">User → Khách mua (38,1%)</div>
-        </div>
-        <div class="cheat-item warm">
-          <div class="cheat-val">100% · 25%</div>
-          <div class="cheat-lbl">8/8 VIP tháng 1 · 2/8 gia hạn</div>
-        </div>
-        <div class="cheat-item">
-          <div class="cheat-val">4,8 ★</div>
-          <div class="cheat-lbl">10/10 đơn giao có review (12)</div>
-        </div>
-      </div>
-    </section>
+      <button type="button" class="tab-btn" data-tab="full" role="tab">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M5 6h14"/><path d="M5 12h14"/><path d="M5 18h10"/></svg>
+        <span id="tabLblFull">Xem hết</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="table" role="tab">
+        <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M9 4v16"/></svg>
+        <span id="tabLblTable">Bảng tổng hợp</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="qa" role="tab">
+        <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.5 1.5c0 1.8-2 2-2 3.2"/><path d="M12 17.5h.01"/></svg>
+        <span id="tabLblQa">Hỏi đáp</span>
+      </button>
+    </nav>
 
-    <!-- Progress & Timer -->
-    <div class="status-strip" id="status-strip">
-      <div class="progress-pill" id="progress-pill">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-        <span id="progress-text">Đã thuộc 0 / 11 phần</span>
-      </div>
-      <div class="timer-box">
-        <span class="timer-val" id="timer-val">00:00</span>
-        <button type="button" class="timer-btn" id="timer-toggle">Bấm giờ</button>
-        <button type="button" class="timer-btn is-ghost" id="timer-reset" aria-label="Đặt lại giờ">Đặt lại</button>
-      </div>
-    </div>
-
-    <!-- Slide Rail (only in single mode) -->
-    <nav class="rail" id="slide-rail" aria-label="Chọn nhanh slide"></nav>
-
-    <!-- Dynamic Content Area -->
-    <section id="content-area"></section>
+    <div id="content"></div>
   </main>
 
-  <!-- Fixed Bottom Nav (only in single mode) -->
-  <div class="bottom-nav" id="bottom-nav">
-    <div class="bottom-nav-in">
-      <button type="button" class="nav-btn" id="btn-prev">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-        Trước
+  <div class="bottom-nav" id="bottomNav">
+    <div class="bottom-inner">
+      <button type="button" class="nav-btn" id="prevBtn">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+        <span id="prevLbl">Trước</span>
       </button>
-      <span class="nav-pos" id="nav-pos">1 / 11</span>
-      <button type="button" class="nav-btn primary" id="btn-next">
-        Tiếp
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      <div class="nav-pos" id="navPos">1 / 18</div>
+      <button type="button" class="nav-btn primary" id="nextBtn">
+        <span id="nextLbl">Tiếp</span>
+        <svg class="ico" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
       </button>
     </div>
   </div>
 
   <script>
+    const UI = {
+      vi: {
+        brandTitle: "Sprouty · Kịch bản Outcome 3",
+        brandSub: "18 slide trọn bộ · ~7 phút · Khớp 100% web live",
+        numsShow: "Ẩn số liệu nhanh",
+        numsHide: "Số liệu nhớ nhanh",
+        tabs: { cards: "Từng slide", full: "Xem hết", table: "Bảng tổng hợp", qa: "Hỏi đáp" },
+        prev: "Trước",
+        next: "Tiếp",
+        learned: "Đã thuộc",
+        markLearned: "Đánh dấu thuộc",
+        progress: (done, total) => `Đã thuộc ${done}/${total} slide · Tổng ~7 phút 15 giây`,
+        canvaPage: (p) => `Canva tr.${p}`,
+        transitionLbl: "Câu chuyển sang phần tiếp theo",
+        tipLbl: "Ghi chú trình bày",
+        warnLbl: "Lưu ý đồng bộ Canva",
+        tableTitle: "Bảng tổng hợp toàn bộ Outcome 3 (18 slide chính thức)",
+        tableDesc: "Bấm vào nút mở slide ở cột cuối để nhảy thẳng tới phần luyện nói của slide đó. Toàn bộ số liệu khớp trực tiếp với trang sprouty.id.vn.",
+        tableCols: ["Slide", "Canva", "Phần & Nội dung", "Số liệu chốt", "Thời lượng", "Luyện"],
+        openSlide: "Học",
+        canvaFixTitle: "Danh sách cần dọn nhẹ trên Canva trước khi lên thuyết trình",
+        canvaFixes: [
+          { urgent: true, text: "XÓA trang 65 (Workshops cũ 21/24 bé · 1.000.000đ): Hệ thống hiện tập trung hoàn toàn vào 2 nguồn thu là Bộ Kit & Gói VIP Tháng, không còn doanh thu Workshop." },
+          { urgent: true, text: "XÓA trang 75 (Performance Review bị sót chữ template 'mental-health support'): Trang 78 đã là bản Performance Review chính thức của Sprouty." },
+          { urgent: false, text: "Cập nhật số tĩnh trên các trang 68, 69, 70, 76, 77, 78 theo đúng bộ số live 1.408.000đ (12 Kit + 10 VIP tháng, 8 người mua, biên gộp 79,7%, Opex 850k, lãi đóng góp +272,4k, CAC 62,5k) để khớp 100% với ảnh dashboard trang 64, 66, 67, 71 và 74." }
+        ],
+        qaTitle: "8 câu hỏi phản biện thường gặp & cách trả lời gọn",
+        qaDesc: "Bấm vào từng câu để mở lời thoại trả lời chuẩn theo phong cách tự tin, thẳng số liệu."
+      },
+      en: {
+        brandTitle: "Sprouty · Outcome 3 Script",
+        brandSub: "Full 18 slides · ~7 mins · Synced with live app",
+        numsShow: "Hide key numbers",
+        numsHide: "Key numbers",
+        tabs: { cards: "Slide Cards", full: "Full Script", table: "Summary Table", qa: "Q&A Defense" },
+        prev: "Prev",
+        next: "Next",
+        learned: "Learned",
+        markLearned: "Mark learned",
+        progress: (done, total) => `${done}/${total} slides memorized · Total ~7m 15s`,
+        canvaPage: (p) => `Canva p.${p}`,
+        transitionLbl: "Transition to Next Part",
+        tipLbl: "Delivery Cue",
+        warnLbl: "Canva Sync Note",
+        tableTitle: "Complete Outcome 3 Overview Table (18 Active Slides)",
+        tableDesc: "Tap any slide button to jump straight into its speaking card. Every metric matches live production data at sprouty.id.vn.",
+        tableCols: ["Slide", "Canva", "Part & Focus", "Anchor Metrics", "Time", "Study"],
+        openSlide: "Open",
+        canvaFixTitle: "Quick Canva Cleanup Checklist Before Presenting",
+        canvaFixes: [
+          { urgent: true, text: "DELETE Page 65 (old Workshop modal 1,000,000 VND): Sprouty now runs on 2 focused revenue streams only (Plant Kits + Monthly VIP), with zero Workshop revenue." },
+          { urgent: true, text: "DELETE Page 75 (leftover template text mentioning 'mental-health support'): Page 78 is already Sprouty's real Performance Review & Next Steps slide." },
+          { urgent: false, text: "Sync static figures on Pages 68–70 and 76–78 to the live 1,408,000 VND dataset (12 Kits + 10 Monthly VIP, 8 buyers, 79.7% gross margin, 850k opex, +272.4k contribution, 62.5k CAC) so they match live screenshots on Pages 64, 66, 67, 71, and 74." }
+        ],
+        qaTitle: "8 High-Probability Q&A Defense Answers",
+        qaDesc: "Tap any question to reveal a concise, metric-backed answer."
+      }
+    };
+
+    const KEY_NUMBERS = [
+      { val: "1.408.000đ", vi: "Doanh thu thực (100% đã thu)", en: "Live revenue (100% paid)" },
+      { val: "79,7%", vi: "Biên lợi nhuận gộp (1,122tr)", en: "Blended gross margin (1.122M)" },
+      { val: "+272,4k", vi: "Lãi đóng góp (+10,9% hoàn R&D)", en: "Contribution margin (10.9% R&D)" },
+      { val: "62,5k", vi: "CAC / khách (GP/CAC = 2.24x)", en: "CAC / buyer (2.24x GP/CAC)" },
+      { val: "21 → 8", vi: "21 tài khoản · 8 khách mua", en: "21 accounts · 8 paying buyers" },
+      { val: "12 + 10", vi: "12 Bộ Kit (8/8 SKU) + 10 VIP", en: "12 Kits (8/8 SKUs) + 10 VIP" },
+      { val: "4.8 / 5★", vi: "12 đánh giá (100% đơn giao)", en: "12 reviews (100% delivered)" },
+      { val: "+73,6%", vi: "Tăng doanh thu sau cải tiến", en: "Revenue uplift post-upgrade" }
+    ];
+
+    const PARTS = [
+      { id: 1, vi: "PHẦN 1 · SẢN PHẨM MVBP & MÔ HÌNH DOANH THU", en: "PART 1 · LIVE MVBP & REVENUE MODEL", pages: "59–61" },
+      { id: 2, vi: "PHẦN 2 · HOẠT ĐỘNG KINH DOANH & BẰNG CHỨNG KHÁCH HÀNG", en: "PART 2 · GO-TO-MARKET & CUSTOMER PIPELINE", pages: "62–64" },
+      { id: 3, vi: "PHẦN 3 · KẾT QUẢ THƯƠNG MẠI & TỶ LỆ MUA LẠI", en: "PART 3 · COMMERCIAL PERFORMANCE & RETENTION", pages: "66–67" },
+      { id: 4, vi: "PHẦN 4 · KINH TẾ ĐƠN VỊ, CHI PHÍ & HOÀN VỐN", en: "PART 4 · UNIT ECONOMICS, COSTS & CAPITAL RECOVERY", pages: "68–70" },
+      { id: 5, vi: "PHẦN 5 · PHẢN HỒI KHÁCH HÀNG, CẢI TIẾN & QUY TRÌNH BÁN", en: "PART 5 · CUSTOMER VOICE, SHIPPED UPGRADES & SALES LOOP", pages: "71–74" },
+      { id: 6, vi: "PHẦN 6 · ĐÁNH GIÁ PHỄU, HIỆU QUẢ NGÂN SÁCH & BƯỚC TIẾP THEO", en: "PART 6 · FUNNEL EVALUATION, EFFICIENCY & NEXT STEPS", pages: "76–78" }
+    ];
+
     const SLIDES = [
       {
-        id: 'intro',
-        short: 'Mở đầu',
-        badge: 'MỞ ĐẦU CHUYỂN TIẾP',
-        time: '~15 giây',
-        title: 'Lời mở đầu vào phần Kỹ thuật & MVBP',
-        keys: ['Chào thầy cô', 'Phụ trách kỹ thuật & sản phẩm', 'Chốt 4 ý chính'],
-        paragraphs: [
-          'Chào thầy cô và các bạn. Tiếp nối phần trình bày của nhóm, mình phụ trách mảng kỹ thuật và vận hành sản phẩm sẽ báo cáo kết quả triển khai thực tế hệ thống <strong>MVBP Sprouty</strong> trong chu kỳ chạy thật vừa qua.',
-          'Phần của mình gồm 4 nội dung chính: hệ thống đang chạy thực tế, minh chứng khách hàng và doanh thu, các cải tiến sản phẩm từ phản hồi, và mức độ sẵn sàng mở rộng.'
+        id: 1, part: 1, page: 59, time: "~15s",
+        titleVi: "Mở đầu Outcome 3 — Phát triển kinh doanh MVBP",
+        titleEn: "Opening: Outcome 3 — MVBP Business Development",
+        metricsVi: "1,408tr · 2 dòng thu · 100% live",
+        metricsEn: "1.408M VND · 2 streams · 100% live",
+        vi: [
+          "Chào thầy cô và các bạn. Tiếp theo, mình xin trình bày <span class='hl'>Outcome 3 — Phát triển kinh doanh MVBP</span> của Sprouty.",
+          "Trong phần này, nhóm sẽ chứng minh Sprouty không chỉ dừng ở ý tưởng, mà đã vận hành thật trên sản phẩm live, có <span class='hl'>khách hàng trả tiền thật</span>, có <span class='hl'>biên lãi dương</span> và đã cải tiến trực tiếp từ phản hồi của phụ huynh."
         ],
-        cue: 'Cười tự tin, nhìn thẳng thầy cô rồi bấm qua Slide 1.'
+        en: [
+          "Hello everyone. Next, I will present <span class='hl'>Outcome 3 — Sprouty's MVBP Business Development</span>.",
+          "In this section, we will demonstrate that Sprouty is beyond a concept: we are running a live production system with <span class='hl'>real paying parents</span>, a <span class='hl'>positive contribution margin</span>, and shipped product upgrades driven directly by customer feedback."
+        ],
+        tipVi: "Giọng tự tin, dứt khoát, nhìn thẳng hội đồng để mở mạch Outcome 3.",
+        tipEn: "Deliver with steady eye contact to anchor the shift into live business results."
       },
       {
-        id: 's1',
-        short: 'Slide 1',
-        badge: 'SLIDE 1 · MỤC 1A · MVBP PRODUCTION',
-        time: '~30 giây',
-        title: 'Sprouty MVBP — Đã vận hành đa nền tảng thực tế',
-        keys: ['Không phải mockup', '3 lớp: Web + API + App v1.5', 'Chu kỳ 21/10 – 23/11'],
-        paragraphs: [
-          'Điểm đầu tiên nhóm mình muốn nhấn mạnh: Sprouty <strong>không còn là bản vẽ hay mockup tĩnh</strong>, mà đã là một hệ sinh thái MVBP chạy thật trên môi trường production trong chu kỳ từ <strong>21/10 đến 23/11/2026</strong>.',
-          'Hệ thống gồm 3 lớp đồng bộ: <strong>Website</strong> tại sprouty.id.vn, <strong>Backend API</strong> tích hợp thanh toán QR tự động SePay và Plant Buddy AI, cùng <strong>ứng dụng Android phiên bản 1.5.0</strong> giúp bé chăm cây 3D và lưu hành trình thu hoạch.',
-          'Toàn bộ luồng từ đặt mua Kit, thanh toán QR đến tự động kích hoạt VIP đều đang chạy thật 100%.'
+        id: 2, part: 1, page: 60, time: "~25s",
+        titleVi: "Kiến trúc MVBP đang vận hành thực tế",
+        titleEn: "Live MVBP Architecture",
+        metricsVi: "Web Vercel · API Docker · APK v1.5.0",
+        metricsEn: "Web Vercel · Docker API · APK v1.5.0",
+        vi: [
+          "Về hạ tầng sản phẩm, MVBP của Sprouty đang chạy thực tế trên 3 thành phần đồng bộ.",
+          "Thứ nhất là Web <span class='hl'>sprouty.id.vn</span> triển khai trên Vercel với cửa hàng, khu vườn 3D và phân quyền 3 vai trò. Thứ hai là hệ thống Backend <span class='hl'>api.sprouty.id.vn</span> chạy Fastify và PostgreSQL trong Docker, tích hợp <span class='hl'>webhook thanh toán QR SePay</span>, trợ lý AI Buddy và Nhật ký hệ thống để truy vết minh bạch. Cuối cùng là ứng dụng <span class='hl'>Android APK v1.5.0</span> giúp bé chăm cây hằng ngày."
         ],
-        cue: 'Chỉ tay sang ảnh hộp Kit bên trái, rồi lướt nhanh 3 khối Web / API / Android bên phải.'
+        en: [
+          "On the product side, Sprouty's MVBP is running live across three integrated layers.",
+          "First, our <span class='hl'>sprouty.id.vn</span> storefront on Vercel delivers the shop, interactive 3D garden, and 3-role admin portal. Second, our Fastify and PostgreSQL backend at <span class='hl'>api.sprouty.id.vn</span> automates <span class='hl'>SePay QR webhooks</span>, AI Plant Buddy, and full audit logging. Third, our <span class='hl'>Android APK v1.5.0</span> brings daily plant care straight to mobile."
+        ],
+        tipVi: "Chỉ nhẹ vào 3 khối kiến trúc bên trái và 2 ảnh giao diện thật bên phải.",
+        tipEn: "Gesture toward the 3 architecture blocks on the left and the live UI previews on the right."
       },
       {
-        id: 's2',
-        short: 'Slide 2',
-        badge: 'SLIDE 2 · MỤC 1B · 2 LUỒNG DOANH THU',
-        time: '~30 giây',
-        title: '2 Luồng doanh thu cốt lõi tích hợp thanh toán tự động',
-        keys: ['Chỉ 2 nguồn doanh thu', '8 Bộ Kit: 89k – 119k', 'VIP tháng: 20k/tháng'],
-        paragraphs: [
-          'Về mô hình kinh doanh trên hệ thống, nhóm mình tập trung tinh gọn vào đúng <span class="hl-warm">2 nguồn doanh thu cốt lõi</span>, cả hai đều tích hợp thanh toán QR tự động:',
-          'Nguồn thứ nhất là <strong>8 bộ Kit trồng cây thật</strong> ở mức giá phổ thông dễ tiếp cận từ <strong>89.000đ đến 119.000đ</strong> một bộ — gồm hạt giống, chậu vẽ màu nước, đất nén và mã kích hoạt cây 3D.',
-          'Nguồn thứ hai là <span class="hl-warm">Gói VIP Garden theo tháng giá 20.000đ</span>, tự động mở khoá ngay sau khi chuyển khoản để mở chế độ ban đêm, Plant Buddy hiếm và tổng kết AI hàng tháng. Bộ Kit làm phễu đầu vào, còn VIP tháng tạo dòng tiền lặp lại.'
+        id: 3, part: 1, page: 61, time: "~25s",
+        titleVi: "Mô hình doanh thu 2 nguồn tinh gọn",
+        titleEn: "Focused 2-Stream Live Revenue Model",
+        metricsVi: "8 Bộ Kit (89k–119k) + VIP Tháng (20k)",
+        metricsEn: "8 Kits (89k–119k) + Monthly VIP (20k)",
+        vi: [
+          "Để giữ vận hành tinh gọn trong giai đoạn pilot, nhóm tập trung hoàn toàn vào <span class='hl'>2 nguồn thu cốt lõi</span> ngay trên website.",
+          "Nguồn thu thứ nhất là <span class='hl'>8 bộ Kit trồng cây tiêu chuẩn</span> giá từ <span class='hl'>89.000đ đến 119.000đ</span>, đi kèm mã kích hoạt cây 3D. Nguồn thu thứ hai là <span class='hl'>Gói Vườn VIP 20.000đ/tháng</span> — mở khóa chế độ Vườn Đêm, hiệu ứng thời tiết, thú cưng hiếm và báo cáo AI hằng tháng, tạo dòng tiền định kỳ."
         ],
-        cue: 'Nhấn rõ: Kit kéo khách vào, VIP 20k giữ chân và tạo doanh thu định kỳ.'
+        en: [
+          "To stay lean during our pilot, we focused strictly on <span class='hl'>two core revenue streams</span> live on the platform.",
+          "First, <span class='hl'>8 Standard Plant Kits</span> priced from <span class='hl'>89,000 to 119,000 VND</span>, each paired with a 3D garden activation code. Second, our <span class='hl'>20,000 VND/month VIP Garden Plan</span>—unlocking Night Mode, seasonal effects, rare companions, and monthly AI recaps to build recurring revenue."
+        ],
+        transitionVi: "Đó là nền tảng sản phẩm và mô hình thu. Tiếp theo, mình xin trình bày cách nhóm triển khai tiếp cận và chuyển đổi khách hàng thực tế.",
+        transitionEn: "With the live product and revenue model in place, let's look at how we acquired and converted real customers."
       },
       {
-        id: 's3',
-        short: 'Slide 3',
-        badge: 'SLIDE 3 · MỤC 3A · PHỄU & ĐƠN HÀNG KIT',
-        time: '~35 giây',
-        title: 'Phễu chuyển đổi thực tế: 21 User → 8 Khách mua Kit',
-        keys: ['21 user đăng ký', '8 khách mua (38,1%)', '10 đơn · 12 bộ Kit · 4,8★'],
-        paragraphs: [
-          'Sang Mục 3 về minh chứng khách hàng, bên phải là ảnh chụp trực tiếp trang quản trị đơn hàng trên <strong>sprouty.id.vn</strong>.',
-          'Trong chu kỳ chạy thật, web ghi nhận <strong>21 tài khoản đăng ký</strong>. Trong đó có <strong>8 khách hàng phát sinh đơn mua Bộ Kit</strong> — đạt tỷ lệ chuyển đổi <span class="hl-warm">38,1%</span>.',
-          '8 khách hàng này đặt thành công <strong>10 đơn hàng</strong> với tổng <strong>12 bộ Kit</strong> (chỉ có 1 đơn huỷ trước khi thanh toán). Đáng chú ý là <strong>100% đơn đã giao (10/10 đơn)</strong> đều được khách quay lại đánh giá, trung bình <strong>4,8/5 sao</strong>.'
+        id: 4, part: 2, page: 62, time: "~25s",
+        titleVi: "Các hoạt động phát triển kinh doanh",
+        titleEn: "Business Development Activities",
+        metricsVi: "6 nhóm hoạt động · 09–11/2026",
+        metricsEn: "6 execution pillars · Sep–Nov 2026",
+        vi: [
+          "Từ tháng 9 đến tháng 11 năm 2026, nhóm triển khai đồng bộ <span class='hl'>6 nhóm hoạt động kinh doanh</span> theo một chuỗi khép kín.",
+          "Bắt đầu từ nghiên cứu phụ huynh và kéo traffic qua <span class='hl'>Facebook Fanpage và TikTok</span>, sau đó tư vấn trực tiếp trên <span class='hl'>Messenger</span> để dẫn về website đặt hàng, xử lý thanh toán tự động, đóng gói giao tận tay và chăm sóc hậu mãi để giữ chân khách quay lại."
         ],
-        cue: 'Chỉ vào 3 con số bên trái trước, sau đó chỉ vào khung ảnh chụp thật /admin/orders bên phải.'
+        en: [
+          "Between September and November 2026, we executed <span class='hl'>six structured business development activities</span> end to end.",
+          "We combined parent research with organic outreach on <span class='hl'>Facebook and TikTok</span>, handled direct consultations over <span class='hl'>Messenger</span>, converted orders on our website with automated payment handling, fulfilled deliveries, and followed up with post-purchase care."
+        ],
+        tipVi: "Lướt nhanh theo chiều dọc bảng 6 dòng, không đọc nguyên văn từng ô.",
+        tipEn: "Summarize the 6-row table as one continuous loop—don't read every cell verbatim."
       },
       {
-        id: 's4',
-        short: 'Slide 4',
-        badge: 'SLIDE 4 · MỤC 3B · VIP THÁNG & GIA HẠN',
-        time: '~35 giây',
-        title: '100% khách mua Kit đăng ký VIP tháng · 2 khách gia hạn lần 2',
-        keys: ['8/8 khách mua VIP tháng 1', '2/8 gia hạn tháng 2 (25%)', '10 gói = 200.000đ'],
-        paragraphs: [
-          'Một minh chứng rất rõ về giá trị phần mềm nằm ở mảng <strong>Gói VIP tháng</strong>. Khi phụ huynh đã mua Kit và kích hoạt cây 3D, <strong>toàn bộ 8/8 khách mua Kit (100%)</strong> đều đăng ký thêm gói <strong>VIP 1 tháng giá 20.000đ</strong>.',
-          'Quan trọng hơn là không chỉ mua thử một lần: sau đúng 30 ngày, vào ngày 20/11 và 23/11 đã có <span class="hl-warm">2 trên 8 khách (25%)</span> — tức 100% nhóm khách mua từ tháng 10 — chủ động quay lại <strong>gia hạn gói VIP tháng lần thứ 2</strong>.',
-          'Tổng cộng mảng VIP bán được <strong>10 gói trả phí</strong>, thu đủ <strong>200.000đ</strong> và hoàn toàn không cộng dồn gói tặng 0đ.'
+        id: 5, part: 2, page: 63, time: "~20s",
+        titleVi: "Bằng chứng tư vấn khách hàng thực tế (Messenger)",
+        titleEn: "Real Customer Consultations (Messenger)",
+        metricsVi: "28 lượt inbox · Dẫn link shop & VIP",
+        metricsEn: "28 inquiries · Direct shop & VIP links",
+        vi: [
+          "Đây là các đoạn hội thoại thực tế của nhóm với phụ huynh trên Messenger.",
+          "Phụ huynh chủ yếu hỏi sự khác nhau giữa bộ <span class='hl'>Kit Tiêu chuẩn</span> và <span class='hl'>Kit Thông minh</span>, độ tuổi phù hợp cho bé và cách kích hoạt vườn 3D. Ngay khi tư vấn xong, nhóm gửi thẳng link <span class='hl'>sprouty.id.vn/shop</span> kèm gợi ý gói VIP để chốt đơn trực tiếp trên hệ thống."
         ],
-        cue: 'Nhấn giọng ở ý "chủ động gia hạn tháng thứ 2" — đây là điểm ăn tiền của mô hình Subscription.'
+        en: [
+          "Here are real Messenger conversations with interested parents.",
+          "Most questions focused on Standard versus Smart kit differences, age suitability, and how the 3D garden connects to the physical pot. Once answered, we sent direct links to <span class='hl'>sprouty.id.vn/shop</span> along with our VIP Garden offer to complete checkout smoothly."
+        ],
+        tipVi: "Chỉ nhanh 4 ảnh chat làm bằng chứng tương tác thật, giữ nhịp dưới 20 giây.",
+        tipEn: "Keep this slide snappy—point to the 4 real chats as proof of live demand."
       },
       {
-        id: 's5',
-        short: 'Slide 5',
-        badge: 'SLIDE 5 · MỤC 4A · TỔNG QUAN DOANH THU',
-        time: '~40 giây',
-        title: 'Doanh thu thực tế 1.408.000đ · Cơ cấu 2 nguồn & Xu hướng',
-        keys: ['Tổng thu 1.408.000đ (100%)', 'Kit 85,8% · VIP 14,2%', 'AOV Kit 120.800đ'],
-        paragraphs: [
-          'Tổng hợp hiệu quả thương mại ở Mục 4, tổng doanh thu thực thu đạt <strong>1.408.000đ</strong> — trạng thái <strong>100% đã thanh toán, 0đ công nợ</strong>.',
-          'Trên biểu đồ tròn cơ cấu: <strong>Bộ Kit trồng cây</strong> mang về <strong>1.208.000đ</strong>, chiếm <strong>85,8%</strong>, giá trị trung bình mỗi đơn đạt <strong>120.800đ</strong>. <strong>Gói VIP tháng</strong> đóng góp <span class="hl-warm">200.000đ (14,2%)</span>.',
-          'Nhìn sang biểu đồ cột theo ngày từ 21/10 đến 23/11, đơn hàng trải đều trong tháng với hai đỉnh 218k và 214k; đặc biệt <strong>2 cột màu vàng cuối kỳ</strong> ngày 20/11 và 23/11 chính là tiền gia hạn VIP tháng thứ 2.'
+        id: 6, part: 2, page: 64, time: "~25s",
+        titleVi: "Phễu bán hàng & Bằng chứng đơn hàng live",
+        titleEn: "Sales Pipeline & Verified Customer Evidence",
+        metricsVi: "21 TK · 8 khách mua · 10/11 đơn Kit · 100% review",
+        metricsEn: "21 accounts · 8 buyers · 10/11 Kit orders · 100% reviews",
+        vi: [
+          "Kết quả chuyển đổi được ghi nhận trực tiếp trong trang quản trị đơn hàng.",
+          "Trong kỳ pilot, hệ thống đạt <span class='hl'>21 tài khoản khách hàng hoạt động</span>, trong đó có <span class='hl'>8 phụ huynh mua hàng thật</span>, tạo ra <span class='hl'>10 trên 11 đơn Kit đã thanh toán và giao thành công</span> — chỉ 1 đơn hủy trước khi chuyển khoản — cùng <span class='hl'>10 lượt mua Gói VIP tháng</span> và <span class='hl'>100% đơn đã giao đều để lại đánh giá</span>."
         ],
-        cue: 'Chỉ lần lượt: Tổng 1,408tr → Biểu đồ tròn → 2 cột vàng ở cuối biểu đồ cột.'
+        en: [
+          "Every conversion is tracked live inside our admin order ledger.",
+          "During the pilot, we registered <span class='hl'>21 active customer accounts</span>, converting <span class='hl'>8 paying parents</span> into <span class='hl'>10 out of 11 paid and delivered Kit orders</span>—with just one pre-payment cancellation—plus <span class='hl'>10 paid Monthly VIP plans</span> and <span class='hl'>100% review coverage</span> across delivered orders."
+        ],
+        warnVi: "Nhớ XÓA trang 65 (Workshops cũ) trên Canva để nhảy thẳng từ trang 64 sang trang 66!",
+        warnEn: "Remember to DELETE Page 65 (old Workshop slide) on Canva so you jump cleanly from p.64 to p.66!",
+        transitionVi: "Từ bằng chứng từng đơn hàng, hãy cùng xem bức tranh kết quả thương mại tổng thể của Sprouty.",
+        transitionEn: "Moving from individual order proof, let's examine our overall commercial performance."
       },
       {
-        id: 's6',
-        short: 'Slide 6',
-        badge: 'SLIDE 6 · MỤC 4B · TOP SKU & GIỮ CHÂN',
-        time: '~35 giây',
-        title: 'Hiệu quả theo sản phẩm & Tỷ lệ mua lại / gia hạn',
-        keys: ['Phủ 8/8 SKU Kit', '25% mua lại Kit (2/8)', 'Top: VIP, Đậu Leo, Cà Rốt, Rau Thơm'],
-        paragraphs: [
-          'Xét theo từng sản phẩm, toàn bộ <strong>8/8 bộ Kit đang mở bán đều có đơn hàng thật</strong>, không có mã nào bị tồn.',
-          'Dẫn đầu doanh thu là <strong>Gói VIP 1 tháng (200k)</strong>, theo sát là các dòng Kit dễ trồng được phụ huynh chọn nhiều nhất gồm <strong>Đậu Leo Xanh (198k)</strong>, <strong>Cà Rốt Cam (198k)</strong> và <strong>Rau Thơm Mix (190k)</strong>.',
-          'Điểm sáng nhất trên slide này là khả năng giữ chân khách: <span class="hl-warm">25% khách mua Kit (2/8 khách)</span> quay lại đặt đơn Kit thứ 2 trong vòng 30 ngày, đi cùng <strong>100% mua VIP tháng 1</strong> và <strong>25% gia hạn tháng 2</strong>.'
+        id: 7, part: 3, page: 66, time: "~25s",
+        titleVi: "Kết quả thương mại — Tổng quan doanh thu",
+        titleEn: "Commercial Performance — Revenue Overview",
+        metricsVi: "1.408.000đ · 85,8% Kit · 14,2% VIP · 25% mua lại",
+        metricsEn: "1,408,000 VND · 85.8% Kits · 14.2% VIP · 25% repeat",
+        vi: [
+          "Trên dashboard kinh doanh trực tiếp, Sprouty đạt tổng doanh thu thực thu <span class='hl'>1.408.000đ</span>, đạt <span class='hl'>100% tỷ lệ thu tiền</span> và không có công nợ chưa thanh toán.",
+          "Cơ cấu doanh thu gồm <span class='hl'>1.208.000đ từ Bộ Kit trồng cây</span> chiếm <span class='hl'>85,8%</span>, và <span class='hl'>200.000đ từ Gói VIP tháng</span> chiếm <span class='hl'>14,2%</span>. Đặc biệt, <span class='hl'>25% khách hàng đã quay lại mua lần 2</span> cùng điểm đánh giá trung bình <span class='hl'>4,8/5 sao</span>."
         ],
-        cue: 'Chốt mạnh 2 con số ở hai thẻ lớn bên phải: 25% mua lặp lại Kit và 100% / 25% VIP.'
+        en: [
+          "On our live business dashboard, Sprouty generated <span class='hl'>1,408,000 VND</span> in collected revenue with a <span class='hl'>100% payment collection rate</span> and zero unpaid receivables.",
+          "Plant Kits contributed <span class='hl'>1,208,000 VND</span>, or <span class='hl'>85.8%</span> of revenue, while the Monthly VIP Plan added <span class='hl'>200,000 VND</span>, or <span class='hl'>14.2%</span>. Notably, <span class='hl'>25% of buyers placed repeat orders</span> with an average rating of <span class='hl'>4.8 out of 5 stars</span>."
+        ],
+        tipVi: "Chỉ vào ô màu xanh đậm 1.408.000đ và thanh tỷ trọng 85,8% / 14,2%.",
+        tipEn: "Point to the dark-green 1,408,000 VND card and the 85.8% / 14.2% revenue split bar."
       },
       {
-        id: 's7',
-        short: 'Slide 7',
-        badge: 'SLIDE 7 · MỤC 6A · PHẢN HỒI KHÁCH HÀNG',
-        time: '~30 giây',
-        title: 'Phản hồi xác thực: 100% đơn giao được đánh giá (TB 4,8★)',
-        keys: ['Chống review ảo', '10/10 đơn · 12 review · 4,8★', '6/8 dòng Kit đạt 5,0★'],
-        paragraphs: [
-          'Sang Mục 6 về phản hồi khách hàng. Để đảm bảo đánh giá hoàn toàn trung thực, hệ thống chỉ cho phép <strong>đơn hàng đã giao thành công</strong> gửi review.',
-          'Kết quả đạt <strong>100% độ phủ (10/10 đơn giao)</strong> với <strong>12 đánh giá</strong>, điểm trung bình <strong>4,8/5 sao</strong>. Có tới 6/8 dòng Kit đạt 5 sao tuyệt đối.',
-          'Phụ huynh rất thích bộ chậu vẽ màu nước và việc bé hứng thú đối chiếu cây thật với cây 3D mỗi ngày. Hai góp ý 4 sao ở Cà Rốt và Ớt Lửa chủ yếu vì trời mát nên hạt nảy mầm chậm hơn một chút.'
+        id: 8, part: 3, page: 67, time: "~25s",
+        titleVi: "Phân tích danh mục SKU & Tỷ lệ gia hạn VIP",
+        titleEn: "SKU Traction & Repeat Buyers",
+        metricsVi: "9/10 SKU có đơn · 100% VIP tháng 1 · 25% gia hạn tháng 2",
+        metricsEn: "9/10 SKUs selling · 100% Month-1 VIP · 25% Month-2 renewal",
+        vi: [
+          "Đi sâu vào cơ cấu sản phẩm, <span class='hl'>9 trên 10 SKU đang mở bán đều phát sinh đơn hàng</span> — gồm trọn bộ <span class='hl'>8/8 dòng Kit</span> và Gói VIP tháng, cho thấy nhu cầu phân bổ đều chứ không lệ thuộc một món duy nhất.",
+          "Dẫn đầu là <span class='hl'>Gói VIP tháng (200k)</span>, <span class='hl'>Đậu Leo Xanh (198k)</span> và <span class='hl'>Cà Rốt Cam (198k)</span>. Quan trọng hơn, <span class='hl'>100% phụ huynh mua Kit đều kích hoạt VIP tháng đầu</span> và <span class='hl'>25% đã tự động gia hạn sang tháng thứ 2</span>."
         ],
-        cue: 'Nhấn mạnh "chỉ đơn đã giao thật mới được viết review" để tăng độ tin cậy.'
+        en: [
+          "Looking at product mix, <span class='hl'>9 out of 10 published SKUs generated sales</span>—covering all <span class='hl'>8 Plant Kits</span> plus the Monthly VIP plan—proving healthy demand across the catalog.",
+          "Top performers were the <span class='hl'>Monthly VIP Plan (200k)</span>, <span class='hl'>Green Climbing Bean (198k)</span>, and <span class='hl'>Orange Carrot (198k)</span>. Crucially, <span class='hl'>100% of Kit buyers adopted Month-1 VIP</span> and <span class='hl'>25% renewed into Month 2</span>."
+        ],
+        transitionVi: "Vậy với doanh thu và tỷ lệ mua lại đó, cấu trúc giá vốn, chi phí và biên lợi nhuận thực tế của Sprouty ra sao? Mình xin chuyển sang phần Tài chính.",
+        transitionEn: "Now that we've seen commercial traction and renewals, let's examine our unit economics, cost structure, and capital recovery."
       },
       {
-        id: 's8',
-        short: 'Slide 8',
-        badge: 'SLIDE 8 · MỤC 6B · 3 NÂNG CẤP MVBP',
-        time: '~35 giây',
-        title: '3 Nâng cấp MVBP thực tế từ phản hồi vận hành',
-        keys: ['App Android v1.2 → v1.5', 'Tinh gọn 8 Kit giá 89k–119k', 'Chuẩn hoá báo cáo 2 nguồn'],
-        paragraphs: [
-          'Từ phản hồi của phụ huynh và thực tế vận hành, đội kỹ thuật đã phát hành ngay <strong>3 nâng cấp quan trọng</strong>:',
-          'Thứ nhất, nâng cấp <strong>App Android từ bản 1.2 lên 1.5.0</strong>, đưa vườn cây 3D và Hành trình thu hoạch lên điện thoại với giao diện ít chữ, nhiều hình cho bé dễ dùng.',
-          'Thứ hai, <strong>tinh gọn danh mục còn đúng 8 bộ Kit phổ thông (89k–119k)</strong>, liệt kê minh bạch từng vật phẩm trong hộp và hồ sơ từng loài cây.',
-          'Thứ ba, <strong>chuẩn hoá Dashboard & Báo cáo bán hàng theo đúng 2 nguồn doanh thu</strong>, loại bỏ gói tặng 0đ và tách sạch Nhật ký hoạt động để quản trị minh bạch.'
+        id: 9, part: 4, page: 68, time: "~25s",
+        titleVi: "Giá vốn (COGS) & Cơ sở định giá",
+        titleEn: "COGS & Selling Price Rationale",
+        metricsVi: "COGS Kit 23,8k · Giá 89k–119k · Biên 76,4% · VIP ~100%",
+        metricsEn: "Kit COGS 23.8k · Price 89k–119k · 76.4% GM · VIP ~100%",
+        vi: [
+          "Bắt đầu với kinh tế đơn vị, nhóm định giá để phù hợp với các gia đình thành thị có thu nhập <span class='hl'>25 đến 40 triệu đồng mỗi tháng</span>.",
+          "Mỗi Bộ Kit Tiêu chuẩn có giá vốn trực tiếp chỉ <span class='hl'>23.800đ</span> và giá bán từ <span class='hl'>89.000đ đến 119.000đ</span>, mang lại <span class='hl'>biên lợi nhuận gộp 76,4%</span> — tương đương gần <span class='hl'>77.000đ lãi gộp mỗi bộ</span>. Kết hợp với <span class='hl'>Gói VIP tháng 20.000đ</span> có biên lợi nhuận số gần <span class='hl'>100%</span>, mô hình tạo vùng đệm lợi nhuận rất khỏe để hoàn vốn nhanh."
         ],
-        cue: 'Chỉ vào mockup điện thoại App v1.5 bên trái rồi đếm nhanh 1 – 2 – 3 bên phải.'
+        en: [
+          "Starting with our unit economics, we priced Sprouty for urban households earning <span class='hl'>25 to 40 million VND per month</span>.",
+          "Each Standard Plant Kit carries a direct COGS of just <span class='hl'>23,800 VND</span> against a selling price of <span class='hl'>89,000 to 119,000 VND</span>, delivering a <span class='hl'>76.4% gross margin</span>—nearly <span class='hl'>77,000 VND in gross profit per kit</span>. Paired with our <span class='hl'>20,000 VND Monthly VIP plan</span> at nearly <span class='hl'>100% digital margin</span>, we built a strong margin buffer for fast capital recovery."
+        ],
+        warnVi: "Cập nhật bảng giá trên Canva tr.68 từ 130k–170k về đúng 89k–119k (76,4%) + Gói VIP 20k (~100%).",
+        warnEn: "Update the static table on Canva p.68 from 130k–170k to 89k–119k (76.4%) + 20k Monthly VIP (~100%)."
       },
       {
-        id: 's9',
-        short: 'Slide 9',
-        badge: 'SLIDE 9 · MỤC 7A · SẴN SÀNG KINH DOANH',
-        time: '~30 giây',
-        title: 'Hệ thống sẵn sàng vận hành & mở rộng kinh doanh',
-        keys: ['Web + API + App ổn định', 'SePay QR tự động 100%', 'RBAC 3 vai trò · Bảo mật OWASP'],
-        paragraphs: [
-          'Ở Mục 7 về mức độ sẵn sàng kinh doanh dưới góc độ kỹ thuật, Sprouty đã đạt đủ 4 nền tảng để mở rộng quy mô:',
-          'Hạ tầng <strong>đa nền tảng chạy ổn định</strong> (Web Vercel, API Docker VPS, Android v1.5); thanh toán và gia hạn VIP <strong>tự động hoàn toàn qua SePay QR</strong> không cần duyệt tay;',
-          'Quản trị chặt chẽ với <strong>phân quyền 3 vai trò</strong> (Khách / Nhân viên / Admin) cùng Audit Log theo dõi vận hành; và đã rà soát bảo mật theo <strong>OWASP</strong>, hiển thị mượt trên cả điện thoại lẫn iPad.'
+        id: 10, part: 4, page: 69, time: "~25s",
+        titleVi: "Chi phí phát triển (R&D) & Vận hành (Opex)",
+        titleEn: "Development & Operating Expenses",
+        metricsVi: "R&D 2,5tr (1 lần) · Opex 850k (tiết kiệm 73%)",
+        metricsEn: "2.5M one-time R&D · 850k period Opex (73% under budget)",
+        vi: [
+          "Về chi phí, nhóm tách bạch rõ ràng thành 2 nhóm.",
+          "Nhóm thứ nhất là <span class='hl'>2,5 triệu đồng chi phí R&D đầu tư một lần</span> — bao gồm thử nghiệm mạch IoT, dựng nền tảng web và thiết kế bao bì. Nhóm thứ hai là <span class='hl'>850.000đ chi phí vận hành thực tế trong kỳ pilot</span> — gồm <span class='hl'>500.000đ Marketing</span> và <span class='hl'>350.000đ duy trì server/domain</span>, tiết kiệm được tới <span class='hl'>73% so với ngân sách 3,2 triệu dự kiến</span>."
         ],
-        cue: 'Đọc nhịp gọn qua 4 ô 2×2, chốt ở thanh trạng thái LIVE HTTP 200 OK phía dưới.'
+        en: [
+          "On the cost side, we separated spending into two transparent buckets.",
+          "First, <span class='hl'>2.5 million VND in one-time R&D</span>—covering IoT prototyping, web platform setup, and packaging. Second, just <span class='hl'>850,000 VND in actual period operating expenses</span>—<span class='hl'>500,000 VND for Marketing</span> and <span class='hl'>350,000 VND for web and VPS hosting</span>—coming in <span class='hl'>73% under our initial 3.2 million VND budget</span>."
+        ],
+        warnVi: "Cập nhật Opex thực tế trên Canva tr.69 về 850.000đ (500k MKT + 350k Web/VPS).",
+        warnEn: "Update actual Opex on Canva p.69 to 850,000 VND (500k MKT + 350k Web/VPS)."
       },
       {
-        id: 's10',
-        short: 'Slide 10',
-        badge: 'SLIDE 10 · MỤC 7B · LỘ TRÌNH & DEMO LIVE',
-        time: '~30 giây',
-        title: '3 Ưu tiên kỹ thuật tiếp theo & Mời quét QR trải nghiệm',
-        keys: ['Funnel Analytics', 'Push nhắc tưới & gia hạn VIP', 'IoT Realtime & App Store'],
-        paragraphs: [
-          'Trong giai đoạn tiếp theo, nhóm kỹ thuật ưu tiên 3 hạng mục phục vụ trực tiếp cho tăng trưởng doanh thu:',
-          'Một là <strong>Funnel Analytics</strong> đo tự động tỷ lệ chuyển đổi từng bước. Hai là <strong>Push & Email tự động</strong> nhắc bé tưới cây mỗi ngày và nhắc gia hạn VIP trước ngày hết hạn. Ba là mở rộng <strong>cảm biến IoT thời gian thực</strong> cho dòng Smart Kit và phát hành lên Google Play / App Store.',
-          'Thầy cô có thể quét mã QR trên màn hình để trải nghiệm trực tiếp <strong>sprouty.id.vn</strong>. Tiếp theo mình xin nhường lời cho bạn phụ trách mảng Business/Finance trình bày tiếp. Cảm ơn thầy cô đã lắng nghe!'
+        id: 11, part: 4, page: 70, time: "~25s",
+        titleVi: "Lợi nhuận đóng góp & Lộ trình hoàn vốn R&D",
+        titleEn: "Contribution Margin & Capital Recovery",
+        metricsVi: "Lãi gộp 1,122tr (79,7%) · Lãi đóng góp +272,4k · Hoàn 10,9% R&D",
+        metricsEn: "1.122M GP (79.7%) · +272.4k Contribution · 10.9% R&D payback",
+        vi: [
+          "Nhìn vào kết quả tài chính thực tế: từ <span class='hl'>1.408.000đ doanh thu</span> trên 12 bộ Kit và 10 gói VIP, sau khi trừ <span class='hl'>285.600đ giá vốn</span>, Sprouty đạt <span class='hl'>1.122.400đ lợi nhuận gộp</span> — tức <span class='hl'>biên lãi gộp tổng hợp 79,7%</span>.",
+          "Trừ tiếp <span class='hl'>850.000đ chi phí vận hành</span>, nhóm đạt <span class='hl'>lợi nhuận đóng góp dương +272.400đ</span>, hoàn ngay <span class='hl'>10,9% vốn R&D</span> ngay trong giai đoạn pilot và chỉ cần thêm khoảng <span class='hl'>23 đơn combo Kit + VIP</span> để hòa vốn toàn bộ R&D."
         ],
-        cue: 'Chỉ vào QR Code ở góc dưới, mỉm cười và chuyển mic cho thành viên tiếp theo.'
+        en: [
+          "Looking at our pilot P&L: from <span class='hl'>1,408,000 VND in live revenue</span> across 12 kits and 10 VIP plans, deducting <span class='hl'>285,600 VND in COGS</span> leaves <span class='hl'>1,122,400 VND in gross profit</span>—a <span class='hl'>79.7% blended gross margin</span>.",
+          "After covering <span class='hl'>850,000 VND in period operating costs</span>, we delivered a <span class='hl'>positive contribution margin of +272,400 VND</span>, recovering <span class='hl'>10.9% of our R&D capital</span> right out of the gate and needing just <span class='hl'>23 more Kit+VIP orders</span> to reach 100% R&D break-even."
+        ],
+        warnVi: "Cập nhật bảng P&L trên Canva tr.70 về đúng 1,408tr / 285,6k COGS / 1,122tr GP (79,7%) / +272,4k.",
+        warnEn: "Sync the P&L table on Canva p.70 to 1.408M / 285.6k COGS / 1.122M GP (79.7%) / +272.4k.",
+        transitionVi: "Bên cạnh hiệu quả tài chính dương, động lực tăng trưởng của Sprouty đến từ việc lắng nghe phụ huynh và cải tiến sản phẩm liên tục.",
+        transitionEn: "Beyond positive unit economics, our real growth driver is listening to parents and shipping rapid product upgrades."
+      },
+      {
+        id: 12, part: 5, page: 71, time: "~20s",
+        titleVi: "Tiếng nói khách hàng — Đánh giá đã xác thực",
+        titleEn: "Voice of Customer — Verified Ratings",
+        metricsVi: "4,8/5★ · 12 đánh giá · 10/10 đơn (100%) · 0 báo cáo",
+        metricsEn: "4.8/5★ · 12 reviews · 10/10 orders (100%) · 0 flags",
+        vi: [
+          "Trên trang quản trị đánh giá đã xác thực, Sprouty đạt điểm trung bình <span class='hl'>4,8 trên 5 sao</span> từ <span class='hl'>12 lượt đánh giá</span>.",
+          "Điểm đáng tự hào là <span class='hl'>100% đơn hàng đã giao (10/10 đơn) đều gửi lại phản hồi</span>, có tới <span class='hl'>6 trên 8 dòng Kit đạt tuyệt đối 5,0 sao</span> và <span class='hl'>0 khiếu nại chất lượng</span>. Các góp ý nhỏ về việc theo dõi độ ẩm và trải nghiệm ban đêm đã trở thành đầu vào trực tiếp cho bản cập nhật tiếp theo."
+        ],
+        en: [
+          "In our verified review dashboard, Sprouty achieved an average rating of <span class='hl'>4.8 out of 5 stars</span> across <span class='hl'>12 verified reviews</span>.",
+          "Notably, <span class='hl'>100% of delivered orders (10 out of 10) submitted feedback</span>, with <span class='hl'>6 out of 8 Kits scoring a perfect 5.0 stars</span> and <span class='hl'>zero quality complaints</span>. Minor parent suggestions on easier moisture cues and evening engagement fed straight into our next release."
+        ],
+        tipVi: "Nhấn mạnh thanh xanh 10/10 (100%) và điểm 4.8/5 trên ảnh chụp thật.",
+        tipEn: "Highlight the 100% green coverage bar and 4.8/5 score in the live screenshot."
+      },
+      {
+        id: 13, part: 5, page: 72, time: "~25s",
+        titleVi: "Cải tiến MVBP — Các bản nâng cấp đã phát hành",
+        titleEn: "MVBP Improvements — Shipped Releases",
+        metricsVi: "Trạm IoT trực quan · Thẻ 3D XP · Cây cột mốc · Vườn Đêm VIP",
+        metricsEn: "Kid-friendly IoT gauges · 3D XP cards · Milestone tree · VIP Night Mode",
+        vi: [
+          "Từ chính phản hồi của phụ huynh và các bé, nhóm đã phát hành <span class='hl'>4 nâng cấp lớn trực tiếp trên sản phẩm live</span>.",
+          "Thứ nhất là <span class='hl'>Trạm IoT mã hóa màu</span> giúp bé nhìn là biết cây vui hay đang khát mà không cần đọc bảng số phức tạp. Thứ hai là <span class='hl'>thẻ Vườn 3D có thanh XP</span> và <span class='hl'>Cây cột mốc thành tích</span> giúp giữ thói quen chăm cây mỗi ngày. Cuối cùng là <span class='hl'>chế độ Vườn Đêm độc quyền cho gói VIP</span> để tăng lý do gia hạn."
+        ],
+        en: [
+          "Acting directly on parent and kid feedback, we shipped <span class='hl'>four major upgrades live in production</span>.",
+          "First, a <span class='hl'>color-coded IoT Station</span> so kids instantly know if their plant is happy or thirsty without reading complex charts. Second, <span class='hl'>interactive 3D Garden XP cards</span> and a <span class='hl'>Growth Milestone Tree</span> to reinforce daily habits. Finally, an exclusive <span class='hl'>VIP Night Mode</span> to strengthen monthly renewals."
+        ],
+        tipVi: "Chỉ lướt 5 khung giao diện thật để hội đồng thấy nhóm làm thật, ship thật.",
+        tipEn: "Briefly sweep across the 5 live UI frames to show real shipped engineering work."
+      },
+      {
+        id: 14, part: 5, page: 73, time: "~25s",
+        titleVi: "Quy trình bán hàng 6 bước khép kín",
+        titleEn: "Closed-Loop 6-Step Sales Process",
+        metricsVi: "Attract → Traffic → Convert → Transact → Fulfill → Retain",
+        metricsEn: "Attract → Traffic → Convert → Transact → Fulfill → Retain",
+        vi: [
+          "Song song với nâng cấp sản phẩm, nhóm chuẩn hóa <span class='hl'>quy trình bán hàng 6 bước khép kín</span> để dễ mở rộng.",
+          "Chúng mình <span class='hl'>thu hút phụ huynh</span> qua nội dung Facebook và TikTok, <span class='hl'>kéo traffic</span> về website, <span class='hl'>tư vấn chuyển đổi</span> qua Messenger, <span class='hl'>thanh toán tự động</span> bằng mã QR SePay, <span class='hl'>giao hàng kèm mã kích hoạt 3D</span>, và <span class='hl'>giữ chân</span> thông qua chuỗi chăm cây 3D và Gói VIP tháng."
+        ],
+        en: [
+          "Alongside product upgrades, we standardized a <span class='hl'>6-step closed-loop sales process</span> built for repeatability.",
+          "We <span class='hl'>attract parents</span> through Facebook and TikTok content, <span class='hl'>drive traffic</span> to the storefront, <span class='hl'>convert inquiries</span> via Messenger, <span class='hl'>transact automatically</span> with SePay QR webhooks, <span class='hl'>fulfill kits</span> with 3D activation codes, and <span class='hl'>retain families</span> through daily 3D care and Monthly VIP."
+        ],
+        tipVi: "Đọc theo đúng chiều mũi tên chữ S trên slide: trên trái → phải, xuống dưới phải → trái.",
+        tipEn: "Follow the S-curve visual on screen: top left to right, then bottom right to left."
+      },
+      {
+        id: 15, part: 5, page: 74, time: "~25s",
+        titleVi: "Hiệu quả tăng trưởng sau khi cải tiến",
+        titleEn: "Commercial Uplift — After Enhancement",
+        metricsVi: "Doanh thu +73,6% (811k→1,408tr) · Đơn +50% · TK 3,5x · AOV +12,8%",
+        metricsEn: "Revenue +73.6% (811k→1.408M) · Orders +50% · Accounts 3.5x · AOV +12.8%",
+        vi: [
+          "Và đây là hiệu quả đo được ngay trên dashboard thực tế trước và sau khi tối ưu sản phẩm.",
+          "Tổng doanh thu tăng <span class='hl'>+73,6%</span> từ <span class='hl'>811.000đ lên 1.408.000đ</span>, tổng đơn hàng tăng <span class='hl'>+50%</span> từ <span class='hl'>14 lên 21 đơn</span>, số tài khoản khách hàng tăng gấp <span class='hl'>3,5 lần</span> từ <span class='hl'>6 lên 21 tài khoản</span>, và giá trị đơn trung bình tăng <span class='hl'>+12,8%</span> lên <span class='hl'>70.400đ</span>."
+        ],
+        en: [
+          "Here is the measurable commercial lift captured on our live dashboard before and after those enhancements.",
+          "Revenue jumped <span class='hl'>+73.6%</span> from <span class='hl'>811,000 to 1,408,000 VND</span>, total orders grew <span class='hl'>+50%</span> from <span class='hl'>14 to 21</span>, active customer accounts scaled <span class='hl'>3.5x</span> from <span class='hl'>6 to 21</span>, and blended order value rose <span class='hl'>+12.8%</span> to <span class='hl'>70,400 VND</span>."
+        ],
+        tipVi: "Đây là slide ghi điểm rất mạnh — nhấn rõ 4 con số tăng trưởng: +73,6%, +50%, 3,5x, +12,8%.",
+        tipEn: "High-impact proof slide—emphasize the four uplift numbers: +73.6%, +50%, 3.5x, and +12.8%.",
+        transitionVi: "Để khép lại Outcome 3, mình xin đánh giá tổng thể phễu chuyển đổi, hiệu quả ngân sách và kế hoạch bước tiếp theo.",
+        transitionEn: "To wrap up Outcome 3, let's evaluate our funnel against plan, review budget efficiency, and outline our next steps."
+      },
+      {
+        id: 16, part: 6, page: 76, time: "~25s",
+        titleVi: "Đánh giá phễu chuyển đổi (Kế hoạch vs Thực tế)",
+        titleEn: "Funnel Evaluation (Planned vs Actual)",
+        metricsVi: "5.175 views (91%) · 173 visits (402%) · FB 11,9% vs TikTok 2,9%",
+        metricsEn: "5,175 views (91%) · 173 visits (402%) · FB 11.9% vs TikTok 2.9%",
+        vi: [
+          "So sánh kế hoạch và thực tế, đầu phễu của Sprouty vượt xa kỳ vọng: đạt <span class='hl'>5.175 lượt xem nội dung (91% mục tiêu)</span> và <span class='hl'>173 lượt truy cập website — vượt 402% kế hoạch</span>.",
+          "Kênh <span class='hl'>Facebook dẫn đầu chuyển đổi</span> với tỷ lệ tương tác <span class='hl'>11,9%</span> so với <span class='hl'>2,9% trên TikTok</span>. Từ <span class='hl'>28 lượt nhắn tin tư vấn</span>, nhóm chốt được <span class='hl'>21 tài khoản đăng ký</span> và <span class='hl'>8 phụ huynh mua hàng</span> với <span class='hl'>20 giao dịch trả tiền</span> — đồng thời chỉ ra điểm cần tối ưu nhất là rút gọn bước đăng ký trên web."
+        ],
+        en: [
+          "Comparing planned versus actual performance, top-of-funnel demand far exceeded target: <span class='hl'>5,175 content views (91% of goal)</span> and <span class='hl'>173 website visitors—402% of plan</span>.",
+          "<span class='hl'>Facebook clearly led conversion</span> with <span class='hl'>11.9% engagement</span> versus <span class='hl'>2.9% on TikTok</span>. From <span class='hl'>28 Messenger inquiries</span>, we converted <span class='hl'>21 registered accounts</span> and <span class='hl'>8 paying buyers</span> generating <span class='hl'>20 paid transactions</span>—while pinpointing web sign-up friction as our top UX opportunity."
+        ],
+        warnVi: "Nhớ XÓA trang 75 (lỗi mental-health) trước trang này, và chỉnh 2 dòng dưới của bảng tr.76 về 21 sign-ups / 8 buyers (20 paid orders).",
+        warnEn: "DELETE broken Page 75 before this slide, and update the bottom two rows on p.76 to 21 sign-ups / 8 buyers (20 paid orders)."
+      },
+      {
+        id: 17, part: 6, page: 77, time: "~25s",
+        titleVi: "Hiệu quả ngân sách & Chi phí thu hút khách (CAC)",
+        titleEn: "Budget & Acquisition Efficiency",
+        metricsVi: "CAC 62,5k · Lãi gộp/khách 140,3k · GP/CAC 2,24x · DT/Opex 1,66x",
+        metricsEn: "62.5k CAC · 140.3k GP/buyer · 2.24x GP/CAC · 1.66x Rev/Opex",
+        vi: [
+          "Về hiệu quả sử dụng vốn, nhóm kiểm soát rất chặt chi phí thu hút khách hàng.",
+          "Với <span class='hl'>500.000đ chi phí Marketing thuần</span> cho <span class='hl'>8 khách hàng trả tiền</span>, <span class='hl'>CAC chỉ ở mức 62.500đ mỗi khách</span> — thấp hơn rất nhiều so với <span class='hl'>lãi gộp trung bình 140.300đ mỗi khách</span>, đạt tỷ lệ <span class='hl'>GP/CAC là 2,24 lần</span>. Tính tổng thể, doanh thu đã đạt <span class='hl'>1,66 lần chi phí vận hành trong kỳ</span>."
+        ],
+        en: [
+          "In terms of budget efficiency, we kept customer acquisition strictly disciplined.",
+          "Our <span class='hl'>500,000 VND pure marketing spend</span> across <span class='hl'>8 paying buyers</span> delivered a <span class='hl'>CAC of just 62,500 VND per buyer</span>—well below our <span class='hl'>140,300 VND average gross profit per buyer</span>, achieving a <span class='hl'>2.24x GP-to-CAC ratio</span>. Overall, revenue reached <span class='hl'>1.66 times period operating spend</span>."
+        ],
+        warnVi: "Cập nhật số trên Canva tr.77 về đúng 500k MKT / 62,5k CAC / 140,3k GP / 2,24x / 1,66x.",
+        warnEn: "Sync numbers on Canva p.77 to 500k MKT / 62.5k CAC / 140.3k GP / 2.24x / 1.66x."
+      },
+      {
+        id: 18, part: 6, page: 78, time: "~25s",
+        titleVi: "Tổng kết hiệu suất & Các bước tiếp theo",
+        titleEn: "Performance Review & Next Steps",
+        metricsVi: "8 khách · 12 Kit · 10 VIP · 4,8★ · +272,4k · 3 ưu tiên",
+        metricsEn: "8 buyers · 12 Kits · 10 VIP · 4.8★ · +272.4k · 3 priorities",
+        vi: [
+          "Tổng kết lại, giai đoạn pilot đã chứng minh nhu cầu thật của phụ huynh với <span class='hl'>8 khách hàng trả tiền</span>, <span class='hl'>12 bộ Kit</span>, <span class='hl'>10 gói VIP tháng</span>, <span class='hl'>đánh giá 4,8/5 sao</span> và <span class='hl'>lợi nhuận đóng góp dương +272.400đ</span>, trong đó Facebook vượt trội hơn TikTok về chuyển đổi.",
+          "Trong chặng tiếp theo, nhóm tập trung vào <span class='hl'>3 ưu tiên</span>: tinh gọn luồng đặt hàng và đăng ký trên web, bổ sung kêu gọi hành động rõ hơn trên TikTok, và tự động hóa nhắc gia hạn Gói VIP kèm combo Kit để tăng doanh thu lặp lại. Xin cảm ơn thầy cô và các bạn đã lắng nghe!"
+        ],
+        en: [
+          "To wrap up, this pilot validated real parent demand with <span class='hl'>8 paying buyers</span>, <span class='hl'>12 Plant Kits</span>, <span class='hl'>10 Monthly VIP plans</span>, a <span class='hl'>4.8 out of 5 rating</span>, and a <span class='hl'>positive +272,400 VND contribution margin</span>, with Facebook outperforming TikTok in conversions.",
+          "Moving forward, our <span class='hl'>three top priorities</span> are streamlining the web sign-up and checkout flow, adding stronger calls-to-action on TikTok, and automating pre-expiry VIP renewal prompts bundled with Kit refills to drive recurring revenue. Thank you for listening!"
+        ],
+        warnVi: "Cập nhật số tổng kết trên Canva tr.78 về đúng 8 buyers / 12 Kits / 10 VIP / 4.8★ / +272,4k.",
+        warnEn: "Sync summary metrics on Canva p.78 to 8 buyers / 12 Kits / 10 VIP / 4.8★ / +272.4k."
       }
     ];
 
-    const QA_LIST = [
+    const QA_ITEMS = [
       {
-        q: '1. Doanh thu 1,408 triệu nhìn hơi khiêm tốn, vì sao?',
-        a: 'Đây là giai đoạn <strong>MVBP kiểm chứng thực tế</strong> trên tệp 21 người dùng đầu tiên. Mục tiêu của MVBP không phải đốt tiền chạy doanh số ảo, mà là chứng minh <strong>tỷ lệ chuyển đổi (38,1%)</strong>, <strong>tỷ lệ nâng cấp VIP (100%)</strong>, <strong>mua lặp lại Kit (25%)</strong> và <strong>gia hạn VIP tháng 2 (25%)</strong>. Khi luồng bán hàng và chỉ số giữ chân đã chạy mượt, việc nhân rộng doanh thu chỉ là tăng traffic ở giai đoạn sau.'
+        tagVi: "Quy mô doanh thu", tagEn: "Revenue Scale",
+        qVi: "Tại sao doanh thu pilot chỉ đạt 1,408 triệu đồng (8 khách mua)?",
+        qEn: "Why is pilot revenue 1.408M VND across 8 paying buyers?",
+        aVi: "Vì đây là giai đoạn MVP pilot ngắn hạn, nhóm chủ động giới hạn chi tiêu — tiết kiệm 73% ngân sách (chỉ chi 850k Opex) — để kiểm chứng nhu cầu thật trước khi mở rộng. Điểm quan trọng nhất là ngay ở quy mô 8 khách hàng (12 Kit + 10 VIP), lãi đóng góp đã dương +272.400đ, biên gộp 79,7%, tỷ lệ GP/CAC đạt 2,24 lần và chỉ cần thêm khoảng 23 đơn combo Kit+VIP là hòa vốn 100% R&D.",
+        aEn: "Because this was a short-term MVBP pilot, we intentionally capped spending—saving 73% of our planned budget with just 850k VND in opex—to validate real demand before scaling. The key takeaway is that at just 8 buyers (12 Kits + 10 VIP plans), our contribution margin is already positive at +272,400 VND with a 79.7% gross margin, 2.24x GP/CAC, and full R&D break-even in roughly 23 more bundled orders."
       },
       {
-        q: '2. Vì sao khách mua Kit chịu trả thêm 20k/tháng cho gói VIP?',
-        a: 'Mức giá <strong>20.000đ/tháng</strong> rất nhẹ (chưa tới một ly trà sữa), nhưng mở khoá ngay các tính năng bé thích nhất khi chăm cây 3D như chế độ ban đêm, hiệu ứng theo mùa, Plant Buddy hiếm và AI Recap hàng tháng. Hơn nữa thanh toán QR tự động mở khoá trong vài giây nên rào cản mua gần như bằng 0.'
+        tagVi: "Mô hình kinh doanh", tagEn: "Business Model",
+        qVi: "Tại sao nhóm bỏ Sách và Workshop, chỉ giữ 2 nguồn thu là Kit và VIP tháng?",
+        qEn: "Why did you drop Books and Workshops to keep only Plant Kits and Monthly VIP?",
+        aVi: "Trong quá trình thử nghiệm, Sách in và Workshop ngoại tuyến đòi hỏi tồn kho, nhân sự tổ chức và biên lợi nhuận thấp hơn nhiều. Khi tinh gọn còn Bộ Kit (biên gộp 76,4%) kết hợp Gói VIP tháng 20.000đ (biên số gần 100%), toàn bộ trải nghiệm vật lý – số khép kín ngay trên web sprouty.id.vn, dễ nhân rộng và tạo dòng tiền lặp lại rõ ràng (100% khách Kit dùng VIP tháng 1, 25% gia hạn tháng 2).",
+        aEn: "During validation, printed books and offline workshops added inventory overhead and event logistics with thinner margins. Focusing strictly on Plant Kits (76.4% gross margin) plus the 20,000 VND Monthly VIP plan (~100% digital margin) keeps the entire phygital loop inside sprouty.id.vn, scales cleanly, and already proved 100% Month-1 VIP adoption with 25% Month-2 renewal."
       },
       {
-        q: '3. Làm sao chứng minh 12 đánh giá 4,8★ không phải đánh giá ảo?',
-        a: 'Hệ thống ràng buộc chặt ở tầng Backend API: chỉ tài khoản có <strong>đơn hàng đã thanh toán và ở trạng thái Đã giao</strong> mới được phép gửi đánh giá cho đúng sản phẩm trong đơn đó — mỗi sản phẩm chỉ được đánh giá 1 lần. Toàn bộ thao tác thanh toán, giao hàng và phản hồi đều lưu vết thời gian thực trong <strong>Nhật ký hoạt động (Audit Log)</strong>.'
+        tagVi: "Định giá & Biên lãi", tagEn: "Pricing & Margin",
+        qVi: "Giá Bộ Kit 89k–119k có bị quá rẻ không? Làm sao đảm bảo có lãi khi mở rộng?",
+        qEn: "Is 89k–119k VND too cheap for a Plant Kit? How do you protect margin at scale?",
+        aVi: "Mức giá 89k–119k được chọn để giảm rào cản mua thử cho phụ huynh Việt Nam, nhưng giá vốn trực tiếp chỉ 23.800đ/bộ nên biên gộp vẫn rất cao ở mức 76,4% (~77k/bộ). Khi kết hợp bán chéo Gói VIP 20k/tháng và bán thêm Kit hạt giống mới cho 25% khách mua lại, giá trị vòng đời khách hàng (LTV) tiếp tục tăng mà không tốn thêm CAC.",
+        aEn: "The 89k–119k VND entry price removes trial friction for Vietnamese parents while still earning a 76.4% gross margin (~77k VND profit per kit) on a 23,800 VND COGS. Pairing each kit with the 20k/month VIP subscription and repeat kit refills (already 25% repeat rate) expands lifetime value with zero extra acquisition cost."
       },
       {
-        q: '4. Tại sao không thấy doanh thu Workshop trên báo cáo?',
-        a: 'Trong giai đoạn MVBP đầu tiên, nhóm chủ động dồn nguồn lực kiểm chứng <strong>2 nguồn doanh thu online cốt lõi dễ nhân rộng nhất</strong> là bán Bộ Kit vật lý (85,8%) và gói VIP tháng (14,2%). Khi tệp khách hàng từ 2 kênh này đủ lớn, nhóm mới triển khai thêm các hoạt động offline để tối ưu chi phí vận hành.'
+        tagVi: "Chuyển đổi phễu", tagEn: "Funnel Conversion",
+        qVi: "173 người vào web nhưng chỉ có 21 tài khoản đăng ký (12,1%), nhóm sẽ cải thiện thế nào?",
+        qEn: "173 visitors led to 21 sign-ups (12.1%)—how will you improve conversion?",
+        aVi: "Đây chính là phát hiện quan trọng nhất của phễu pilot: traffic từ Facebook và TikTok rất tốt (vượt 402% kế hoạch), nhưng người dùng rơi rớt ở bước tạo tài khoản trước khi xem sâu. Ưu tiên số 1 sau pilot là cho phép khách xem trước Vườn 3D mẫu không cần đăng nhập, rút gọn form đăng ký còn 1 bước và bổ sung mua nhanh ngay trên trang sản phẩm.",
+        aEn: "That is our clearest funnel insight: top-of-funnel traffic beat plan at 402%, but visitors dropped off at registration. Our #1 post-pilot priority is offering an interactive 3D garden preview without login, cutting sign-up down to one step, and enabling express checkout right from the product page."
       },
       {
-        q: '5. Thanh toán QR hoạt động ra sao? Có cần duyệt tay không?',
-        a: 'Hệ thống kết nối trực tiếp <strong>SePay QR Webhook</strong>. Khi khách chuyển khoản đúng mã đơn tự sinh, webhook gọi về API xác nhận thanh toán trong vài giây, tự động cấp mã kích hoạt cây 3D và cộng thêm 30 ngày VIP cho tài khoản. Admin chỉ cần xử lý tay khi khách chuyển sai cú pháp.'
+        tagVi: "Minh bạch dữ liệu", tagEn: "Data Integrity",
+        qVi: "Làm sao chứng minh số liệu 1,408 triệu và 100% đơn đã thanh toán là thật?",
+        qEn: "How can you prove the 1.408M VND revenue and 100% paid rate are real?",
+        aVi: "Toàn bộ giao dịch đều được ghi trực tiếp trong cơ sở dữ liệu PostgreSQL tại api.sprouty.id.vn, tự động xác nhận qua webhook ngân hàng SePay QR và lưu dấu vết thời gian thực trong Nhật ký hệ thống (Audit Log). Hội đồng có thể kiểm tra trực tiếp trên trang quản trị sprouty.id.vn ngay lúc này — mọi đơn hàng, đánh giá và doanh thu đều khớp 100%.",
+        aEn: "Every transaction lives in our live PostgreSQL database at api.sprouty.id.vn, confirmed automatically via SePay QR bank webhooks and tracked in our real-time Audit Log. We can open the live admin portal on sprouty.id.vn right now—orders, verified reviews, and revenue tie out 100%."
       },
       {
-        q: '6. Nếu lượng đơn tăng gấp 10–20 lần, hệ thống chịu tải nổi không?',
-        a: 'Frontend chạy tĩnh trên CDN toàn cầu của Vercel; Backend dùng Fastify + PostgreSQL chạy Docker tách biệt, xử lý thanh toán bất đồng bộ qua webhook, có phân trang chuẩn trên toàn bộ trang quản trị và phân quyền 3 vai trò (Admin / Nhân viên / Khách) để nhiều nhân viên xử lý đơn song song.'
+        tagVi: "Chi phí Opex", tagEn: "Operating Costs",
+        qVi: "Tại sao chi phí vận hành pilot chỉ có 850.000đ? Nếu chạy thương mại thật có tăng không?",
+        qEn: "Why was period opex only 850,000 VND? Won't costs rise at commercial scale?",
+        aVi: "Trong pilot, nhóm tự thiết kế nội dung organic và tối ưu hạ tầng Docker trên một VPS gọn nhẹ nên chỉ tốn 500k Marketing và 350k hạ tầng. Khi mở rộng sang giai đoạn thương mại, chi phí quảng cáo sẽ tăng theo sản lượng nhưng nhờ tỷ lệ GP/CAC hiện tại đạt 2,24 lần và hạ tầng VPS phục vụ tốt hàng nghìn người dùng với chi phí cố định thấp, mô hình vẫn giữ lãi đóng góp dương.",
+        aEn: "During the pilot, the team produced organic content in-house and ran our Docker stack on a lean VPS—keeping spend at 500k Marketing and 350k hosting. At scale, paid marketing grows with volume, but our 2.24x GP/CAC ratio and low fixed cloud overhead preserve a healthy positive contribution margin."
+      },
+      {
+        tagVi: "Phần cứng IoT", tagEn: "IoT Hardware",
+        qVi: "Trong pilot bán Kit Tiêu chuẩn, vậy phần cứng Trạm IoT của nhóm đang ở mức nào?",
+        qEn: "Since the pilot sold Standard Kits, what is the status of your Smart IoT hardware?",
+        aVi: "Nhóm đã hoàn thiện mẫu thử phần cứng IoT và tích hợp đầy đủ giao diện Trạm IoT mã hóa màu trực tiếp trên web và app Android (như slide trang 72). Trong pilot, nhóm chủ động đẩy mạnh Kit Tiêu chuẩn trước để chứng minh nhu cầu thị trường với chi phí thấp và hoàn vốn nhanh; giai đoạn tới sẽ tung Kit IoT như dòng nâng cấp biên lợi nhuận cao cho nhóm phụ huynh đã tin tưởng Sprouty.",
+        aEn: "We completed our IoT hardware prototype and shipped the live color-coded IoT Station dashboard on web and Android (shown on slide 72). We led the pilot with Standard Kits to prove demand fast with minimal capital risk, and will launch the Smart IoT Kit next as a high-value upsell to our existing parent base."
+      },
+      {
+        tagVi: "Tăng trưởng TikTok & VIP", tagEn: "TikTok & VIP Retention",
+        qVi: "Làm sao cải thiện chuyển đổi TikTok (2,9%) và đẩy tỷ lệ gia hạn VIP từ 25% lên cao hơn?",
+        qEn: "How will you lift TikTok engagement (2.9%) and grow VIP renewals beyond 25%?",
+        aVi: "Trên TikTok, nhóm sẽ gắn link bio trực tiếp tới trang sản phẩm kèm chuỗi video ngắn 15–30 giây quay cảnh thật bé chăm cây 3D và nhận hộp Kit để tăng CTA rõ ràng. Với Gói VIP, nhóm sẽ bật thông báo nhắc gia hạn tự động 3 ngày trước khi hết hạn kèm ưu đãi tặng hạt giống mới hoặc phụ kiện Vườn 3D theo mùa, mục tiêu đẩy tỷ lệ gia hạn lên 45–50%.",
+        aEn: "On TikTok, we will pair short 15–30 second clips of kids unboxing kits and caring for 3D plants with direct bio-link CTAs. For VIP retention, we will trigger automated renewal reminders three days before expiry with seasonal 3D garden rewards and seed-refill bundles—targeting 45–50% renewal."
       }
     ];
 
-    const FINANCE_SLIDES = [
-      {
-        id: 'f1',
-        badge: 'SLIDE 68 · COGS & GIÁ BÁN',
-        time: '~25 giây',
-        titleEn: 'COGS & Selling Price Rationale',
-        titleVi: 'Giá vốn (COGS) & Cơ sở định giá bán',
-        keys: ['Kit 89k–119k · COGS 23,8k', 'Biên gộp Kit 76,4%', 'VIP 20k · Biên ~100%'],
-        en: [
-          'Starting with our unit economics, we streamlined our pilot around <strong>two high-margin streams</strong> priced accessibly for young Vietnamese families.',
-          'Our Standard Plant Kits—priced from <strong>89,000 to 119,000 VND</strong> with a unit COGS of <strong>23,800 VND</strong>—deliver a strong <strong>76.4% gross margin</strong>.',
-          'Layered on top, our <span class="hl-warm">20,000 VND Monthly VIP Plan</span> carries near-100% digital margin, giving us a healthy buffer to recover our <strong>2.5 million VND</strong> initial R&amp;D within roughly 25 to 30 bundled units.'
-        ],
-        vi: [
-          'Bắt đầu với kinh tế đơn vị, nhóm tinh gọn giai đoạn thử nghiệm vào <strong>2 nguồn doanh thu biên lợi nhuận cao</strong> ở mức giá dễ tiếp cận cho gia đình trẻ.',
-          'Bộ Kit trồng cây giá từ <strong>89.000đ đến 119.000đ</strong> với giá vốn chỉ <strong>23.800đ/bộ</strong>, mang lại biên lợi nhuận gộp <strong>76,4%</strong>.',
-          'Đi kèm phía trên là <span class="hl-warm">Gói VIP tháng 20.000đ</span> có biên lợi nhuận số gần 100%, giúp nhóm có biên đệm rất tốt để hoàn <strong>2,5 triệu đồng R&amp;D</strong> chỉ sau khoảng 25–30 bộ bán kèm VIP.'
-        ],
-        cue: 'Nhấn mạnh mức giá 89k–119k dễ mua nhưng biên gộp vẫn đạt 76,4%, cộng thêm VIP gần 100%.'
-      },
-      {
-        id: 'f2',
-        badge: 'SLIDE 69 · CHI PHÍ PHÁT TRIỂN & VẬN HÀNH',
-        time: '~25 giây',
-        titleEn: 'Development & Operating Expenses',
-        titleVi: 'Chi phí Phát triển (R&D) & Vận hành kỳ',
-        keys: ['R&D 1 lần: 2,5 triệu', 'Vận hành kỳ: 850k', 'Tiết kiệm 73% ngân sách'],
-        en: [
-          'On the cost side, we kept spending strictly disciplined across two clear buckets:',
-          '<strong>2.5 million VND</strong> in one-time R&amp;D—covering IoT prototyping, web platform setup, and initial packaging—and <strong>850,000 VND</strong> in actual period operating costs, split between <strong>500,000 VND</strong> for lean social marketing and <strong>350,000 VND</strong> for server and domain maintenance, staying <span class="hl-warm">73% under</span> our planned budget.'
-        ],
-        vi: [
-          'Về phía chi phí, nhóm tách bạch rõ 2 khoản và kiểm soát chi tiêu rất chặt:',
-          '<strong>2,5 triệu đồng</strong> chi phí R&amp;D một lần (nguyên mẫu IoT, dựng web/AI và đóng gói ban đầu), cùng <strong>850.000đ</strong> chi phí vận hành thực tế trong kỳ — gồm <strong>500.000đ</strong> marketing tinh gọn và <strong>350.000đ</strong> duy trì server/domain, tiết kiệm <span class="hl-warm">73%</span> so với ngân sách dự kiến.'
-        ],
-        cue: 'Tách rạch ròi 2,5 triệu là đầu tư 1 lần (R&D), còn chi phí chạy kỳ chỉ 850k.'
-      },
-      {
-        id: 'f3',
-        badge: 'SLIDE 70 · BIÊN ĐÓNG GÓP & THU HỒI VỐN',
-        time: '~25 giây',
-        titleEn: 'Contribution Margin & Capital Recovery',
-        titleVi: 'Biên đóng góp & Mức độ thu hồi vốn R&D',
-        keys: ['Thu 1,41 triệu · COGS 286k', 'Lãi gộp 1,12 triệu (79,7%)', 'Đóng góp +272.400đ (10,9% R&D)'],
-        en: [
-          'Looking at our actual pilot financials: from <strong>1.41 million VND</strong> in collected revenue across <strong>12 Plant Kits and 10 Monthly VIP plans</strong>, total COGS was only <strong>286,000 VND</strong>, yielding <strong>1.12 million VND in gross profit</strong>—a <strong>79.7% blended gross margin</strong>.',
-          'After deducting 850,000 VND in marketing and web expenses, we achieved a positive contribution margin of <span class="hl-warm">+272,400 VND</span>, already recovering <strong>10.9%</strong> of our R&amp;D capital during our first month.'
-        ],
-        vi: [
-          'Nhìn vào kết quả tài chính thực tế: từ <strong>1,41 triệu đồng</strong> doanh thu thực thu (12 bộ Kit và 10 gói VIP tháng), tổng giá vốn chỉ <strong>286.000đ</strong>, tạo ra <strong>1,12 triệu đồng lợi nhuận gộp</strong> — tương đương biên gộp hỗn hợp <strong>79,7%</strong>.',
-          'Sau khi trừ 850.000đ chi phí marketing và vận hành web, nhóm đạt biên đóng góp dương <span class="hl-warm">+272.400đ</span>, thu hồi ngay <strong>10,9%</strong> vốn R&amp;D ngay trong tháng đầu tiên.'
-        ],
-        cue: 'Nếu nhóm giữ nguyên Opex 1,75M trên slide 69, đổi câu cuối thành: mức đầu tư ròng pilot -628k (bình thường ở tháng đầu và sẽ dương khi gia hạn VIP/mua lại).'
-      },
-      {
-        id: 'f4',
-        badge: 'SLIDE 77 · HIỆU QUẢ NGÂN SÁCH & CAC',
-        time: '~25 giây',
-        titleEn: 'Budget & Acquisition Efficiency',
-        titleVi: 'Hiệu quả Ngân sách & Chi phí thu hút khách (CAC)',
-        keys: ['CAC 62.500đ / khách', 'Lãi gộp TB 140.300đ / khách', 'Gấp 2,24 lần CAC · 1,66x Opex'],
-        transitionEn: 'Now that we have proven positive unit economics across our Kits and Monthly VIP model, let us look at acquisition efficiency and our next steps.',
-        transitionVi: 'Sau khi chứng minh hiệu quả kinh tế đơn vị dương ở cả Bộ Kit và VIP tháng, hãy cùng xem hiệu quả thu hút khách hàng và bước đi tiếp theo.',
-        en: [
-          'In terms of acquisition efficiency, our <strong>500,000 VND</strong> marketing spend brought in 21 registered users and <strong>8 paying buyers</strong>—a <strong>38.1% conversion rate</strong> and a customer acquisition cost of <strong>62,500 VND per buyer</strong>.',
-          'That sits well below our <strong>140,300 VND</strong> average gross profit per customer, delivering a <span class="hl-warm">2.24x return on acquisition cost</span> and a <strong>1.66x revenue-to-opex ratio</strong>.'
-        ],
-        vi: [
-          'Về hiệu quả thu hút khách, <strong>500.000đ</strong> chi cho marketing mang về 21 user đăng ký và <strong>8 khách mua thật</strong> — chuyển đổi <strong>38,1%</strong> với chi phí CAC chỉ <strong>62.500đ/khách</strong>.',
-          'Mức này thấp hơn rất nhiều so với lợi nhuận gộp trung bình <strong>140.300đ/khách</strong>, đạt tỷ suất hoàn vốn quảng cáo <span class="hl-warm">2,24 lần</span> và doanh thu gấp <strong>1,66 lần</strong> chi phí vận hành kỳ.'
-        ],
-        cue: 'Chỉ thẳng vào 2 số so sánh: CAC 62,5k < Lãi gộp 140,3k/khách → mỗi khách đều có lời ngay từ đầu.'
-      },
-      {
-        id: 'f5',
-        badge: 'SLIDE 78 · TỔNG KẾT & BƯỚC TIẾP THEO',
-        time: '~25 giây',
-        titleEn: 'Performance Review & Next Steps',
-        titleVi: 'Đánh giá Hiệu quả & Ưu tiên Tiếp theo',
-        keys: ['8 khách · 12 Kit · 4,8★', '100% VIP tháng 1 · 25% gia hạn', 'Tối ưu checkout · TikTok CTA · Nhắc VIP'],
-        en: [
-          'To wrap up, this pilot validated real demand with <strong>8 paying buyers, 12 kits sold, a 4.8 out of 5 verified rating</strong>, <strong>100% Month-1 VIP adoption</strong>, and our first <span class="hl-warm">25% Month-2 VIP renewals</span>, with Facebook leading conversions.',
-          'Moving forward, our top priorities are simplifying website checkout to convert remaining registered visitors, strengthening TikTok calls-to-action, and automating pre-expiry VIP renewal reminders to grow recurring revenue.'
-        ],
-        vi: [
-          'Tổng kết lại, đợt chạy thử nghiệm đã chứng minh nhu cầu thật với <strong>8 khách mua, 12 bộ Kit, đánh giá 4,8/5 sao</strong>, <strong>100% đăng ký VIP tháng 1</strong> và <span class="hl-warm">25% gia hạn VIP tháng 2</span>, trong đó Facebook dẫn đầu chuyển đổi.',
-          'Thời gian tới, nhóm ưu tiên tối giản quy trình đặt hàng trên web để chuyển đổi nhóm user đã đăng ký, tăng cường lời kêu gọi hành động trên TikTok và tự động nhắc gia hạn VIP để tăng doanh thu lặp lại.'
-        ],
-        cue: 'Khép lại phần tài chính tự tin, rồi sẵn sàng trả lời câu hỏi về quy mô doanh thu 1,41 triệu.'
-      },
-      {
-        id: 'fqa',
-        badge: 'PHÒNG THỦ Q&A · QUY MÔ 1,41 TRIỆU',
-        time: '~25 giây',
-        titleEn: 'Q&A Defense: Why is pilot revenue 1.41M VND?',
-        titleVi: 'Trả lời Q&A nếu hỏi: Sao doanh thu chỉ 1,41 triệu?',
-        keys: ['Chủ động giữ chi phí gọn', 'Biên gộp 79,7% · Đóng góp dương', 'Hoà vốn R&D thêm ~23 đơn'],
-        en: [
-          'Because this was a short-term MVBP pilot, we intentionally kept marketing spend lean—saving over <strong>70%</strong> of our planned budget—to validate real unit economics before scaling.',
-          'What matters most at this stage is that with just 8 buyers, our blended gross margin reached <strong>79.7%</strong>, contribution margin is already positive at <span class="hl-warm">+272,400 VND</span>, <strong>25%</strong> of buyers reordered kits, and <strong>25%</strong> renewed VIP for Month 2—meaning our model covers operating costs today and reaches full R&amp;D break-even in roughly <strong>23 more bundled orders</strong>.'
-        ],
-        vi: [
-          'Vì đây là giai đoạn chạy thử MVBP ngắn hạn, nhóm chủ động giữ chi phí marketing thật gọn — tiết kiệm hơn <strong>70% ngân sách</strong> — để kiểm chứng kinh tế đơn vị trước khi đổ tiền scale.',
-          'Điều quan trọng nhất là chỉ với 8 khách đầu tiên, biên gộp đã đạt <strong>79,7%</strong>, biên đóng góp đã dương <span class="hl-warm">+272.400đ</span>, <strong>25%</strong> khách mua lặp lại Kit và <strong>25%</strong> gia hạn VIP tháng 2 — nghĩa là mô hình tự nuôi được chi phí vận hành và chỉ cần thêm khoảng <strong>23 đơn kèm VIP</strong> nữa là hoà 100% vốn R&amp;D.'
-        ],
-        cue: 'Giữ giọng điềm tĩnh, nhấn mạnh "unit economics dương + có mua lại + có gia hạn" quan trọng hơn doanh số ảo.'
-      }
-    ];
+    // App State
+    const state = {
+      lang: localStorage.getItem("sprouty_o3_lang") || "vi",
+      tab: localStorage.getItem("sprouty_o3_tab") || "cards",
+      idx: Number(localStorage.getItem("sprouty_o3_idx") || 0),
+      fontSize: Number(localStorage.getItem("sprouty_o3_font") || 18),
+      showNums: localStorage.getItem("sprouty_o3_nums") !== "0",
+      learned: JSON.parse(localStorage.getItem("sprouty_o3_learned") || "[]"),
+      openQa: new Set([0]),
+      timerSec: 0,
+      timerId: null
+    };
 
-    const STORAGE_DONE = 'sprouty_outcome3_script_done_v1';
-    const STORAGE_FONT = 'sprouty_outcome3_script_font_v1';
-    const STORAGE_FIN_LANG = 'sprouty_outcome3_fin_lang_v1';
+    if (state.idx < 0 || state.idx >= SLIDES.length) state.idx = 0;
 
-    let mode = 'single';
-    let finLang = localStorage.getItem(STORAGE_FIN_LANG) || 'en';
-    if (finLang !== 'en' && finLang !== 'vi') finLang = 'en';
-    let current = 0;
-    let doneSet = new Set(JSON.parse(localStorage.getItem(STORAGE_DONE) || '[]'));
-    let fontScale = Number(localStorage.getItem(STORAGE_FONT) || '1');
-    if (isNaN(fontScale) || fontScale < 0.85 || fontScale > 1.35) fontScale = 1;
-
-    // Timer state
-    let timerRunning = false;
-    let elapsedSec = 0;
-    let timerHandle = null;
-
-    const contentEl = document.getElementById('content-area');
-    const railEl = document.getElementById('slide-rail');
-    const bottomNavEl = document.getElementById('bottom-nav');
-    const statusStripEl = document.getElementById('status-strip');
-    const progressTextEl = document.getElementById('progress-text');
-    const navPosEl = document.getElementById('nav-pos');
-    const btnPrev = document.getElementById('btn-prev');
-    const btnNext = document.getElementById('btn-next');
-    const timerValEl = document.getElementById('timer-val');
-    const timerToggleEl = document.getElementById('timer-toggle');
-    const timerResetEl = document.getElementById('timer-reset');
+    // DOM refs
+    const $ = (id) => document.getElementById(id);
+    const contentEl = $("content");
+    const numsGrid = $("numsGrid");
+    const bottomNav = $("bottomNav");
 
     function applyFont() {
-      document.documentElement.style.setProperty('--font-scale', String(fontScale));
-      localStorage.setItem(STORAGE_FONT, String(fontScale));
+      document.documentElement.style.setProperty("--script-size", state.fontSize + "px");
+      localStorage.setItem("sprouty_o3_font", String(state.fontSize));
     }
-    applyFont();
 
-    document.getElementById('btn-font-up').addEventListener('click', () => {
-      fontScale = Math.min(1.3, +(fontScale + 0.1).toFixed(2));
-      applyFont();
-    });
-    document.getElementById('btn-font-down').addEventListener('click', () => {
-      fontScale = Math.max(0.85, +(fontScale - 0.1).toFixed(2));
-      applyFont();
-    });
+    function saveState() {
+      localStorage.setItem("sprouty_o3_lang", state.lang);
+      localStorage.setItem("sprouty_o3_tab", state.tab);
+      localStorage.setItem("sprouty_o3_idx", String(state.idx));
+      localStorage.setItem("sprouty_o3_nums", state.showNums ? "1" : "0");
+      localStorage.setItem("sprouty_o3_learned", JSON.stringify(state.learned));
+    }
 
-    // Cheat sheet toggle
-    const cheatBox = document.getElementById('cheat-box');
-    const cheatToggle = document.getElementById('cheat-toggle');
-    cheatToggle.addEventListener('click', () => {
-      const collapsed = cheatBox.classList.toggle('is-collapsed');
-      cheatToggle.setAttribute('aria-expanded', String(!collapsed));
-    });
-
-    // Timer logic
     function fmtTime(sec) {
-      const m = String(Math.floor(sec / 60)).padStart(2, '0');
-      const s = String(sec % 60).padStart(2, '0');
-      return `${m}:${s}`;
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return m + ":" + s;
     }
-    function updateTimerUi() {
-      timerValEl.textContent = fmtTime(elapsedSec);
-      timerValEl.classList.toggle('is-over', elapsedSec > 360);
-      timerToggleEl.textContent = timerRunning ? 'Tạm dừng' : 'Bấm giờ';
+
+    function getPart(partId) {
+      return PARTS.find((p) => p.id === partId);
     }
-    timerToggleEl.addEventListener('click', () => {
-      if (timerRunning) {
-        clearInterval(timerHandle);
-        timerRunning = false;
+
+    function isLearned(slideId) {
+      return state.learned.includes(slideId);
+    }
+
+    function toggleLearned(slideId) {
+      if (isLearned(slideId)) {
+        state.learned = state.learned.filter((x) => x !== slideId);
       } else {
-        timerRunning = true;
-        timerHandle = setInterval(() => {
-          elapsedSec += 1;
-          updateTimerUi();
-        }, 1000);
+        state.learned.push(slideId);
       }
-      updateTimerUi();
-    });
-    timerResetEl.addEventListener('click', () => {
-      clearInterval(timerHandle);
-      timerRunning = false;
-      elapsedSec = 0;
-      updateTimerUi();
-    });
-
-    function saveDone() {
-      localStorage.setItem(STORAGE_DONE, JSON.stringify([...doneSet]));
-      progressTextEl.textContent = `Đã thuộc ${doneSet.size} / ${SLIDES.length} phần`;
-    }
-
-    function toggleDone(id) {
-      if (doneSet.has(id)) doneSet.delete(id);
-      else doneSet.add(id);
-      saveDone();
+      saveState();
       render();
     }
 
-    function slideCardHtml(s) {
-      const checked = doneSet.has(s.id);
+    function renderNumbers() {
+      numsGrid.classList.toggle("hidden", !state.showNums);
+      numsGrid.innerHTML = KEY_NUMBERS.map((n) => `
+        <div class="num-card">
+          <div class="num-val">${n.val}</div>
+          <div class="num-lbl">${state.lang === "vi" ? n.vi : n.en}</div>
+        </div>
+      `).join("");
+    }
+
+    function slideCardHtml(s, isSingle) {
+      const ui = UI[state.lang];
+      const part = getPart(s.part);
+      const learned = isLearned(s.id);
+      const lines = state.lang === "vi" ? s.vi : s.en;
+      const title = state.lang === "vi" ? s.titleVi : s.titleEn;
+      const tip = state.lang === "vi" ? s.tipVi : s.tipEn;
+      const warn = state.lang === "vi" ? s.warnVi : s.warnEn;
+      const trans = state.lang === "vi" ? s.transitionVi : s.transitionEn;
+
       return `
-        <article class="card">
+        <article class="slide-card" data-slide="${s.id}">
           <div class="card-top">
-            <span class="badge">${s.badge}</span>
-            <span class="time-tag">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-              ${s.time}
-            </span>
-          </div>
-          <h2 class="card-title">${s.title}</h2>
-          <div class="keys">
-            ${s.keys.map((k) => `<span class="key-chip">${k}</span>`).join('')}
-          </div>
-          <div class="speech">
-            ${s.paragraphs.map((p) => `<p>${p}</p>`).join('')}
-          </div>
-          <div class="cue">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/><path d="M9 21h6"/></svg>
-            <span><b>Gợi ý khi nói:</b> ${s.cue}</span>
-          </div>
-          <div class="card-foot">
-            <button type="button" class="done-btn${checked ? ' is-checked' : ''}" data-done="${s.id}">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              ${checked ? 'Đã thuộc phần này' : 'Đánh dấu đã thuộc'}
+            <div class="badges">
+              <span class="badge badge-part">${state.lang === "vi" ? "Phần " + s.part : "Part " + s.part} · S${s.id}</span>
+              <span class="badge badge-page">${ui.canvaPage(s.page)}</span>
+              <span class="badge badge-time">${s.time}</span>
+            </div>
+            <button type="button" class="learned-btn ${learned ? "done" : ""}" data-toggle-learned="${s.id}">
+              <svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+              <span>${learned ? ui.learned : ui.markLearned}</span>
             </button>
           </div>
+          <h2 class="slide-title">${title}</h2>
+          <div class="script-box">
+            ${lines.map((p) => `<p>${p}</p>`).join("")}
+          </div>
+          ${trans ? `
+            <div class="cue-box cue-transition">
+              <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+              <div><span class="cue-label">${ui.transitionLbl}</span>${trans}</div>
+            </div>
+          ` : ""}
+          ${tip ? `
+            <div class="cue-box cue-tip">
+              <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg>
+              <div><span class="cue-label">${ui.tipLbl}</span>${tip}</div>
+            </div>
+          ` : ""}
+          ${warn ? `
+            <div class="cue-box cue-warn">
+              <svg class="ico" viewBox="0 0 24 24"><path d="M12 3l9 16H3L12 3Z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg>
+              <div><span class="cue-label">${ui.warnLbl}</span>${warn}</div>
+            </div>
+          ` : ""}
         </article>
       `;
     }
 
-    function renderRail() {
-      railEl.innerHTML = SLIDES.map((s, idx) => {
-        const cls = ['rail-pill'];
-        if (idx === current) cls.push('is-current');
-        if (doneSet.has(s.id)) cls.push('is-done');
-        return `<button type="button" class="${cls.join(' ')}" data-idx="${idx}">${doneSet.has(s.id) ? '<span class="dot-done"></span>' : ''}${s.short}</button>`;
-      }).join('');
-      railEl.querySelectorAll('button').forEach((b) => {
-        b.addEventListener('click', () => {
-          current = Number(b.dataset.idx);
-          render();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-      });
-      const activePill = railEl.querySelector('.is-current');
-      if (activePill) activePill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    function renderCards() {
+      const ui = UI[state.lang];
+      const railHtml = `
+        <div class="rail-wrap" id="railWrap">
+          <div class="rail">
+            ${SLIDES.map((s, i) => `
+              <button type="button" class="rail-pill ${i === state.idx ? "active" : ""} ${isLearned(s.id) ? "learned" : ""}" data-jump="${i}">
+                <span class="rail-dot"></span>
+                <span>S${s.id} · tr.${s.page}</span>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `;
+      contentEl.innerHTML = railHtml + slideCardHtml(SLIDES[state.idx], true);
+
+      // Keep active pill visible
+      const activePill = contentEl.querySelector(".rail-pill.active");
+      if (activePill) {
+        activePill.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+
+      // Update bottom nav
+      bottomNav.classList.remove("hidden");
+      $("prevBtn").disabled = state.idx === 0;
+      $("nextBtn").disabled = state.idx === SLIDES.length - 1;
+      $("navPos").textContent = `${state.idx + 1} / ${SLIDES.length}`;
+      $("prevLbl").textContent = ui.prev;
+      $("nextLbl").textContent = ui.next;
     }
 
-    function financeCardHtml(f) {
-      const checked = doneSet.has(f.id);
-      const isEn = finLang === 'en';
-      const title = isEn ? f.titleEn : f.titleVi;
-      const paras = isEn ? f.en : f.vi;
-      const trans = isEn ? f.transitionEn : f.transitionVi;
-      return `
-        ${trans ? `<div class="transition-banner"><b>Câu chuyển sang Phần 2</b>“${trans}”</div>` : ''}
-        <article class="card">
-          <div class="card-top">
-            <span class="badge">${f.badge}</span>
-            <span class="time-tag">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-              ${f.time}
-            </span>
+    function renderFull() {
+      bottomNav.classList.add("hidden");
+      let html = "";
+      for (const p of PARTS) {
+        const partSlides = SLIDES.filter((s) => s.part === p.id);
+        html += `
+          <div class="part-divider">
+            <div class="part-divider-title">${state.lang === "vi" ? p.vi : p.en}</div>
+            <div class="part-divider-meta">Canva ${p.pages} · ${partSlides.length} slides</div>
           </div>
-          <h2 class="card-title">${title}</h2>
-          <div class="keys">
-            ${f.keys.map((k) => `<span class="key-chip">${k}</span>`).join('')}
+        `;
+        html += partSlides.map((s) => slideCardHtml(s, false)).join("");
+      }
+      contentEl.innerHTML = html;
+    }
+
+    function renderTable() {
+      bottomNav.classList.add("hidden");
+      const ui = UI[state.lang];
+      const rows = SLIDES.map((s, i) => `
+        <tr>
+          <td><strong>S${s.id}</strong></td>
+          <td><strong>tr.${s.page}</strong></td>
+          <td>
+            <div style="font-size:11.5px;color:#4e5f53;font-weight:700;">${state.lang === "vi" ? "Phần " + s.part : "Part " + s.part}</div>
+            <strong>${state.lang === "vi" ? s.titleVi : s.titleEn}</strong>
+          </td>
+          <td>${state.lang === "vi" ? s.metricsVi : s.metricsEn}</td>
+          <td style="white-space:nowrap;">${s.time}</td>
+          <td><button type="button" class="jump-link" data-open-slide="${i}">${ui.openSlide}</button></td>
+        </tr>
+      `).join("");
+
+      const fixes = ui.canvaFixes.map((f) => `
+        <li class="${f.urgent ? "urgent" : ""}">${f.text}</li>
+      `).join("");
+
+      contentEl.innerHTML = `
+        <section class="table-card">
+          <h2 class="section-h">${ui.tableTitle}</h2>
+          <p class="section-p">${ui.tableDesc}</p>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>${ui.tableCols.map((c) => `<th>${c}</th>`).join("")}</tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
           </div>
-          <div class="speech">
-            ${paras.map((p) => `<p>${p}</p>`).join('')}
-          </div>
-          <div class="cue">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/><path d="M9 21h6"/></svg>
-            <span><b>Gợi ý:</b> ${f.cue}</span>
-          </div>
-          <div class="card-foot">
-            <button type="button" class="done-btn${checked ? ' is-checked' : ''}" data-done="${f.id}">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              ${checked ? 'Đã thuộc phần này' : 'Đánh dấu đã thuộc'}
+        </section>
+
+        <section class="table-card">
+          <h2 class="section-h">${ui.canvaFixTitle}</h2>
+          <ul class="checklist">${fixes}</ul>
+        </section>
+      `;
+    }
+
+    function renderQa() {
+      bottomNav.classList.add("hidden");
+      const ui = UI[state.lang];
+      const items = QA_ITEMS.map((item, i) => {
+        const open = state.openQa.has(i);
+        return `
+          <div class="qa-item ${open ? "open" : ""}">
+            <button type="button" class="qa-q" data-qa="${i}" aria-expanded="${open}">
+              <div>
+                <div class="qa-tag">${state.lang === "vi" ? item.tagVi : item.tagEn}</div>
+                <div>${i + 1}. ${state.lang === "vi" ? item.qVi : item.qEn}</div>
+              </div>
+              <svg class="ico qa-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
             </button>
+            <div class="qa-a">${state.lang === "vi" ? item.aVi : item.aEn}</div>
           </div>
-        </article>
+        `;
+      }).join("");
+
+      contentEl.innerHTML = `
+        <section class="table-card">
+          <h2 class="section-h">${ui.qaTitle}</h2>
+          <p class="section-p">${ui.qaDesc}</p>
+          <div class="qa-list">${items}</div>
+        </section>
       `;
     }
 
     function render() {
-      const devDoneCount = SLIDES.filter((s) => doneSet.has(s.id)).length;
-      const finDoneCount = FINANCE_SLIDES.filter((f) => doneSet.has(f.id)).length;
-      progressTextEl.textContent = mode === 'finance'
-        ? `Tài chính: đã thuộc ${finDoneCount} / ${FINANCE_SLIDES.length} phần`
-        : `Đã thuộc ${devDoneCount} / ${SLIDES.length} phần`;
+      const ui = UI[state.lang];
+      document.documentElement.lang = state.lang;
+      $("brandTitle").textContent = ui.brandTitle;
+      $("brandSub").textContent = ui.brandSub;
+      $("btnVi").classList.toggle("active", state.lang === "vi");
+      $("btnEn").classList.toggle("active", state.lang === "en");
+      $("progressText").textContent = ui.progress(state.learned.length, SLIDES.length);
+      $("toggleNumsLabel").textContent = state.showNums ? ui.numsShow : ui.numsHide;
 
-      document.querySelectorAll('.mode-btn').forEach((btn) => {
-        const active = btn.dataset.mode === mode;
-        btn.classList.toggle('is-active', active);
-        btn.setAttribute('aria-selected', String(active));
+      $("tabLblCards").textContent = ui.tabs.cards;
+      $("tabLblFull").textContent = ui.tabs.full;
+      $("tabLblTable").textContent = ui.tabs.table;
+      $("tabLblQa").textContent = ui.tabs.qa;
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === state.tab);
       });
 
-      const isSingle = mode === 'single';
-      const isQa = mode === 'qa';
-      railEl.classList.toggle('hidden', !isSingle);
-      bottomNavEl.classList.toggle('hidden', !isSingle);
-      statusStripEl.classList.toggle('hidden', isQa);
+      renderNumbers();
 
-      if (isSingle) {
-        renderRail();
-        contentEl.innerHTML = slideCardHtml(SLIDES[current]);
-        navPosEl.textContent = `${current + 1} / ${SLIDES.length}`;
-        btnPrev.disabled = current === 0;
-        btnNext.disabled = current === SLIDES.length - 1;
-        btnNext.innerHTML = current === SLIDES.length - 1
-          ? 'Xong bài'
-          : 'Tiếp <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
-      } else if (mode === 'all') {
-        contentEl.innerHTML = SLIDES.map(slideCardHtml).join('');
-      } else if (mode === 'finance') {
-        contentEl.innerHTML = `
-          <div class="fin-bar">
-            <div>
-              <div class="fin-bar-title">Tài chính &amp; Đánh giá (Slide 68–70, 77–78)</div>
-              <div class="fin-bar-sub">Đã khớp 1.408.000đ · 8 khách · 12 Kit + 10 VIP tháng</div>
-            </div>
-            <div class="lang-switch" role="group" aria-label="Chọn ngôn ngữ phần Tài chính">
-              <button type="button" class="lang-btn${finLang === 'en' ? ' is-active' : ''}" data-lang="en">English</button>
-              <button type="button" class="lang-btn${finLang === 'vi' ? ' is-active' : ''}" data-lang="vi">Tiếng Việt</button>
-            </div>
-          </div>
-          ${FINANCE_SLIDES.map(financeCardHtml).join('')}
-        `;
-        contentEl.querySelectorAll('[data-lang]').forEach((lb) => {
-          lb.addEventListener('click', () => {
-            finLang = lb.dataset.lang;
-            localStorage.setItem(STORAGE_FIN_LANG, finLang);
-            render();
-          });
-        });
-      } else {
-        contentEl.innerHTML = QA_LIST.map((item, idx) => `
-          <article class="qa-card${idx === 0 ? ' is-open' : ''}">
-            <button type="button" class="qa-q" aria-expanded="${idx === 0}">
-              <span>${item.q}</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-            </button>
-            <div class="qa-a">${item.a}</div>
-          </article>
-        `).join('');
-        contentEl.querySelectorAll('.qa-q').forEach((qBtn) => {
-          qBtn.addEventListener('click', () => {
-            const card = qBtn.closest('.qa-card');
-            const open = card.classList.toggle('is-open');
-            qBtn.setAttribute('aria-expanded', String(open));
-          });
-        });
-      }
-
-      contentEl.querySelectorAll('[data-done]').forEach((btn) => {
-        btn.addEventListener('click', () => toggleDone(btn.dataset.done));
-      });
+      if (state.tab === "cards") renderCards();
+      else if (state.tab === "full") renderFull();
+      else if (state.tab === "table") renderTable();
+      else renderQa();
     }
 
-    document.querySelectorAll('.mode-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        mode = btn.dataset.mode;
+    // Event Wiring
+    $("btnVi").addEventListener("click", () => { state.lang = "vi"; saveState(); render(); });
+    $("btnEn").addEventListener("click", () => { state.lang = "en"; saveState(); render(); });
+
+    $("fontDown").addEventListener("click", () => {
+      state.fontSize = Math.max(15, state.fontSize - 1);
+      applyFont();
+    });
+    $("fontUp").addEventListener("click", () => {
+      state.fontSize = Math.min(24, state.fontSize + 1);
+      applyFont();
+    });
+
+    $("toggleNums").addEventListener("click", () => {
+      state.showNums = !state.showNums;
+      saveState();
+      render();
+    });
+
+    $("timerToggle").addEventListener("click", () => {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+        $("timerToggle").classList.remove("running");
+      } else {
+        $("timerToggle").classList.add("running");
+        state.timerId = setInterval(() => {
+          state.timerSec += 1;
+          $("timerText").textContent = fmtTime(state.timerSec);
+        }, 1000);
+      }
+    });
+
+    $("timerReset").addEventListener("click", () => {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+        $("timerToggle").classList.remove("running");
+      }
+      state.timerSec = 0;
+      $("timerText").textContent = "00:00";
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.tab = btn.dataset.tab;
+        saveState();
         render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
       });
     });
 
-    btnPrev.addEventListener('click', () => {
-      if (current > 0) {
-        current -= 1;
+    $("prevBtn").addEventListener("click", () => {
+      if (state.idx > 0) {
+        state.idx -= 1;
+        saveState();
         render();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    });
-    btnNext.addEventListener('click', () => {
-      if (current < SLIDES.length - 1) {
-        current += 1;
-        render();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
     });
 
-    // Swipe support on phone in single-slide mode
+    $("nextBtn").addEventListener("click", () => {
+      if (state.idx < SLIDES.length - 1) {
+        state.idx += 1;
+        saveState();
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    contentEl.addEventListener("click", (e) => {
+      const learnedBtn = e.target.closest("[data-toggle-learned]");
+      if (learnedBtn) {
+        toggleLearned(Number(learnedBtn.dataset.toggleLearned));
+        return;
+      }
+      const jumpBtn = e.target.closest("[data-jump]");
+      if (jumpBtn) {
+        state.idx = Number(jumpBtn.dataset.jump);
+        saveState();
+        render();
+        return;
+      }
+      const openBtn = e.target.closest("[data-open-slide]");
+      if (openBtn) {
+        state.idx = Number(openBtn.dataset.openSlide);
+        state.tab = "cards";
+        saveState();
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      const qaBtn = e.target.closest("[data-qa]");
+      if (qaBtn) {
+        const i = Number(qaBtn.dataset.qa);
+        if (state.openQa.has(i)) state.openQa.delete(i);
+        else state.openQa.add(i);
+        renderQa();
+      }
+    });
+
+    // Touch swipe for flashcard navigation
     let touchStartX = 0;
     let touchStartY = 0;
-    contentEl.addEventListener('touchstart', (e) => {
-      if (mode !== 'single' || e.touches.length !== 1) return;
-      touchStartX = e.touches[0].clientX;
-      touchStartY = e.touches[0].clientY;
+    contentEl.addEventListener("touchstart", (e) => {
+      if (state.tab !== "cards" || e.target.closest(".rail-wrap")) return;
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
     }, { passive: true });
-    contentEl.addEventListener('touchend', (e) => {
-      if (mode !== 'single' || e.changedTouches.length !== 1) return;
+
+    contentEl.addEventListener("touchend", (e) => {
+      if (state.tab !== "cards" || e.target.closest(".rail-wrap")) return;
       const dx = e.changedTouches[0].clientX - touchStartX;
       const dy = e.changedTouches[0].clientY - touchStartY;
       if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-        if (dx < 0 && current < SLIDES.length - 1) { current += 1; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-        if (dx > 0 && current > 0) { current -= 1; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        if (dx < 0 && state.idx < SLIDES.length - 1) {
+          state.idx += 1;
+          saveState();
+          render();
+        } else if (dx > 0 && state.idx > 0) {
+          state.idx -= 1;
+          saveState();
+          render();
+        }
       }
     }, { passive: true });
 
+    // Keyboard shortcuts (Left/Right in Flashcard mode)
+    document.addEventListener("keydown", (e) => {
+      if (state.tab !== "cards") return;
+      if (e.key === "ArrowRight" && state.idx < SLIDES.length - 1) {
+        state.idx += 1;
+        saveState();
+        render();
+      } else if (e.key === "ArrowLeft" && state.idx > 0) {
+        state.idx -= 1;
+        saveState();
+        render();
+      }
+    });
+
+    applyFont();
     render();
   </script>
 </body>
