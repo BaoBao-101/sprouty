@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#2F5D3A" />
+  <title>Kịch bản Thuyết trình Outcome 3 · Sprouty</title>
+  <style>
+    :root {
+      --bg: #F6F4EE;
+      --surface: #FFFCF7;
+      --surface-soft: #EEF4EA;
+      --surface-warm: #FBF4EB;
+      --border: #DCE6D7;
+      --border-warm: #EAD8C0;
+      --green: #2F5D3A;
+      --green-deep: #1E4127;
+      --sage: #588157;
+      --terra: #B85A2A;
+      --ink: #1C2A21;
+      --muted: #5A6B5F;
+      --earth: #6D5848;
+      --radius: 16px;
+      --font-scale: 1;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    button { font: inherit; color: inherit; cursor: pointer; }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 252, 247, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-in {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--green);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text { min-width: 0; }
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--green-deep);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.2;
+    }
+
+    .top-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      min-width: 40px;
+      min-height: 40px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--green-deep);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .icon-btn:active { background: var(--surface-soft); }
+    .icon-btn[aria-pressed="true"] {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+
+    /* Main Container */
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px 14px 96px;
+    }
+
+    /* Mode Switcher */
+    .modes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 4px;
+      background: #E9EFE5;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .mode-btn {
+      min-height: 42px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .mode-btn.is-active {
+      background: var(--surface);
+      color: var(--green-deep);
+      box-shadow: 0 1px 3px rgba(30, 65, 39, 0.08);
+    }
+
+    /* Cheat Numbers Panel */
+    .cheat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .cheat-head {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border: 0;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--green);
+      text-align: left;
+    }
+    .cheat-head-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cheat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 0 12px 12px;
+    }
+    .cheat-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 10px;
+    }
+    .cheat-item.warm {
+      background: var(--surface-warm);
+      border-color: var(--border-warm);
+    }
+    .cheat-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--green-deep);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .cheat-item.warm .cheat-val { color: var(--terra); }
+    .cheat-lbl {
+      font-size: 11px;
+      color: var(--earth);
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+    .cheat-box.is-collapsed .cheat-grid { display: none; }
+    .cheat-chevron { transition: transform 0.18s; }
+    .cheat-box.is-collapsed .cheat-chevron { transform: rotate(-90deg); }
+
+    /* Progress & Timer Strip */
+    .status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .progress-pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .timer-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 6px 3px 12px;
+    }
+    .timer-val {
+      font-size: 13px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--green-deep);
+      min-width: 42px;
+    }
+    .timer-val.is-over { color: var(--terra); }
+    .timer-btn {
+      min-height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--green);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .timer-btn.is-ghost {
+      background: transparent;
+      color: var(--muted);
+      padding: 0 8px;
+    }
+
+    /* Slide Number Rail (Horizontal Scrollable) */
+    .rail {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 0 10px;
+      margin-bottom: 6px;
+      scrollbar-width: none;
+    }
+    .rail::-webkit-scrollbar { display: none; }
+    .rail-pill {
+      flex-shrink: 0;
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .rail-pill.is-current {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+    .rail-pill.is-done:not(.is-current) {
+      background: var(--surface-soft);
+      border-color: #B9D1B3;
+      color: var(--green);
+    }
+    .dot-done {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* Script Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      margin-bottom: 14px;
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--green);
+      background: var(--surface-soft);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+    .time-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--earth);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .card-title {
+      margin: 0 0 12px;
+      font-size: calc(18px * var(--font-scale));
+      font-weight: 800;
+      color: var(--green-deep);
+      line-height: 1.3;
+    }
+
+    /* Key Memory Bullets */
+    .keys {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .key-chip {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green-deep);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 9px;
+    }
+
+    /* Spoken Script Paragraphs */
+    .speech {
+      font-size: calc(16.5px * var(--font-scale));
+      line-height: 1.75;
+      color: var(--ink);
+    }
+    .speech p {
+      margin: 0 0 12px;
+    }
+    .speech p:last-child { margin-bottom: 0; }
+    .speech strong {
+      color: var(--green-deep);
+      font-weight: 800;
+      background: #EAF3E6;
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+    .speech .hl-warm {
+      color: #8C3B14;
+      background: #FBE9D7;
+      font-weight: 800;
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+
+    /* Action Cue & Learned Toggle */
+    .cue {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-warm);
+      border: 1px solid var(--border-warm);
+      font-size: 13px;
+      color: var(--earth);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .cue svg { flex-shrink: 0; margin-top: 2px; color: var(--terra); }
+
+    .card-foot {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .done-btn {
+      min-height: 42px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .done-btn.is-checked {
+      background: var(--surface-soft);
+      border-color: var(--sage);
+      color: var(--green-deep);
+    }
+
+    /* Q&A Accordion */
+    .qa-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .qa-q {
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 16px;
+      border: 0;
+      background: transparent;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 800;
+      color: var(--green-deep);
+      line-height: 1.4;
+    }
+    .qa-q svg { flex-shrink: 0; color: var(--sage); transition: transform 0.18s; }
+    .qa-card.is-open .qa-q svg { transform: rotate(180deg); }
+    .qa-a {
+      display: none;
+      padding: 0 16px 16px;
+      font-size: calc(15.5px * var(--font-scale));
+      line-height: 1.7;
+      color: var(--ink);
+      border-top: 1px solid #EEF3EB;
+      padding-top: 12px;
+    }
+    .qa-card.is-open .qa-a { display: block; }
+    .qa-a strong { color: var(--green-deep); }
+
+    /* Fixed Bottom Navigation for Single-Slide Mode */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      background: rgba(255, 252, 247, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    }
+    .bottom-nav-in {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-btn {
+      min-height: 46px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--green-deep);
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .nav-btn.primary {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .nav-pos {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      padding: 0 6px;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 520px) {
+      .cheat-grid { grid-template-columns: repeat(2, 1fr); }
+      .card { padding: 16px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22v-9" />
+            <path d="M12 13C12 8 16 5 21 5c0 5-3 9-9 8z" />
+            <path d="M12 15C12 11 8.5 8 4 8c0 4.5 2.5 7.5 8 7z" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">Kịch bản Outcome 3 · Sprouty</div>
+          <div class="brand-sub">Phần Dev · 10 Slide · ~5 phút nói</div>
+        </div>
+      </div>
+      <div class="top-tools">
+        <button type="button" class="icon-btn" id="btn-font-down" aria-label="Giảm cỡ chữ">A-</button>
+        <button type="button" class="icon-btn" id="btn-font-up" aria-label="Tăng cỡ chữ">A+</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Mode Tabs -->
+    <div class="modes" role="tablist" aria-label="Chế độ học">
+      <button type="button" class="mode-btn is-active" data-mode="single" role="tab" aria-selected="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9h8M8 13h5"/></svg>
+        Từng slide
+      </button>
+      <button type="button" class="mode-btn" data-mode="all" role="tab" aria-selected="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        Xem hết
+      </button>
+      <button type="button" class="mode-btn" data-mode="qa" role="tab" aria-selected="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .8c0 1.7-2.5 2.2-2.5 3.7"/><path d="M12 17h.01"/></svg>
+        Hỏi đáp
+      </button>
+    </div>
+
+    <!-- 6 Golden Numbers Cheat Sheet -->
+    <section class="cheat-box" id="cheat-box">
+      <button type="button" class="cheat-head" id="cheat-toggle" aria-expanded="true">
+        <span class="cheat-head-left">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+          6 con số vàng cần thuộc lòng
+        </span>
+        <svg class="cheat-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="cheat-grid">
+        <div class="cheat-item">
+          <div class="cheat-val">1.408.000đ</div>
+          <div class="cheat-lbl">Tổng đã thu (2 nguồn · 0đ nợ)</div>
+        </div>
+        <div class="cheat-item">
+          <div class="cheat-val">1.208.000đ</div>
+          <div class="cheat-lbl">Bộ Kit (85,8% · 10 đơn · 12 bộ)</div>
+        </div>
+        <div class="cheat-item warm">
+          <div class="cheat-val">200.000đ</div>
+          <div class="cheat-lbl">VIP tháng (14,2% · 10 gói · 20k)</div>
+        </div>
+        <div class="cheat-item">
+          <div class="cheat-val">21 → 8</div>
+          <div class="cheat-lbl">User → Khách mua (38,1%)</div>
+        </div>
+        <div class="cheat-item warm">
+          <div class="cheat-val">100% · 25%</div>
+          <div class="cheat-lbl">8/8 VIP tháng 1 · 2/8 gia hạn</div>
+        </div>
+        <div class="cheat-item">
+          <div class="cheat-val">4,8 ★</div>
+          <div class="cheat-lbl">10/10 đơn giao có review (12)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Progress & Timer -->
+    <div class="status-strip" id="status-strip">
+      <div class="progress-pill" id="progress-pill">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        <span id="progress-text">Đã thuộc 0 / 11 phần</span>
+      </div>
+      <div class="timer-box">
+        <span class="timer-val" id="timer-val">00:00</span>
+        <button type="button" class="timer-btn" id="timer-toggle">Bấm giờ</button>
+        <button type="button" class="timer-btn is-ghost" id="timer-reset" aria-label="Đặt lại giờ">Đặt lại</button>
+      </div>
+    </div>
+
+    <!-- Slide Rail (only in single mode) -->
+    <nav class="rail" id="slide-rail" aria-label="Chọn nhanh slide"></nav>
+
+    <!-- Dynamic Content Area -->
+    <section id="content-area"></section>
+  </main>
+
+  <!-- Fixed Bottom Nav (only in single mode) -->
+  <div class="bottom-nav" id="bottom-nav">
+    <div class="bottom-nav-in">
+      <button type="button" class="nav-btn" id="btn-prev">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        Trước
+      </button>
+      <span class="nav-pos" id="nav-pos">1 / 11</span>
+      <button type="button" class="nav-btn primary" id="btn-next">
+        Tiếp
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const SLIDES = [
+      {
+        id: 'intro',
+        short: 'Mở đầu',
+        badge: 'MỞ ĐẦU CHUYỂN TIẾP',
+        time: '~15 giây',
+        title: 'Lời mở đầu vào phần Kỹ thuật & MVBP',
+        keys: ['Chào thầy cô', 'Phụ trách kỹ thuật & sản phẩm', 'Chốt 4 ý chính'],
+        paragraphs: [
+          'Chào thầy cô và các bạn. Tiếp nối phần trình bày của nhóm, mình phụ trách mảng kỹ thuật và vận hành sản phẩm sẽ báo cáo kết quả triển khai thực tế hệ thống <strong>MVBP Sprouty</strong> trong chu kỳ chạy thật vừa qua.',
+          'Phần của mình gồm 4 nội dung chính: hệ thống đang chạy thực tế, minh chứng khách hàng và doanh thu, các cải tiến sản phẩm từ phản hồi, và mức độ sẵn sàng mở rộng.'
+        ],
+        cue: 'Cười tự tin, nhìn thẳng thầy cô rồi bấm qua Slide 1.'
+      },
+      {
+        id: 's1',
+        short: 'Slide 1',
+        badge: 'SLIDE 1 · MỤC 1A · MVBP PRODUCTION',
+        time: '~30 giây',
+        title: 'Sprouty MVBP — Đã vận hành đa nền tảng thực tế',
+        keys: ['Không phải mockup', '3 lớp: Web + API + App v1.5', 'Chu kỳ 21/10 – 23/11'],
+        paragraphs: [
+          'Điểm đầu tiên nhóm mình muốn nhấn mạnh: Sprouty <strong>không còn là bản vẽ hay mockup tĩnh</strong>, mà đã là một hệ sinh thái MVBP chạy thật trên môi trường production trong chu kỳ từ <strong>21/10 đến 23/11/2026</strong>.',
+          'Hệ thống gồm 3 lớp đồng bộ: <strong>Website</strong> tại sprouty.id.vn, <strong>Backend API</strong> tích hợp thanh toán QR tự động SePay và Plant Buddy AI, cùng <strong>ứng dụng Android phiên bản 1.5.0</strong> giúp bé chăm cây 3D và lưu hành trình thu hoạch.',
+          'Toàn bộ luồng từ đặt mua Kit, thanh toán QR đến tự động kích hoạt VIP đều đang chạy thật 100%.'
+        ],
+        cue: 'Chỉ tay sang ảnh hộp Kit bên trái, rồi lướt nhanh 3 khối Web / API / Android bên phải.'
+      },
+      {
+        id: 's2',
+        short: 'Slide 2',
+        badge: 'SLIDE 2 · MỤC 1B · 2 LUỒNG DOANH THU',
+        time: '~30 giây',
+        title: '2 Luồng doanh thu cốt lõi tích hợp thanh toán tự động',
+        keys: ['Chỉ 2 nguồn doanh thu', '8 Bộ Kit: 89k – 119k', 'VIP tháng: 20k/tháng'],
+        paragraphs: [
+          'Về mô hình kinh doanh trên hệ thống, nhóm mình tập trung tinh gọn vào đúng <span class="hl-warm">2 nguồn doanh thu cốt lõi</span>, cả hai đều tích hợp thanh toán QR tự động:',
+          'Nguồn thứ nhất là <strong>8 bộ Kit trồng cây thật</strong> ở mức giá phổ thông dễ tiếp cận từ <strong>89.000đ đến 119.000đ</strong> một bộ — gồm hạt giống, chậu vẽ màu nước, đất nén và mã kích hoạt cây 3D.',
+          'Nguồn thứ hai là <span class="hl-warm">Gói VIP Garden theo tháng giá 20.000đ</span>, tự động mở khoá ngay sau khi chuyển khoản để mở chế độ ban đêm, Plant Buddy hiếm và tổng kết AI hàng tháng. Bộ Kit làm phễu đầu vào, còn VIP tháng tạo dòng tiền lặp lại.'
+        ],
+        cue: 'Nhấn rõ: Kit kéo khách vào, VIP 20k giữ chân và tạo doanh thu định kỳ.'
+      },
+      {
+        id: 's3',
+        short: 'Slide 3',
+        badge: 'SLIDE 3 · MỤC 3A · PHỄU & ĐƠN HÀNG KIT',
+        time: '~35 giây',
+        title: 'Phễu chuyển đổi thực tế: 21 User → 8 Khách mua Kit',
+        keys: ['21 user đăng ký', '8 khách mua (38,1%)', '10 đơn · 12 bộ Kit · 4,8★'],
+        paragraphs: [
+          'Sang Mục 3 về minh chứng khách hàng, bên phải là ảnh chụp trực tiếp trang quản trị đơn hàng trên <strong>sprouty.id.vn</strong>.',
+          'Trong chu kỳ chạy thật, web ghi nhận <strong>21 tài khoản đăng ký</strong>. Trong đó có <strong>8 khách hàng phát sinh đơn mua Bộ Kit</strong> — đạt tỷ lệ chuyển đổi <span class="hl-warm">38,1%</span>.',
+          '8 khách hàng này đặt thành công <strong>10 đơn hàng</strong> với tổng <strong>12 bộ Kit</strong> (chỉ có 1 đơn huỷ trước khi thanh toán). Đáng chú ý là <strong>100% đơn đã giao (10/10 đơn)</strong> đều được khách quay lại đánh giá, trung bình <strong>4,8/5 sao</strong>.'
+        ],
+        cue: 'Chỉ vào 3 con số bên trái trước, sau đó chỉ vào khung ảnh chụp thật /admin/orders bên phải.'
+      },
+      {
+        id: 's4',
+        short: 'Slide 4',
+        badge: 'SLIDE 4 · MỤC 3B · VIP THÁNG & GIA HẠN',
+        time: '~35 giây',
+        title: '100% khách mua Kit đăng ký VIP tháng · 2 khách gia hạn lần 2',
+        keys: ['8/8 khách mua VIP tháng 1', '2/8 gia hạn tháng 2 (25%)', '10 gói = 200.000đ'],
+        paragraphs: [
+          'Một minh chứng rất rõ về giá trị phần mềm nằm ở mảng <strong>Gói VIP tháng</strong>. Khi phụ huynh đã mua Kit và kích hoạt cây 3D, <strong>toàn bộ 8/8 khách mua Kit (100%)</strong> đều đăng ký thêm gói <strong>VIP 1 tháng giá 20.000đ</strong>.',
+          'Quan trọng hơn là không chỉ mua thử một lần: sau đúng 30 ngày, vào ngày 20/11 và 23/11 đã có <span class="hl-warm">2 trên 8 khách (25%)</span> — tức 100% nhóm khách mua từ tháng 10 — chủ động quay lại <strong>gia hạn gói VIP tháng lần thứ 2</strong>.',
+          'Tổng cộng mảng VIP bán được <strong>10 gói trả phí</strong>, thu đủ <strong>200.000đ</strong> và hoàn toàn không cộng dồn gói tặng 0đ.'
+        ],
+        cue: 'Nhấn giọng ở ý "chủ động gia hạn tháng thứ 2" — đây là điểm ăn tiền của mô hình Subscription.'
+      },
+      {
+        id: 's5',
+        short: 'Slide 5',
+        badge: 'SLIDE 5 · MỤC 4A · TỔNG QUAN DOANH THU',
+        time: '~40 giây',
+        title: 'Doanh thu thực tế 1.408.000đ · Cơ cấu 2 nguồn & Xu hướng',
+        keys: ['Tổng thu 1.408.000đ (100%)', 'Kit 85,8% · VIP 14,2%', 'AOV Kit 120.800đ'],
+        paragraphs: [
+          'Tổng hợp hiệu quả thương mại ở Mục 4, tổng doanh thu thực thu đạt <strong>1.408.000đ</strong> — trạng thái <strong>100% đã thanh toán, 0đ công nợ</strong>.',
+          'Trên biểu đồ tròn cơ cấu: <strong>Bộ Kit trồng cây</strong> mang về <strong>1.208.000đ</strong>, chiếm <strong>85,8%</strong>, giá trị trung bình mỗi đơn đạt <strong>120.800đ</strong>. <strong>Gói VIP tháng</strong> đóng góp <span class="hl-warm">200.000đ (14,2%)</span>.',
+          'Nhìn sang biểu đồ cột theo ngày từ 21/10 đến 23/11, đơn hàng trải đều trong tháng với hai đỉnh 218k và 214k; đặc biệt <strong>2 cột màu vàng cuối kỳ</strong> ngày 20/11 và 23/11 chính là tiền gia hạn VIP tháng thứ 2.'
+        ],
+        cue: 'Chỉ lần lượt: Tổng 1,408tr → Biểu đồ tròn → 2 cột vàng ở cuối biểu đồ cột.'
+      },
+      {
+        id: 's6',
+        short: 'Slide 6',
+        badge: 'SLIDE 6 · MỤC 4B · TOP SKU & GIỮ CHÂN',
+        time: '~35 giây',
+        title: 'Hiệu quả theo sản phẩm & Tỷ lệ mua lại / gia hạn',
+        keys: ['Phủ 8/8 SKU Kit', '25% mua lại Kit (2/8)', 'Top: VIP, Đậu Leo, Cà Rốt, Rau Thơm'],
+        paragraphs: [
+          'Xét theo từng sản phẩm, toàn bộ <strong>8/8 bộ Kit đang mở bán đều có đơn hàng thật</strong>, không có mã nào bị tồn.',
+          'Dẫn đầu doanh thu là <strong>Gói VIP 1 tháng (200k)</strong>, theo sát là các dòng Kit dễ trồng được phụ huynh chọn nhiều nhất gồm <strong>Đậu Leo Xanh (198k)</strong>, <strong>Cà Rốt Cam (198k)</strong> và <strong>Rau Thơm Mix (190k)</strong>.',
+          'Điểm sáng nhất trên slide này là khả năng giữ chân khách: <span class="hl-warm">25% khách mua Kit (2/8 khách)</span> quay lại đặt đơn Kit thứ 2 trong vòng 30 ngày, đi cùng <strong>100% mua VIP tháng 1</strong> và <strong>25% gia hạn tháng 2</strong>.'
+        ],
+        cue: 'Chốt mạnh 2 con số ở hai thẻ lớn bên phải: 25% mua lặp lại Kit và 100% / 25% VIP.'
+      },
+      {
+        id: 's7',
+        short: 'Slide 7',
+        badge: 'SLIDE 7 · MỤC 6A · PHẢN HỒI KHÁCH HÀNG',
+        time: '~30 giây',
+        title: 'Phản hồi xác thực: 100% đơn giao được đánh giá (TB 4,8★)',
+        keys: ['Chống review ảo', '10/10 đơn · 12 review · 4,8★', '6/8 dòng Kit đạt 5,0★'],
+        paragraphs: [
+          'Sang Mục 6 về phản hồi khách hàng. Để đảm bảo đánh giá hoàn toàn trung thực, hệ thống chỉ cho phép <strong>đơn hàng đã giao thành công</strong> gửi review.',
+          'Kết quả đạt <strong>100% độ phủ (10/10 đơn giao)</strong> với <strong>12 đánh giá</strong>, điểm trung bình <strong>4,8/5 sao</strong>. Có tới 6/8 dòng Kit đạt 5 sao tuyệt đối.',
+          'Phụ huynh rất thích bộ chậu vẽ màu nước và việc bé hứng thú đối chiếu cây thật với cây 3D mỗi ngày. Hai góp ý 4 sao ở Cà Rốt và Ớt Lửa chủ yếu vì trời mát nên hạt nảy mầm chậm hơn một chút.'
+        ],
+        cue: 'Nhấn mạnh "chỉ đơn đã giao thật mới được viết review" để tăng độ tin cậy.'
+      },
+      {
+        id: 's8',
+        short: 'Slide 8',
+        badge: 'SLIDE 8 · MỤC 6B · 3 NÂNG CẤP MVBP',
+        time: '~35 giây',
+        title: '3 Nâng cấp MVBP thực tế từ phản hồi vận hành',
+        keys: ['App Android v1.2 → v1.5', 'Tinh gọn 8 Kit giá 89k–119k', 'Chuẩn hoá báo cáo 2 nguồn'],
+        paragraphs: [
+          'Từ phản hồi của phụ huynh và thực tế vận hành, đội kỹ thuật đã phát hành ngay <strong>3 nâng cấp quan trọng</strong>:',
+          'Thứ nhất, nâng cấp <strong>App Android từ bản 1.2 lên 1.5.0</strong>, đưa vườn cây 3D và Hành trình thu hoạch lên điện thoại với giao diện ít chữ, nhiều hình cho bé dễ dùng.',
+          'Thứ hai, <strong>tinh gọn danh mục còn đúng 8 bộ Kit phổ thông (89k–119k)</strong>, liệt kê minh bạch từng vật phẩm trong hộp và hồ sơ từng loài cây.',
+          'Thứ ba, <strong>chuẩn hoá Dashboard & Báo cáo bán hàng theo đúng 2 nguồn doanh thu</strong>, loại bỏ gói tặng 0đ và tách sạch Nhật ký hoạt động để quản trị minh bạch.'
+        ],
+        cue: 'Chỉ vào mockup điện thoại App v1.5 bên trái rồi đếm nhanh 1 – 2 – 3 bên phải.'
+      },
+      {
+        id: 's9',
+        short: 'Slide 9',
+        badge: 'SLIDE 9 · MỤC 7A · SẴN SÀNG KINH DOANH',
+        time: '~30 giây',
+        title: 'Hệ thống sẵn sàng vận hành & mở rộng kinh doanh',
+        keys: ['Web + API + App ổn định', 'SePay QR tự động 100%', 'RBAC 3 vai trò · Bảo mật OWASP'],
+        paragraphs: [
+          'Ở Mục 7 về mức độ sẵn sàng kinh doanh dưới góc độ kỹ thuật, Sprouty đã đạt đủ 4 nền tảng để mở rộng quy mô:',
+          'Hạ tầng <strong>đa nền tảng chạy ổn định</strong> (Web Vercel, API Docker VPS, Android v1.5); thanh toán và gia hạn VIP <strong>tự động hoàn toàn qua SePay QR</strong> không cần duyệt tay;',
+          'Quản trị chặt chẽ với <strong>phân quyền 3 vai trò</strong> (Khách / Nhân viên / Admin) cùng Audit Log theo dõi vận hành; và đã rà soát bảo mật theo <strong>OWASP</strong>, hiển thị mượt trên cả điện thoại lẫn iPad.'
+        ],
+        cue: 'Đọc nhịp gọn qua 4 ô 2×2, chốt ở thanh trạng thái LIVE HTTP 200 OK phía dưới.'
+      },
+      {
+        id: 's10',
+        short: 'Slide 10',
+        badge: 'SLIDE 10 · MỤC 7B · LỘ TRÌNH & DEMO LIVE',
+        time: '~30 giây',
+        title: '3 Ưu tiên kỹ thuật tiếp theo & Mời quét QR trải nghiệm',
+        keys: ['Funnel Analytics', 'Push nhắc tưới & gia hạn VIP', 'IoT Realtime & App Store'],
+        paragraphs: [
+          'Trong giai đoạn tiếp theo, nhóm kỹ thuật ưu tiên 3 hạng mục phục vụ trực tiếp cho tăng trưởng doanh thu:',
+          'Một là <strong>Funnel Analytics</strong> đo tự động tỷ lệ chuyển đổi từng bước. Hai là <strong>Push & Email tự động</strong> nhắc bé tưới cây mỗi ngày và nhắc gia hạn VIP trước ngày hết hạn. Ba là mở rộng <strong>cảm biến IoT thời gian thực</strong> cho dòng Smart Kit và phát hành lên Google Play / App Store.',
+          'Thầy cô có thể quét mã QR trên màn hình để trải nghiệm trực tiếp <strong>sprouty.id.vn</strong>. Tiếp theo mình xin nhường lời cho bạn phụ trách mảng Business/Finance trình bày tiếp. Cảm ơn thầy cô đã lắng nghe!'
+        ],
+        cue: 'Chỉ vào QR Code ở góc dưới, mỉm cười và chuyển mic cho thành viên tiếp theo.'
+      }
+    ];
+
+    const QA_LIST = [
+      {
+        q: '1. Doanh thu 1,408 triệu nhìn hơi khiêm tốn, vì sao?',
+        a: 'Đây là giai đoạn <strong>MVBP kiểm chứng thực tế</strong> trên tệp 21 người dùng đầu tiên. Mục tiêu của MVBP không phải đốt tiền chạy doanh số ảo, mà là chứng minh <strong>tỷ lệ chuyển đổi (38,1%)</strong>, <strong>tỷ lệ nâng cấp VIP (100%)</strong>, <strong>mua lặp lại Kit (25%)</strong> và <strong>gia hạn VIP tháng 2 (25%)</strong>. Khi luồng bán hàng và chỉ số giữ chân đã chạy mượt, việc nhân rộng doanh thu chỉ là tăng traffic ở giai đoạn sau.'
+      },
+      {
+        q: '2. Vì sao khách mua Kit chịu trả thêm 20k/tháng cho gói VIP?',
+        a: 'Mức giá <strong>20.000đ/tháng</strong> rất nhẹ (chưa tới một ly trà sữa), nhưng mở khoá ngay các tính năng bé thích nhất khi chăm cây 3D như chế độ ban đêm, hiệu ứng theo mùa, Plant Buddy hiếm và AI Recap hàng tháng. Hơn nữa thanh toán QR tự động mở khoá trong vài giây nên rào cản mua gần như bằng 0.'
+      },
+      {
+        q: '3. Làm sao chứng minh 12 đánh giá 4,8★ không phải đánh giá ảo?',
+        a: 'Hệ thống ràng buộc chặt ở tầng Backend API: chỉ tài khoản có <strong>đơn hàng đã thanh toán và ở trạng thái Đã giao</strong> mới được phép gửi đánh giá cho đúng sản phẩm trong đơn đó — mỗi sản phẩm chỉ được đánh giá 1 lần. Toàn bộ thao tác thanh toán, giao hàng và phản hồi đều lưu vết thời gian thực trong <strong>Nhật ký hoạt động (Audit Log)</strong>.'
+      },
+      {
+        q: '4. Tại sao không thấy doanh thu Workshop trên báo cáo?',
+        a: 'Trong giai đoạn MVBP đầu tiên, nhóm chủ động dồn nguồn lực kiểm chứng <strong>2 nguồn doanh thu online cốt lõi dễ nhân rộng nhất</strong> là bán Bộ Kit vật lý (85,8%) và gói VIP tháng (14,2%). Khi tệp khách hàng từ 2 kênh này đủ lớn, nhóm mới triển khai thêm các hoạt động offline để tối ưu chi phí vận hành.'
+      },
+      {
+        q: '5. Thanh toán QR hoạt động ra sao? Có cần duyệt tay không?',
+        a: 'Hệ thống kết nối trực tiếp <strong>SePay QR Webhook</strong>. Khi khách chuyển khoản đúng mã đơn tự sinh, webhook gọi về API xác nhận thanh toán trong vài giây, tự động cấp mã kích hoạt cây 3D và cộng thêm 30 ngày VIP cho tài khoản. Admin chỉ cần xử lý tay khi khách chuyển sai cú pháp.'
+      },
+      {
+        q: '6. Nếu lượng đơn tăng gấp 10–20 lần, hệ thống chịu tải nổi không?',
+        a: 'Frontend chạy tĩnh trên CDN toàn cầu của Vercel; Backend dùng Fastify + PostgreSQL chạy Docker tách biệt, xử lý thanh toán bất đồng bộ qua webhook, có phân trang chuẩn trên toàn bộ trang quản trị và phân quyền 3 vai trò (Admin / Nhân viên / Khách) để nhiều nhân viên xử lý đơn song song.'
+      }
+    ];
+
+    const STORAGE_DONE = 'sprouty_outcome3_script_done_v1';
+    const STORAGE_FONT = 'sprouty_outcome3_script_font_v1';
+
+    let mode = 'single';
+    let current = 0;
+    let doneSet = new Set(JSON.parse(localStorage.getItem(STORAGE_DONE) || '[]'));
+    let fontScale = Number(localStorage.getItem(STORAGE_FONT) || '1');
+    if (isNaN(fontScale) || fontScale < 0.85 || fontScale > 1.35) fontScale = 1;
+
+    // Timer state
+    let timerRunning = false;
+    let elapsedSec = 0;
+    let timerHandle = null;
+
+    const contentEl = document.getElementById('content-area');
+    const railEl = document.getElementById('slide-rail');
+    const bottomNavEl = document.getElementById('bottom-nav');
+    const statusStripEl = document.getElementById('status-strip');
+    const progressTextEl = document.getElementById('progress-text');
+    const navPosEl = document.getElementById('nav-pos');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const timerValEl = document.getElementById('timer-val');
+    const timerToggleEl = document.getElementById('timer-toggle');
+    const timerResetEl = document.getElementById('timer-reset');
+
+    function applyFont() {
+      document.documentElement.style.setProperty('--font-scale', String(fontScale));
+      localStorage.setItem(STORAGE_FONT, String(fontScale));
+    }
+    applyFont();
+
+    document.getElementById('btn-font-up').addEventListener('click', () => {
+      fontScale = Math.min(1.3, +(fontScale + 0.1).toFixed(2));
+      applyFont();
+    });
+    document.getElementById('btn-font-down').addEventListener('click', () => {
+      fontScale = Math.max(0.85, +(fontScale - 0.1).toFixed(2));
+      applyFont();
+    });
+
+    // Cheat sheet toggle
+    const cheatBox = document.getElementById('cheat-box');
+    const cheatToggle = document.getElementById('cheat-toggle');
+    cheatToggle.addEventListener('click', () => {
+      const collapsed = cheatBox.classList.toggle('is-collapsed');
+      cheatToggle.setAttribute('aria-expanded', String(!collapsed));
+    });
+
+    // Timer logic
+    function fmtTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+    function updateTimerUi() {
+      timerValEl.textContent = fmtTime(elapsedSec);
+      timerValEl.classList.toggle('is-over', elapsedSec > 360);
+      timerToggleEl.textContent = timerRunning ? 'Tạm dừng' : 'Bấm giờ';
+    }
+    timerToggleEl.addEventListener('click', () => {
+      if (timerRunning) {
+        clearInterval(timerHandle);
+        timerRunning = false;
+      } else {
+        timerRunning = true;
+        timerHandle = setInterval(() => {
+          elapsedSec += 1;
+          updateTimerUi();
+        }, 1000);
+      }
+      updateTimerUi();
+    });
+    timerResetEl.addEventListener('click', () => {
+      clearInterval(timerHandle);
+      timerRunning = false;
+      elapsedSec = 0;
+      updateTimerUi();
+    });
+
+    function saveDone() {
+      localStorage.setItem(STORAGE_DONE, JSON.stringify([...doneSet]));
+      progressTextEl.textContent = `Đã thuộc ${doneSet.size} / ${SLIDES.length} phần`;
+    }
+
+    function toggleDone(id) {
+      if (doneSet.has(id)) doneSet.delete(id);
+      else doneSet.add(id);
+      saveDone();
+      render();
+    }
+
+    function slideCardHtml(s) {
+      const checked = doneSet.has(s.id);
+      return `
+        <article class="card">
+          <div class="card-top">
+            <span class="badge">${s.badge}</span>
+            <span class="time-tag">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              ${s.time}
+            </span>
+          </div>
+          <h2 class="card-title">${s.title}</h2>
+          <div class="keys">
+            ${s.keys.map((k) => `<span class="key-chip">${k}</span>`).join('')}
+          </div>
+          <div class="speech">
+            ${s.paragraphs.map((p) => `<p>${p}</p>`).join('')}
+          </div>
+          <div class="cue">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/><path d="M9 21h6"/></svg>
+            <span><b>Gợi ý khi nói:</b> ${s.cue}</span>
+          </div>
+          <div class="card-foot">
+            <button type="button" class="done-btn${checked ? ' is-checked' : ''}" data-done="${s.id}">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              ${checked ? 'Đã thuộc phần này' : 'Đánh dấu đã thuộc'}
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderRail() {
+      railEl.innerHTML = SLIDES.map((s, idx) => {
+        const cls = ['rail-pill'];
+        if (idx === current) cls.push('is-current');
+        if (doneSet.has(s.id)) cls.push('is-done');
+        return `<button type="button" class="${cls.join(' ')}" data-idx="${idx}">${doneSet.has(s.id) ? '<span class="dot-done"></span>' : ''}${s.short}</button>`;
+      }).join('');
+      railEl.querySelectorAll('button').forEach((b) => {
+        b.addEventListener('click', () => {
+          current = Number(b.dataset.idx);
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+      const activePill = railEl.querySelector('.is-current');
+      if (activePill) activePill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+
+    function render() {
+      progressTextEl.textContent = `Đã thuộc ${doneSet.size} / ${SLIDES.length} phần`;
+
+      document.querySelectorAll('.mode-btn').forEach((btn) => {
+        const active = btn.dataset.mode === mode;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+
+      const isSingle = mode === 'single';
+      const isQa = mode === 'qa';
+      railEl.classList.toggle('hidden', !isSingle);
+      bottomNavEl.classList.toggle('hidden', !isSingle);
+      statusStripEl.classList.toggle('hidden', isQa);
+
+      if (isSingle) {
+        renderRail();
+        contentEl.innerHTML = slideCardHtml(SLIDES[current]);
+        navPosEl.textContent = `${current + 1} / ${SLIDES.length}`;
+        btnPrev.disabled = current === 0;
+        btnNext.disabled = current === SLIDES.length - 1;
+        btnNext.innerHTML = current === SLIDES.length - 1
+          ? 'Xong bài'
+          : 'Tiếp <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
+      } else if (mode === 'all') {
+        contentEl.innerHTML = SLIDES.map(slideCardHtml).join('');
+      } else {
+        contentEl.innerHTML = QA_LIST.map((item, idx) => `
+          <article class="qa-card${idx === 0 ? ' is-open' : ''}">
+            <button type="button" class="qa-q" aria-expanded="${idx === 0}">
+              <span>${item.q}</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="qa-a">${item.a}</div>
+          </article>
+        `).join('');
+        contentEl.querySelectorAll('.qa-q').forEach((qBtn) => {
+          qBtn.addEventListener('click', () => {
+            const card = qBtn.closest('.qa-card');
+            const open = card.classList.toggle('is-open');
+            qBtn.setAttribute('aria-expanded', String(open));
+          });
+        });
+      }
+
+      contentEl.querySelectorAll('[data-done]').forEach((btn) => {
+        btn.addEventListener('click', () => toggleDone(btn.dataset.done));
+      });
+    }
+
+    document.querySelectorAll('.mode-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        mode = btn.dataset.mode;
+        render();
+      });
+    });
+
+    btnPrev.addEventListener('click', () => {
+      if (current > 0) {
+        current -= 1;
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+    btnNext.addEventListener('click', () => {
+      if (current < SLIDES.length - 1) {
+        current += 1;
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    // Swipe support on phone in single-slide mode
+    let touchStartX = 0;
+    let touchStartY = 0;
+    contentEl.addEventListener('touchstart', (e) => {
+      if (mode !== 'single' || e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    contentEl.addEventListener('touchend', (e) => {
+      if (mode !== 'single' || e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0 && current < SLIDES.length - 1) { current += 1; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        if (dx > 0 && current > 0) { current -= 1; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+      }
+    }, { passive: true });
+
+    render();
+  </script>
+</body>
+</html>

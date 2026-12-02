@@ -13,7 +13,7 @@
       "destination": "https://api.sprouty.id.vn/uploads/:path*"
     },
     {
-      "source": "/((?!assets/|api/|uploads/|downloads/).*)",
+      "source": "/((?!assets/|api/|uploads/|downloads/|script(?:/|$)).*)",
       "destination": "/index.html"
     }
   ]
