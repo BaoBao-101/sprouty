@@ -136,6 +136,15 @@ const CUSTOMERS = {
   c16: ['dangvu', 'Vũ Hải Đăng', '102 Huỳnh Tấn Phát, Phường Tân Thuận', HCM, 1],
   c21: ['namnguyenhoang', 'Nguyễn Hoàng Nam', '8 Trần Não, Phường An Khánh', HCM, 1],
 };
+/** Registered web accounts who browsed without placing an order yet (brings external customers to 21). */
+const REGISTERED_ONLY = {
+  r01: ['minhthuhoang', 'Hoàng Minh Thư', '10-23 19:12'],
+  r02: ['quanghuytran', 'Trần Quang Huy', '10-28 08:45'],
+  r03: ['ngocanhpham', 'Phạm Ngọc Ánh', '11-02 21:05'],
+  r04: ['thanhhaivo', 'Võ Thanh Hải', '11-08 14:30'],
+  r05: ['khanhlinhngo', 'Ngô Khánh Linh', '11-14 16:20'],
+  r06: ['giabaohuynh', 'Huỳnh Gia Bảo', '11-22 11:05'],
+};
 const phoneOf = (key) => `09123456${String(9 + Number(key.slice(1))).padStart(2, '0')}`;
 
 /** "Nguyễn Thị Hồng Nhung" → "hongnhungnguyen": given name, family name, no accents or dots. */
@@ -571,6 +580,7 @@ async function create() {
   const taken = new Set();
   const emails = {};
   for (const [key, [slug]] of Object.entries(CUSTOMERS)) emails[key] = await freeGmail(slug, taken);
+  for (const [key, [slug]] of Object.entries(REGISTERED_ONLY)) emails[key] = await freeGmail(slug, taken);
   const demo = await prisma.user.findMany({
     where: { role: 'customer', email: { endsWith: '@sprouty.local' }, NOT: { id: mine } },
     orderBy: { createdAt: 'asc' },
@@ -594,6 +604,11 @@ async function create() {
     const joined = plus(firstOrder[key], -(20 * MIN + jitter(`join:${key}`, 3 * 24 * 60) * MIN));
     users[key] = await prisma.user.create({
       data: { id: rid(`user:${key}`), email: emails[key], name, passwordHash, role: 'customer', status: 'active', createdAt: joined },
+    });
+  }
+  for (const [key, [, name, when]] of Object.entries(REGISTERED_ONLY)) {
+    users[key] = await prisma.user.create({
+      data: { id: rid(`user:${key}`), email: emails[key], name, passwordHash, role: 'customer', status: 'active', createdAt: vn(when) },
     });
   }
 
