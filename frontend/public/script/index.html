@@ -133,7 +133,7 @@
     /* Mode Switcher */
     .modes {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 6px;
       padding: 4px;
       background: #E9EFE5;
@@ -159,6 +159,67 @@
       background: var(--surface);
       color: var(--green-deep);
       box-shadow: 0 1px 3px rgba(30, 65, 39, 0.08);
+    }
+
+    /* Finance sub-bar (EN / VI switch + section banner) */
+    .fin-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .fin-bar-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--green-deep);
+    }
+    .fin-bar-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .lang-switch {
+      display: inline-flex;
+      gap: 4px;
+      padding: 3px;
+      background: #E9EFE5;
+      border-radius: 10px;
+    }
+    .lang-btn {
+      min-height: 36px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .lang-btn.is-active {
+      background: var(--green);
+      color: #fff;
+    }
+    .transition-banner {
+      margin: 4px 0 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1px dashed var(--sage);
+      font-size: calc(15px * var(--font-scale));
+      color: var(--green-deep);
+    }
+    .transition-banner b {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 4px;
     }
 
     /* Cheat Numbers Panel */
@@ -537,6 +598,7 @@
     .hidden { display: none !important; }
 
     @media (max-width: 520px) {
+      .modes { grid-template-columns: repeat(2, 1fr); }
       .cheat-grid { grid-template-columns: repeat(2, 1fr); }
       .card { padding: 16px 14px; }
     }
@@ -575,6 +637,10 @@
       <button type="button" class="mode-btn" data-mode="all" role="tab" aria-selected="false">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
         Xem hết
+      </button>
+      <button type="button" class="mode-btn" data-mode="finance" role="tab" aria-selected="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg>
+        Tài chính
       </button>
       <button type="button" class="mode-btn" data-mode="qa" role="tab" aria-selected="false">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .8c0 1.7-2.5 2.2-2.5 3.7"/><path d="M12 17h.01"/></svg>
@@ -839,10 +905,122 @@
       }
     ];
 
+    const FINANCE_SLIDES = [
+      {
+        id: 'f1',
+        badge: 'SLIDE 68 · COGS & GIÁ BÁN',
+        time: '~25 giây',
+        titleEn: 'COGS & Selling Price Rationale',
+        titleVi: 'Giá vốn (COGS) & Cơ sở định giá bán',
+        keys: ['Kit 89k–119k · COGS 23,8k', 'Biên gộp Kit 76,4%', 'VIP 20k · Biên ~100%'],
+        en: [
+          'Starting with our unit economics, we streamlined our pilot around <strong>two high-margin streams</strong> priced accessibly for young Vietnamese families.',
+          'Our Standard Plant Kits—priced from <strong>89,000 to 119,000 VND</strong> with a unit COGS of <strong>23,800 VND</strong>—deliver a strong <strong>76.4% gross margin</strong>.',
+          'Layered on top, our <span class="hl-warm">20,000 VND Monthly VIP Plan</span> carries near-100% digital margin, giving us a healthy buffer to recover our <strong>2.5 million VND</strong> initial R&amp;D within roughly 25 to 30 bundled units.'
+        ],
+        vi: [
+          'Bắt đầu với kinh tế đơn vị, nhóm tinh gọn giai đoạn thử nghiệm vào <strong>2 nguồn doanh thu biên lợi nhuận cao</strong> ở mức giá dễ tiếp cận cho gia đình trẻ.',
+          'Bộ Kit trồng cây giá từ <strong>89.000đ đến 119.000đ</strong> với giá vốn chỉ <strong>23.800đ/bộ</strong>, mang lại biên lợi nhuận gộp <strong>76,4%</strong>.',
+          'Đi kèm phía trên là <span class="hl-warm">Gói VIP tháng 20.000đ</span> có biên lợi nhuận số gần 100%, giúp nhóm có biên đệm rất tốt để hoàn <strong>2,5 triệu đồng R&amp;D</strong> chỉ sau khoảng 25–30 bộ bán kèm VIP.'
+        ],
+        cue: 'Nhấn mạnh mức giá 89k–119k dễ mua nhưng biên gộp vẫn đạt 76,4%, cộng thêm VIP gần 100%.'
+      },
+      {
+        id: 'f2',
+        badge: 'SLIDE 69 · CHI PHÍ PHÁT TRIỂN & VẬN HÀNH',
+        time: '~25 giây',
+        titleEn: 'Development & Operating Expenses',
+        titleVi: 'Chi phí Phát triển (R&D) & Vận hành kỳ',
+        keys: ['R&D 1 lần: 2,5 triệu', 'Vận hành kỳ: 850k', 'Tiết kiệm 73% ngân sách'],
+        en: [
+          'On the cost side, we kept spending strictly disciplined across two clear buckets:',
+          '<strong>2.5 million VND</strong> in one-time R&amp;D—covering IoT prototyping, web platform setup, and initial packaging—and <strong>850,000 VND</strong> in actual period operating costs, split between <strong>500,000 VND</strong> for lean social marketing and <strong>350,000 VND</strong> for server and domain maintenance, staying <span class="hl-warm">73% under</span> our planned budget.'
+        ],
+        vi: [
+          'Về phía chi phí, nhóm tách bạch rõ 2 khoản và kiểm soát chi tiêu rất chặt:',
+          '<strong>2,5 triệu đồng</strong> chi phí R&amp;D một lần (nguyên mẫu IoT, dựng web/AI và đóng gói ban đầu), cùng <strong>850.000đ</strong> chi phí vận hành thực tế trong kỳ — gồm <strong>500.000đ</strong> marketing tinh gọn và <strong>350.000đ</strong> duy trì server/domain, tiết kiệm <span class="hl-warm">73%</span> so với ngân sách dự kiến.'
+        ],
+        cue: 'Tách rạch ròi 2,5 triệu là đầu tư 1 lần (R&D), còn chi phí chạy kỳ chỉ 850k.'
+      },
+      {
+        id: 'f3',
+        badge: 'SLIDE 70 · BIÊN ĐÓNG GÓP & THU HỒI VỐN',
+        time: '~25 giây',
+        titleEn: 'Contribution Margin & Capital Recovery',
+        titleVi: 'Biên đóng góp & Mức độ thu hồi vốn R&D',
+        keys: ['Thu 1,41 triệu · COGS 286k', 'Lãi gộp 1,12 triệu (79,7%)', 'Đóng góp +272.400đ (10,9% R&D)'],
+        en: [
+          'Looking at our actual pilot financials: from <strong>1.41 million VND</strong> in collected revenue across <strong>12 Plant Kits and 10 Monthly VIP plans</strong>, total COGS was only <strong>286,000 VND</strong>, yielding <strong>1.12 million VND in gross profit</strong>—a <strong>79.7% blended gross margin</strong>.',
+          'After deducting 850,000 VND in marketing and web expenses, we achieved a positive contribution margin of <span class="hl-warm">+272,400 VND</span>, already recovering <strong>10.9%</strong> of our R&amp;D capital during our first month.'
+        ],
+        vi: [
+          'Nhìn vào kết quả tài chính thực tế: từ <strong>1,41 triệu đồng</strong> doanh thu thực thu (12 bộ Kit và 10 gói VIP tháng), tổng giá vốn chỉ <strong>286.000đ</strong>, tạo ra <strong>1,12 triệu đồng lợi nhuận gộp</strong> — tương đương biên gộp hỗn hợp <strong>79,7%</strong>.',
+          'Sau khi trừ 850.000đ chi phí marketing và vận hành web, nhóm đạt biên đóng góp dương <span class="hl-warm">+272.400đ</span>, thu hồi ngay <strong>10,9%</strong> vốn R&amp;D ngay trong tháng đầu tiên.'
+        ],
+        cue: 'Nếu nhóm giữ nguyên Opex 1,75M trên slide 69, đổi câu cuối thành: mức đầu tư ròng pilot -628k (bình thường ở tháng đầu và sẽ dương khi gia hạn VIP/mua lại).'
+      },
+      {
+        id: 'f4',
+        badge: 'SLIDE 77 · HIỆU QUẢ NGÂN SÁCH & CAC',
+        time: '~25 giây',
+        titleEn: 'Budget & Acquisition Efficiency',
+        titleVi: 'Hiệu quả Ngân sách & Chi phí thu hút khách (CAC)',
+        keys: ['CAC 62.500đ / khách', 'Lãi gộp TB 140.300đ / khách', 'Gấp 2,24 lần CAC · 1,66x Opex'],
+        transitionEn: 'Now that we have proven positive unit economics across our Kits and Monthly VIP model, let us look at acquisition efficiency and our next steps.',
+        transitionVi: 'Sau khi chứng minh hiệu quả kinh tế đơn vị dương ở cả Bộ Kit và VIP tháng, hãy cùng xem hiệu quả thu hút khách hàng và bước đi tiếp theo.',
+        en: [
+          'In terms of acquisition efficiency, our <strong>500,000 VND</strong> marketing spend brought in 21 registered users and <strong>8 paying buyers</strong>—a <strong>38.1% conversion rate</strong> and a customer acquisition cost of <strong>62,500 VND per buyer</strong>.',
+          'That sits well below our <strong>140,300 VND</strong> average gross profit per customer, delivering a <span class="hl-warm">2.24x return on acquisition cost</span> and a <strong>1.66x revenue-to-opex ratio</strong>.'
+        ],
+        vi: [
+          'Về hiệu quả thu hút khách, <strong>500.000đ</strong> chi cho marketing mang về 21 user đăng ký và <strong>8 khách mua thật</strong> — chuyển đổi <strong>38,1%</strong> với chi phí CAC chỉ <strong>62.500đ/khách</strong>.',
+          'Mức này thấp hơn rất nhiều so với lợi nhuận gộp trung bình <strong>140.300đ/khách</strong>, đạt tỷ suất hoàn vốn quảng cáo <span class="hl-warm">2,24 lần</span> và doanh thu gấp <strong>1,66 lần</strong> chi phí vận hành kỳ.'
+        ],
+        cue: 'Chỉ thẳng vào 2 số so sánh: CAC 62,5k < Lãi gộp 140,3k/khách → mỗi khách đều có lời ngay từ đầu.'
+      },
+      {
+        id: 'f5',
+        badge: 'SLIDE 78 · TỔNG KẾT & BƯỚC TIẾP THEO',
+        time: '~25 giây',
+        titleEn: 'Performance Review & Next Steps',
+        titleVi: 'Đánh giá Hiệu quả & Ưu tiên Tiếp theo',
+        keys: ['8 khách · 12 Kit · 4,8★', '100% VIP tháng 1 · 25% gia hạn', 'Tối ưu checkout · TikTok CTA · Nhắc VIP'],
+        en: [
+          'To wrap up, this pilot validated real demand with <strong>8 paying buyers, 12 kits sold, a 4.8 out of 5 verified rating</strong>, <strong>100% Month-1 VIP adoption</strong>, and our first <span class="hl-warm">25% Month-2 VIP renewals</span>, with Facebook leading conversions.',
+          'Moving forward, our top priorities are simplifying website checkout to convert remaining registered visitors, strengthening TikTok calls-to-action, and automating pre-expiry VIP renewal reminders to grow recurring revenue.'
+        ],
+        vi: [
+          'Tổng kết lại, đợt chạy thử nghiệm đã chứng minh nhu cầu thật với <strong>8 khách mua, 12 bộ Kit, đánh giá 4,8/5 sao</strong>, <strong>100% đăng ký VIP tháng 1</strong> và <span class="hl-warm">25% gia hạn VIP tháng 2</span>, trong đó Facebook dẫn đầu chuyển đổi.',
+          'Thời gian tới, nhóm ưu tiên tối giản quy trình đặt hàng trên web để chuyển đổi nhóm user đã đăng ký, tăng cường lời kêu gọi hành động trên TikTok và tự động nhắc gia hạn VIP để tăng doanh thu lặp lại.'
+        ],
+        cue: 'Khép lại phần tài chính tự tin, rồi sẵn sàng trả lời câu hỏi về quy mô doanh thu 1,41 triệu.'
+      },
+      {
+        id: 'fqa',
+        badge: 'PHÒNG THỦ Q&A · QUY MÔ 1,41 TRIỆU',
+        time: '~25 giây',
+        titleEn: 'Q&A Defense: Why is pilot revenue 1.41M VND?',
+        titleVi: 'Trả lời Q&A nếu hỏi: Sao doanh thu chỉ 1,41 triệu?',
+        keys: ['Chủ động giữ chi phí gọn', 'Biên gộp 79,7% · Đóng góp dương', 'Hoà vốn R&D thêm ~23 đơn'],
+        en: [
+          'Because this was a short-term MVBP pilot, we intentionally kept marketing spend lean—saving over <strong>70%</strong> of our planned budget—to validate real unit economics before scaling.',
+          'What matters most at this stage is that with just 8 buyers, our blended gross margin reached <strong>79.7%</strong>, contribution margin is already positive at <span class="hl-warm">+272,400 VND</span>, <strong>25%</strong> of buyers reordered kits, and <strong>25%</strong> renewed VIP for Month 2—meaning our model covers operating costs today and reaches full R&amp;D break-even in roughly <strong>23 more bundled orders</strong>.'
+        ],
+        vi: [
+          'Vì đây là giai đoạn chạy thử MVBP ngắn hạn, nhóm chủ động giữ chi phí marketing thật gọn — tiết kiệm hơn <strong>70% ngân sách</strong> — để kiểm chứng kinh tế đơn vị trước khi đổ tiền scale.',
+          'Điều quan trọng nhất là chỉ với 8 khách đầu tiên, biên gộp đã đạt <strong>79,7%</strong>, biên đóng góp đã dương <span class="hl-warm">+272.400đ</span>, <strong>25%</strong> khách mua lặp lại Kit và <strong>25%</strong> gia hạn VIP tháng 2 — nghĩa là mô hình tự nuôi được chi phí vận hành và chỉ cần thêm khoảng <strong>23 đơn kèm VIP</strong> nữa là hoà 100% vốn R&amp;D.'
+        ],
+        cue: 'Giữ giọng điềm tĩnh, nhấn mạnh "unit economics dương + có mua lại + có gia hạn" quan trọng hơn doanh số ảo.'
+      }
+    ];
+
     const STORAGE_DONE = 'sprouty_outcome3_script_done_v1';
     const STORAGE_FONT = 'sprouty_outcome3_script_font_v1';
+    const STORAGE_FIN_LANG = 'sprouty_outcome3_fin_lang_v1';
 
     let mode = 'single';
+    let finLang = localStorage.getItem(STORAGE_FIN_LANG) || 'en';
+    if (finLang !== 'en' && finLang !== 'vi') finLang = 'en';
     let current = 0;
     let doneSet = new Set(JSON.parse(localStorage.getItem(STORAGE_DONE) || '[]'));
     let fontScale = Number(localStorage.getItem(STORAGE_FONT) || '1');
@@ -981,8 +1159,49 @@
       if (activePill) activePill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
     }
 
+    function financeCardHtml(f) {
+      const checked = doneSet.has(f.id);
+      const isEn = finLang === 'en';
+      const title = isEn ? f.titleEn : f.titleVi;
+      const paras = isEn ? f.en : f.vi;
+      const trans = isEn ? f.transitionEn : f.transitionVi;
+      return `
+        ${trans ? `<div class="transition-banner"><b>Câu chuyển sang Phần 2</b>“${trans}”</div>` : ''}
+        <article class="card">
+          <div class="card-top">
+            <span class="badge">${f.badge}</span>
+            <span class="time-tag">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              ${f.time}
+            </span>
+          </div>
+          <h2 class="card-title">${title}</h2>
+          <div class="keys">
+            ${f.keys.map((k) => `<span class="key-chip">${k}</span>`).join('')}
+          </div>
+          <div class="speech">
+            ${paras.map((p) => `<p>${p}</p>`).join('')}
+          </div>
+          <div class="cue">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/><path d="M9 21h6"/></svg>
+            <span><b>Gợi ý:</b> ${f.cue}</span>
+          </div>
+          <div class="card-foot">
+            <button type="button" class="done-btn${checked ? ' is-checked' : ''}" data-done="${f.id}">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              ${checked ? 'Đã thuộc phần này' : 'Đánh dấu đã thuộc'}
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
     function render() {
-      progressTextEl.textContent = `Đã thuộc ${doneSet.size} / ${SLIDES.length} phần`;
+      const devDoneCount = SLIDES.filter((s) => doneSet.has(s.id)).length;
+      const finDoneCount = FINANCE_SLIDES.filter((f) => doneSet.has(f.id)).length;
+      progressTextEl.textContent = mode === 'finance'
+        ? `Tài chính: đã thuộc ${finDoneCount} / ${FINANCE_SLIDES.length} phần`
+        : `Đã thuộc ${devDoneCount} / ${SLIDES.length} phần`;
 
       document.querySelectorAll('.mode-btn').forEach((btn) => {
         const active = btn.dataset.mode === mode;
@@ -1007,6 +1226,27 @@
           : 'Tiếp <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
       } else if (mode === 'all') {
         contentEl.innerHTML = SLIDES.map(slideCardHtml).join('');
+      } else if (mode === 'finance') {
+        contentEl.innerHTML = `
+          <div class="fin-bar">
+            <div>
+              <div class="fin-bar-title">Tài chính &amp; Đánh giá (Slide 68–70, 77–78)</div>
+              <div class="fin-bar-sub">Đã khớp 1.408.000đ · 8 khách · 12 Kit + 10 VIP tháng</div>
+            </div>
+            <div class="lang-switch" role="group" aria-label="Chọn ngôn ngữ phần Tài chính">
+              <button type="button" class="lang-btn${finLang === 'en' ? ' is-active' : ''}" data-lang="en">English</button>
+              <button type="button" class="lang-btn${finLang === 'vi' ? ' is-active' : ''}" data-lang="vi">Tiếng Việt</button>
+            </div>
+          </div>
+          ${FINANCE_SLIDES.map(financeCardHtml).join('')}
+        `;
+        contentEl.querySelectorAll('[data-lang]').forEach((lb) => {
+          lb.addEventListener('click', () => {
+            finLang = lb.dataset.lang;
+            localStorage.setItem(STORAGE_FIN_LANG, finLang);
+            render();
+          });
+        });
       } else {
         contentEl.innerHTML = QA_LIST.map((item, idx) => `
           <article class="qa-card${idx === 0 ? ' is-open' : ''}">
