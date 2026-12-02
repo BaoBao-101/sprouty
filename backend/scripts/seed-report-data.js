@@ -312,6 +312,7 @@ async function undo() {
     await prisma.redeemCode.deleteMany({ where: { createdByUserId: { in: userIds } } });
   }
   const orders = await prisma.order.deleteMany({ where: { id: mine } });
+  await prisma.auditLog.deleteMany({ where: { id: mine, NOT: { id: BACKUP_ID } } });
   const people = await prisma.user.deleteMany({ where: { id: mine } });
   const restored = await restoreBackup();
 
@@ -677,6 +678,113 @@ async function create() {
       }
     }
   }
+
+  // Operational audit trail matching the 2-stream orders, monthly VIP renewals, and review replies.
+  const auditRows = [];
+  const staffPool = staff.length ? staff : [admin];
+  const admins = await prisma.user.findMany({ where: { role: 'admin', status: 'active' }, orderBy: { createdAt: 'asc' } });
+  const adminPool = admins.length ? admins : [admin];
+
+  for (const [i, [, cust, lines, opts = {}]] of ORDERS.entries()) {
+    const order = orders[i];
+    const buyer = users[cust];
+    const handler = staffPool[i % staffPool.length];
+    const itemNames = lines.map(([k, q]) => `${products[k].name}${q > 1 ? ` ×${q}` : ''}`).join(', ');
+    if (opts.manual) {
+      auditRows.push({
+        id: rid(`audit:order-paid:${i}`),
+        actorUserId: admin.id,
+        action: 'order.marked_paid',
+        targetType: 'Order',
+        targetId: order.id,
+        metadata: { amount: order.total, items: itemNames, method: 'Xác nhận thủ công' },
+        createdAt: order.paidAt,
+      });
+    } else {
+      auditRows.push({
+        id: rid(`audit:order-paid:${i}`),
+        actorUserId: buyer.id,
+        action: 'payment.received',
+        targetType: 'Order',
+        targetId: order.id,
+        metadata: { amount: order.total, items: itemNames, provider: 'SePay QR' },
+        createdAt: order.paidAt,
+      });
+    }
+    auditRows.push({
+      id: rid(`audit:order-ship:${i}`),
+      actorUserId: handler.id,
+      action: 'order.status.updated',
+      targetType: 'Order',
+      targetId: order.id,
+      metadata: { from: 'processing', to: 'shipped', carrier: order.carrier, trackingCode: order.trackingCode },
+      createdAt: order.shippedAt,
+    });
+    if (order.deliveredBy === 'staff') {
+      auditRows.push({
+        id: rid(`audit:order-deliver:${i}`),
+        actorUserId: handler.id,
+        action: 'order.status.updated',
+        targetType: 'Order',
+        targetId: order.id,
+        metadata: { from: 'shipped', to: 'delivered', note: 'Xác nhận giao thành công' },
+        createdAt: order.deliveredAt,
+      });
+    } else if (order.deliveredBy === 'customer') {
+      auditRows.push({
+        id: rid(`audit:order-deliver:${i}`),
+        actorUserId: buyer.id,
+        action: 'order.received',
+        targetType: 'Order',
+        targetId: order.id,
+        metadata: { items: itemNames },
+        createdAt: order.deliveredAt,
+      });
+    }
+  }
+
+  for (const [i, [, cust]] of VIP.entries()) {
+    const order = vipOrders[i];
+    const buyer = users[cust];
+    const isRenewal = i >= 8;
+    auditRows.push({
+      id: rid(`audit:vip-checkout:${i}`),
+      actorUserId: buyer.id,
+      action: 'membership.checkout',
+      targetType: 'Order',
+      targetId: order.id,
+      metadata: { plan: plans.month.name, amount: order.total, renewal: isRenewal },
+      createdAt: order.createdAt,
+    });
+    auditRows.push({
+      id: rid(`audit:vip-paid:${i}`),
+      actorUserId: buyer.id,
+      action: 'payment.received',
+      targetType: 'Order',
+      targetId: order.id,
+      metadata: { plan: plans.month.name, amount: order.total, provider: 'SePay QR', renewal: isRenewal },
+      createdAt: order.paidAt,
+    });
+  }
+
+  const seededReplies = await prisma.productReview.findMany({
+    where: { id: mine, reply: { not: null }, repliedAt: { not: null } },
+    select: { id: true, productId: true, rating: true, repliedAt: true },
+  });
+  const productNameById = new Map(Object.values(products).map((p) => [p.id, p.name]));
+  for (const [idx, rv] of seededReplies.entries()) {
+    const responder = adminPool[idx % adminPool.length];
+    auditRows.push({
+      id: rid(`audit:review-reply:${rv.id}`),
+      actorUserId: responder.id,
+      action: 'review.reply',
+      targetType: 'ProductReview',
+      targetId: rv.id,
+      metadata: { product: productNameById.get(rv.productId) || '', rating: rv.rating },
+      createdAt: rv.repliedAt,
+    });
+  }
+  if (auditRows.length) await prisma.auditLog.createMany({ data: auditRows, skipDuplicates: true });
 
   // Workshop revenue is excluded from this 2-stream report (Shop Kits + Monthly VIP only).
   const seats = 0;

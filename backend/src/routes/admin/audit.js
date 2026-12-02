@@ -18,10 +18,10 @@ export default async function adminAuditRoutes(fastify) {
     const pageNum = Math.max(1, parseInt(page, 10) || 1);
     const pageSize = Math.min(100, Math.max(1, parseInt(limit, 10) || 10));
 
-    const where = {};
+    const where = { action: { not: 'order.report_seed.backup' } };
     // `action` is a dotted namespace ("user.password.reset"), so a prefix match
     // lets one filter cover a whole family of events.
-    if (action) where.action = { startsWith: String(action) };
+    if (action) where.action = { startsWith: String(action), not: 'order.report_seed.backup' };
     if (actorUserId) where.actorUserId = String(actorUserId);
     if (targetType) where.targetType = String(targetType);
 
@@ -61,6 +61,7 @@ export default async function adminAuditRoutes(fastify) {
   fastify.get('/audit-logs/actions', { preHandler: [requireAdmin] }, async () => {
     const rows = await fastify.prisma.auditLog.groupBy({
       by: ['action'],
+      where: { action: { not: 'order.report_seed.backup' } },
       _count: { _all: true },
       orderBy: { _count: { action: 'desc' } },
     });

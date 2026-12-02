@@ -1,4 +1,4 @@
-﻿import { requireAdmin } from '../../middleware/rbac.js';
+import { requireAdmin } from '../../middleware/rbac.js';
 import { AppError } from '../../utils/errors.js';
 import { dashboardPeriod, fillRevenueDays, percentageChange } from '../../services/dashboard.js';
 
@@ -211,6 +211,7 @@ export default async function adminStatsRoutes(fastify) {
         },
       }),
       prisma.auditLog.findMany({
+        where: { action: { not: 'order.report_seed.backup' } },
         take: 6,
         orderBy: { createdAt: 'desc' },
         select: { id: true, action: true, createdAt: true, actor: { select: { name: true } } },
