@@ -315,7 +315,8 @@ export default function Dashboard() {
   const wsSummary = stats?.workshops;
   const quality = stats?.quality;
 
-  const totalStreamRev = (shopStream?.revenue || 0) + (vipStream?.revenue || 0) + (wsStream?.revenue || 0);
+  const hasWsRev = !!(wsStream && (wsStream.revenue > 0 || wsStream.paidSeats > 0 || wsStream.pendingAmount > 0));
+  const totalStreamRev = (shopStream?.revenue || 0) + (vipStream?.revenue || 0) + (hasWsRev ? wsStream?.revenue || 0 : 0);
   const orderRevForTop = stats?.overview.orderRevenue ?? stats?.metrics.revenue.value ?? 1;
   const repeatRate = stats?.overview.totalBuyers
     ? Math.round(((stats.overview.repeatBuyers || 0) / stats.overview.totalBuyers) * 1000) / 10
@@ -422,15 +423,17 @@ export default function Dashboard() {
           </section>
 
           <p className="db-definition">
-            Tổng doanh thu gồm đơn hàng Cửa hàng, Gói VIP và vé Workshop đã thanh toán, chưa hủy (không tính VIP tặng 0đ).
+            {hasWsRev
+              ? 'Tổng doanh thu gồm đơn hàng Cửa hàng, Gói VIP và vé Workshop đã thanh toán, chưa hủy (không tính VIP tặng 0đ).'
+              : 'Tổng doanh thu gồm đơn hàng Cửa hàng Bộ Kit và Gói VIP đã thanh toán, chưa hủy (không tính VIP tặng 0đ).'}
             {wsStream && wsStream.pendingAmount > 0 ? ` Ngoài ra còn ${formatPrice(wsStream.pendingAmount)} chờ thu tại lớp workshop.` : ''}
             {' '}So sánh với {date(stats.period.previousStart)} – {date(stats.period.previousEnd)}.
           </p>
 
-          {/* Row 2: 3-Stream Revenue Breakdown */}
+          {/* Row 2: Revenue Stream Breakdown */}
           {shopStream && vipStream && wsStream && (
             <Panel
-              title="Cơ cấu doanh thu theo 3 mảng kinh doanh"
+              title={hasWsRev ? 'Cơ cấu doanh thu theo 3 mảng kinh doanh' : 'Cơ cấu doanh thu theo 2 mảng kinh doanh'}
               action={
                 <span className="db-small-badge">
                   {formatPrice(totalStreamRev)} đã thu{wsStream.pendingAmount > 0 ? ` · +${shortMoney(wsStream.pendingAmount)} chờ thu` : ''}
@@ -439,11 +442,11 @@ export default function Dashboard() {
             >
               <div className="db-stream-bar" aria-hidden="true">
                 <span className="is-shop" style={{ width: `${pct(shopStream.revenue, totalStreamRev)}%` }} />
-                <span className="is-ws" style={{ width: `${pct(wsStream.revenue, totalStreamRev)}%` }} />
+                {hasWsRev && <span className="is-ws" style={{ width: `${pct(wsStream.revenue, totalStreamRev)}%` }} />}
                 <span className="is-vip" style={{ width: `${pct(vipStream.revenue, totalStreamRev)}%` }} />
               </div>
 
-              <div className="db-stream-grid">
+              <div className={`db-stream-grid${hasWsRev ? '' : ' is-two'}`}>
                 <Link className="db-stream-card is-shop" to="/admin/orders?kind=shop">
                   <div className="db-stream-head">
                     <span className="db-stream-tag"><i />Cửa hàng Bộ Kit</span>
@@ -456,20 +459,22 @@ export default function Dashboard() {
                   </div>
                 </Link>
 
-                <Link className="db-stream-card is-ws" to="/admin/workshops">
-                  <div className="db-stream-head">
-                    <span className="db-stream-tag"><i />Workshop trải nghiệm</span>
-                    <span className="db-stream-pct">{n(pct(wsStream.revenue, totalStreamRev))}%</span>
-                  </div>
-                  <strong className="db-stream-money">{formatPrice(wsStream.revenue)}</strong>
-                  <div className="db-stream-meta">
-                    <span>
-                      {n(wsStream.paidSeats)} bé trả trong kỳ
-                      {wsStream.pendingAmount > 0 ? ` · chờ thu ${shortMoney(wsStream.pendingAmount)}` : ''}
-                    </span>
-                    <ChangeBadge change={wsStream.change} />
-                  </div>
-                </Link>
+                {hasWsRev && (
+                  <Link className="db-stream-card is-ws" to="/admin/workshops">
+                    <div className="db-stream-head">
+                      <span className="db-stream-tag"><i />Workshop trải nghiệm</span>
+                      <span className="db-stream-pct">{n(pct(wsStream.revenue, totalStreamRev))}%</span>
+                    </div>
+                    <strong className="db-stream-money">{formatPrice(wsStream.revenue)}</strong>
+                    <div className="db-stream-meta">
+                      <span>
+                        {n(wsStream.paidSeats)} bé trả trong kỳ
+                        {wsStream.pendingAmount > 0 ? ` · chờ thu ${shortMoney(wsStream.pendingAmount)}` : ''}
+                      </span>
+                      <ChangeBadge change={wsStream.change} />
+                    </div>
+                  </Link>
+                )}
 
                 <Link className="db-stream-card is-vip" to="/admin/orders?kind=vip">
                   <div className="db-stream-head">
@@ -583,8 +588,8 @@ export default function Dashboard() {
               ))}
             </Panel>
 
-            <Panel title="Tổng quan &amp; lịch Workshop" action={<More to="/admin/workshops">Quản lý</More>}>
-              {wsSummary && (
+            <Panel title={hasWsRev ? 'Tổng quan & lịch Workshop' : 'Lịch Workshop sắp tới'} action={<More to="/admin/workshops">Quản lý</More>}>
+              {wsSummary && (hasWsRev || wsSummary.lifetimePaidAmount > 0 || wsSummary.pastBookedSeats > 0) && (
                 <div className="db-ws-kpis">
                   <div>
                     <span>Đã thu (toàn hệ thống)</span>

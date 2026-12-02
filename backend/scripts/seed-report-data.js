@@ -93,19 +93,29 @@ const KITS = {
 
 const KIT_PHOTOS = ['/assets/images/sprouty-icons/StandardVariant.png', '/assets/images/sprouty-icons/SmartVariant.png'];
 
+/** Adjusted catalog prices for the 6 base kits (89k–119k accessible tier). */
+const BASE_KIT_PRICES = {
+  bean: { price: 99000, oldPrice: 135000 },
+  carrot: { price: 99000, oldPrice: 130000 },
+  corn: { price: 105000, oldPrice: null },
+  pepper: { price: 105000, oldPrice: null },
+  sunflower: { price: 115000, oldPrice: 145000 },
+  tomato: { price: 119000, oldPrice: null },
+};
+
 /** The two extra kits this script puts on sale, taking the shop from six to eight. */
 const NEW_PRODUCTS = {
   herb: {
     name: 'Rau Thơm Mix',
     description: 'Gieo hỗn hợp hạt húng quế, tía tô và rau mùi, theo dõi từng lá non trên web và hái rau thơm thật sau vài tuần — bộ dễ trồng nhất cho bé lần đầu làm vườn.',
-    price: 140000, oldPrice: 180000, kit: true, speciesKey: 'herb', plantLabel: 'Rau thơm',
+    price: 95000, oldPrice: 120000, kit: true, speciesKey: 'herb', plantLabel: 'Rau thơm',
     ageRange: '4–10 tuổi', collection: 'Bộ khởi đầu', emoji: '🌿', badge: 'new', bgColor: '#F0FDF4',
     images: KIT_PHOTOS,
   },
   mystery: {
     name: 'Hạt Mầm Bí Ẩn',
     description: 'Một gói hạt giấu tên lấy từ các loại cây của Sprouty: bé gieo, chăm và tự đoán xem đó là cây gì khi lá thật xuất hiện. Kèm thẻ gợi ý để cả nhà cùng đoán.',
-    price: 130000, oldPrice: null, kit: true, speciesKey: null, plantLabel: 'Cây bí ẩn',
+    price: 89000, oldPrice: null, kit: true, speciesKey: null, plantLabel: 'Cây bí ẩn',
     ageRange: '4–10 tuổi', collection: 'Bộ khởi đầu', emoji: '🌱', badge: null, bgColor: '#FEF5EA',
     images: [KIT_PHOTOS[1], KIT_PHOTOS[0]],
   },
@@ -166,32 +176,39 @@ async function freeGmail(slug, taken) {
 // delivery: customer/staff/auto), manual (paid by hand, no webhook), carrier.
 
 const ORDERS = [
-  ['10-21 09:15', 'c05', [['bean', 1, 'smart']]],
+  ['10-21 09:15', 'c05', [['bean', 1], ['carrot', 1]]],
   ['10-24 14:20', 'c01', [['tomato', 1]]],
-  ['10-27 19:40', 'c05', [['sunflower', 1], ['carrot', 1]], { note: 'Mua thêm 2 bộ cho hai bé sinh đôi, gói riêng giúp mình nhé.' }],
+  ['10-27 19:40', 'c05', [['sunflower', 1]], { note: 'Mua thêm bộ hướng dương cho bé trồng cùng chậu ở ban công.' }],
   ['10-31 10:05', 'c03', [['corn', 1]], { by: 'staff' }],
   ['11-03 16:30', 'c07', [['pepper', 1]]],
-  ['11-07 11:10', 'c09', [['herb', 1]], { by: 'auto' }],
-  ['11-11 20:15', 'c12', [['mystery', 1]], { manual: true }],
-  ['11-15 09:50', 'c01', [['bean', 1]], { by: 'staff' }],
-  ['11-18 15:20', 'c16', [['carrot', 1]]],
+  ['11-06 11:10', 'c09', [['herb', 1]], { by: 'auto' }],
+  ['11-09 20:15', 'c12', [['mystery', 1]], { manual: true }],
+  ['11-12 09:50', 'c01', [['bean', 1]], { by: 'staff' }],
+  ['11-15 15:20', 'c16', [['carrot', 1], ['herb', 1]]],
+  ['11-18 14:10', 'c21', [['mystery', 1]]],
 ];
 
 /** Placed and never paid. */
 const CANCELLED = [
-  ['11-09 22:10', 'c21', [['sunflower', 1]]],
+  ['11-10 22:10', 'c12', [['sunflower', 1]]],
 ];
 
 /**
- * VIP Garden: 6 paid plans (5 monthly + 1 yearly = 280.000đ).
+ * VIP Garden: monthly plan ONLY (20.000đ/tháng).
+ * All 8 kit buyers subscribe to Month 1, and 2 of them renew for Month 2 (10 orders = 200.000đ).
  */
 const VIP = [
-  ['10-22 21:30', 'c05', 'year'],
-  ['10-25 20:10', 'c01', 'month'],
-  ['11-02 10:35', 'c03', 'month'],
-  ['11-05 19:20', 'c07', 'month'],
-  ['11-10 08:40', 'c09', 'month'],
-  ['11-16 20:15', 'c12', 'month'],
+  ['10-21 21:30', 'c05', 'month'],
+  ['10-24 20:10', 'c01', 'month'],
+  ['10-31 19:35', 'c03', 'month'],
+  ['11-03 20:20', 'c07', 'month'],
+  ['11-06 18:40', 'c09', 'month'],
+  ['11-10 08:15', 'c12', 'month'],
+  ['11-15 20:05', 'c16', 'month'],
+  ['11-18 19:45', 'c21', 'month'],
+  // Month 2 renewals (~30 days after Month 1)
+  ['11-20 10:15', 'c05', 'month'],
+  ['11-23 19:30', 'c01', 'month'],
 ];
 // What the VIP checkout writes on its orders (routes/membership.js).
 const VIP_NOTE = 'vip.checkout';
@@ -199,16 +216,18 @@ const VIP_NO_DELIVERY = 'Gói thành viên VIP Garden — tự động nâng c�
 
 // One review per order and product: [stars, tags, text, days after delivery, options]
 const REVIEWS = {
-  '0:bean': [5, ['Cây 3D sinh động', 'Hướng dẫn dễ hiểu', 'Đáng tiền'], 'Mua bản Smart có cảm biến độ ẩm, bé tự xem số trên web rồi biết khi nào cần tưới. Đậu leo lớn rất nhanh, hai tuần đã leo lên giàn. Đáng tiền hơn mình nghĩ.', 14, { reply: true }],
+  '0:bean': [5, ['Cây 3D sinh động', 'Hướng dẫn dễ hiểu', 'Đáng tiền'], 'Đậu leo nảy mầm rất nhanh, hai tuần đã vươn lá xanh mướt. Bé rất thích đối chiếu từng chặng cây trên web và trên app.', 10, { reply: true }],
+  '0:carrot': [4, ['Hướng dẫn dễ hiểu', 'Cây 3D sinh động'], 'Cà rốt lên mầm hơi chậm (khoảng 9 ngày) nhưng thẻ hướng dẫn đã dặn trước nên bé không nản. Phần theo dõi củ phình trên web làm rất hay.', 11, { reply: true }],
   '1:tomato': [5, ['Bé rất thích', 'Hạt nảy mầm tốt', 'Cây 3D sinh động'], 'Bé nhà mình 6 tuổi, ngày nào đi học về cũng chạy ra xem chậu cà chua. Hạt lên mầm sau 5 ngày, cây 3D trên web cũng lớn theo nên bé rất hào hứng.', 7, { reply: true }],
-  '2:sunflower': [5, ['Bé rất thích', 'Đóng gói cẩn thận'], 'Mua thêm bộ thứ hai và thứ ba cho hai bé ở nhà. Hộp đóng gói đẹp, có thẻ Plant Buddy dễ thương. Mua đủ 3 kit còn được tặng suất workshop nữa!', 10, { reply: true }],
-  '2:carrot': [4, ['Hướng dẫn dễ hiểu', 'Cây 3D sinh động'], 'Cà rốt lên mầm hơi chậm (khoảng 9 ngày) nhưng thẻ hướng dẫn đã dặn trước nên bé không nản. Phần theo dõi củ phình trên web làm rất hay.', 11, { reply: true }],
-  '3:corn': [5, ['Bé rất thích', 'Hướng dẫn dễ hiểu'], 'Bắp lên nhanh, cây thẳng và khoẻ. Bé học được cách đọc nhiệt độ, độ ẩm trên trang web, cô giáo ở lớp còn khen.', 8],
+  '2:sunflower': [5, ['Bé rất thích', 'Đóng gói cẩn thận'], 'Mua thêm bộ hướng dương cho bé. Hộp đóng gói đẹp, có thẻ Plant Buddy và cọ vẽ chậu dễ thương, giá chưa tới 120k rất hợp lý.', 8, { reply: true }],
+  '3:corn': [5, ['Bé rất thích', 'Hướng dẫn dễ hiểu'], 'Bắp lên nhanh, cây thẳng và khoẻ. Bé chăm cây đều mỗi sáng rồi vào app mở khoá mốc mới rất hào hứng.', 8],
   '4:pepper': [4, ['Cây 3D sinh động', 'Hướng dẫn dễ hiểu'], 'Gieo 4 hạt lên 3 cây, cây ớt khoẻ. Bé thích nhất phần tự thụ phấn trên web. Trừ 1 sao vì trời lạnh hạt lên hơi chậm.', 9],
-  '5:herb': [5, ['Hạt nảy mầm tốt', 'Giao hàng nhanh'], 'Rau thơm mọc xanh tốt ở ban công, dễ trồng nhất cho bé mới bắt đầu. Sáng nào bé cũng ra kiểm tra lá non.', 7],
+  '5:herb': [5, ['Hạt nảy mầm tốt', 'Giao hàng nhanh'], 'Rau thơm mọc xanh tốt ở ban công, dễ trồng nhất cho bé mới bắt đầu. Sáng nào bé cũng ra kiểm tra lá non.', 7, { reply: true }],
   '6:mystery': [5, ['Bé rất thích', 'Hạt nảy mầm tốt'], 'Ý tưởng hạt bí ẩn quá hay! Bé đoán mãi tới khi ra lá thật mới biết là cây gì. Cả nhà cùng đoán rất vui.', 6, { reply: true }],
-  '7:bean': [5, ['Giao hàng nhanh', 'Bé rất thích'], 'Mua lần hai cho bé anh trồng cùng em. Đậu nảy mầm chỉ sau 3 ngày, hai anh em so cây trên web suốt.', 4, { reply: true }],
-  '8:carrot': [5, ['Bé rất thích', 'Đóng gói cẩn thận'], 'Mua làm quà sinh nhật cho bé 5 tuổi, hộp chậu vẽ kèm màu nước rất dễ thương. Cả nhà cùng tô chậu và gieo hạt vui cả cuối tuần.', 3, { reply: true }],
+  '7:bean': [5, ['Giao hàng nhanh', 'Bé rất thích'], 'Mua lần hai cho bé anh trồng cùng em. Đậu nảy mầm chỉ sau 3 ngày, hai anh em so cây 3D trên web suốt.', 5, { reply: true }],
+  '8:carrot': [5, ['Bé rất thích', 'Đóng gói cẩn thận'], 'Mua làm quà sinh nhật cho bé 5 tuổi, hộp chậu vẽ kèm màu nước rất dễ thương. Cả nhà cùng tô chậu và gieo hạt vui cả cuối tuần.', 4, { reply: true }],
+  '8:herb': [5, ['Đáng tiền', 'Hạt nảy mầm tốt'], 'Kèm thêm bộ rau thơm để hai chị em mỗi bé một chậu, hạt lên đều và thơm lắm.', 4],
+  '9:mystery': [5, ['Bé rất thích', 'Đáng tiền'], 'Giá dưới 90k mà đủ chậu, đất nén, cọ màu và mã kích hoạt cây 3D. Bé rất háo hức chờ đoán xem là cây gì.', 3, { reply: true }],
 };
 
 /** Sprouty's answers, by how the review went. */
@@ -370,7 +389,13 @@ async function findPlans() {
 }
 
 async function ensureProducts(kits) {
-  const out = { ...kits };
+  const out = {};
+  for (const [key, product] of Object.entries(kits)) {
+    const pricing = BASE_KIT_PRICES[key];
+    out[key] = pricing
+      ? await prisma.product.update({ where: { id: product.id }, data: pricing })
+      : product;
+  }
   const bean = out.bean;
   for (const [key, spec] of Object.entries(NEW_PRODUCTS)) {
     const fields = {
@@ -563,11 +588,6 @@ async function create() {
     const t = vn(when);
     if (!firstOrder[cust] || t < firstOrder[cust]) firstOrder[cust] = t;
   }
-  for (const [family, , , , booked] of BOOKINGS) {
-    if (Array.isArray(family)) continue;
-    const t = vn(booked);
-    if (!firstOrder[family] || t < firstOrder[family]) firstOrder[family] = t;
-  }
   const users = {};
   for (const [key, [, name]] of Object.entries(CUSTOMERS)) {
     const joined = plus(firstOrder[key], -(20 * MIN + jitter(`join:${key}`, 3 * 24 * 60) * MIN));
@@ -658,99 +678,9 @@ async function create() {
     }
   }
 
-  // The workshop and its register.
-  const venue = (await prisma.workshop.findFirst({
-    where: { status: 'published', NOT: { id: mine } },
-    orderBy: { dateTime: 'desc' },
-    select: { location: true, address: true },
-  })) || { location: 'Thành Phố Hồ Chí Minh', address: null };
-  const workshop = await prisma.workshop.create({
-    data: {
-      id: rid('workshop'),
-      ...WORKSHOP,
-      location: venue.location,
-      address: venue.address,
-      status: 'published',
-      createdAt: vn('10-28 09:00'),
-    },
-  });
-  if (onDuty.length) {
-    await prisma.workshopStaff.createMany({
-      data: onDuty.map((s) => ({ workshopId: workshop.id, userId: s.id, assignedAt: vn('10-28 09:05') })),
-    });
-  }
-
-  let seats = 0;
-  let came = 0;
-  for (const [n, [family, kids, ages, pay, booked, checkIn, attended, opts = {}]] of BOOKINGS.entries()) {
-    const guest = Array.isArray(family);
-    const user = guest ? null : users[family];
-    const info = guest ? null : CUSTOMERS[family];
-    const bookedAt = vn(booked);
-    const inAt = checkIn ? vn(`11-14 ${checkIn}`) : null;
-    const amount = pay === 'reward' ? 0 : kids * WORKSHOP.price;
-    const paidAt = opts.cancelled || pay === 'reward'
-      ? null
-      : pay === 'online' ? plus(bookedAt, (3 + jitter(`book:${n}`, 15)) * MIN) : inAt;
-    const registration = await prisma.workshopRegistration.create({
-      data: {
-        id: rid(`booking:${n}`),
-        workshopId: workshop.id,
-        userId: user?.id ?? null,
-        guestName: guest ? family[0] : info[1],
-        guestPhone: guest ? family[1] : phoneOf(family),
-        guestEmail: guest ? null : user.email,
-        childAge: ages,
-        childCount: kids,
-        note: opts.note || null,
-        status: opts.cancelled ? 'cancelled' : paidAt || pay === 'reward' ? 'confirmed' : 'pending',
-        paymentMethod: pay === 'onsite' ? 'onsite' : 'online',
-        amount,
-        paidAt,
-        checkedInAt: inAt,
-        checkedInByUserId: inAt && onDuty.length ? onDuty[n % onDuty.length].id : null,
-        attendedCount: inAt ? attended : null,
-        createdAt: bookedAt,
-      },
-    });
-    if (!opts.cancelled) {
-      seats += kids;
-      came += attended;
-    }
-    if (pay === 'reward') {
-      const reward = await prisma.reward.findFirst({ where: { userId: user.id, type: 'free_workshop', status: 'available' }, orderBy: { milestone: 'asc' } });
-      if (reward) {
-        await prisma.reward.update({ where: { id: reward.id }, data: { status: 'claimed', claimedRegistrationId: registration.id, claimedAt: bookedAt } });
-      }
-    }
-    const said = !guest && WORKSHOP_REVIEWS[family];
-    if (said && inAt) {
-      const [rating, tags, content] = said;
-      const at = past(plus(WORKSHOP.endTime, (5 + jitter(`wreview:${n}`, 60)) * HOUR), 3);
-      // Most get an answer; two good ones are still waiting, as on a real board.
-      const reply = n === 1 || n === 4
-        ? null
-        : rating >= 4
-          ? 'Cảm ơn anh/chị đã đưa bé đến workshop của Sprouty! Cả đội rất vui khi bé có một buổi học vui vẻ. Hẹn gặp lại bé ở những buổi tiếp theo nhé!'
-          : 'Cảm ơn anh/chị đã góp ý! Sprouty ghi nhận và sẽ chia lớp thành nhóm nhỏ hơn ở những buổi sau để bé nào cũng nghe rõ hướng dẫn.';
-      await prisma.workshopReview.create({
-        data: {
-          id: rid(`wreview:${n}`),
-          workshopId: workshop.id,
-          userId: user.id,
-          registrationId: registration.id,
-          rating,
-          tags,
-          content,
-          reply,
-          repliedAt: reply ? past(plus(at, 4 * HOUR), 1) : null,
-          repliedById: reply ? admin?.id ?? null : null,
-          createdAt: at,
-          updatedAt: at,
-        },
-      });
-    }
-  }
+  // Workshop revenue is excluded from this 2-stream report (Shop Kits + Monthly VIP only).
+  const seats = 0;
+  const came = 0;
 
   const revenue = orders.reduce((n, o) => n + o.total, 0);
   const vip = {
@@ -759,7 +689,7 @@ async function create() {
     year: VIP.filter(([, , plan]) => plan === 'year').length,
     revenue: vipOrders.reduce((n, o) => n + o.total, 0),
     active: vipActive,
-    plans: `${plans.month.name} ${plans.month.price.toLocaleString('vi-VN')}đ, ${plans.year.name} ${plans.year.price.toLocaleString('vi-VN')}đ`,
+    plans: `${plans.month.name} ${plans.month.price.toLocaleString('vi-VN')}đ`,
   };
   return {
     products, orders: orders.length, reviews: reviewCount, revenue, seats, came, staff: onDuty.map((s) => s.name),
@@ -793,7 +723,7 @@ async function main() {
   console.log(`  ${made.vip.orders} đơn VIP (${made.vip.month} gói tháng, ${made.vip.year} gói năm — ${made.vip.plans}) · doanh thu ${money(made.vip.revenue)} · ${made.vip.active} khách còn VIP hôm nay`);
   console.log(`  Tổng doanh thu: ${money(made.revenue + made.vip.revenue)}`);
   console.log(`  ${made.reviews} đánh giá sản phẩm (mỗi đơn đều có)`);
-  console.log(`  Workshop "${WORKSHOP.title}" 14/11 15:00–17:00: ${made.seats} bé đăng ký, ${made.came} bé có mặt · trực: ${made.staff.join(', ') || 'chưa có nhân viên'}`);
+  console.log('  Workshop: không tạo doanh thu workshop (chỉ tính 2 nguồn: Bộ Kit & Gói VIP tháng)');
   console.log(`\n${Object.keys(CUSTOMERS).length} khách mẫu · mật khẩu ${PASSWORD}:`);
   const vipBuyers = new Set(VIP.map(([, cust]) => cust));
   for (const [key, u] of Object.entries(made.users)) {

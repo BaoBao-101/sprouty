@@ -272,6 +272,7 @@ export default function Sales() {
   const grandTotal = summary.revenue + wsPaid;
   const avgRealizedPrice = summary.qty > 0 ? Math.round(summary.revenue / summary.qty) : 0;
 
+  const hasWsSales = wsPaid > 0 || wsPending > 0;
   const mixSegments: Segment[] = useMemo(() => {
     const byCat = (cat: string) => {
       const list = rows.filter((r) => r.category === cat);
@@ -288,19 +289,9 @@ export default function Sales() {
         key: 'kit',
         label: 'Bộ Kit trồng cây',
         revenue: kits.revenue,
-        detail: `${number(kits.qty)} bộ đã bán (Standard & Smart)`,
+        detail: `${number(kits.qty)} bộ đã bán`,
         color: '#2f5d3a',
         to: '/admin/orders?kind=shop',
-      },
-      {
-        key: 'workshop',
-        label: 'Workshop trải nghiệm',
-        revenue: wsPaid,
-        detail: wsPending > 0
-          ? `${number(wsTotals?.totalRegistrations || 0)} bé đăng ký · chờ thu ${shortMoney(wsPending)}`
-          : `${number(wsTotals?.attendedSeats || 0)} bé tham gia · ${number(wsTotals?.liveCount || 0)} buổi`,
-        color: '#c4622d',
-        to: '/admin/workshops',
       },
       {
         key: 'vip',
@@ -311,6 +302,18 @@ export default function Sales() {
         to: '/admin/orders?kind=vip',
       },
     ];
+    if (hasWsSales) {
+      segments.splice(1, 0, {
+        key: 'workshop',
+        label: 'Workshop trải nghiệm',
+        revenue: wsPaid,
+        detail: wsPending > 0
+          ? `${number(wsTotals?.totalRegistrations || 0)} bé đăng ký · chờ thu ${shortMoney(wsPending)}`
+          : `${number(wsTotals?.attendedSeats || 0)} bé tham gia · ${number(wsTotals?.liveCount || 0)} buổi`,
+        color: '#c4622d',
+        to: '/admin/workshops',
+      });
+    }
     if (books.revenue > 0 || books.qty > 0) {
       segments.push({
         key: 'book',
@@ -322,7 +325,7 @@ export default function Sales() {
       });
     }
     return segments;
-  }, [rows, wsPaid, wsPending, wsTotals]);
+  }, [rows, wsPaid, wsPending, wsTotals, hasWsSales]);
 
   const loading = state === 'loading';
   const ready = state === 'ready';
@@ -333,7 +336,7 @@ export default function Sales() {
         <div>
           <span className="sr-eyebrow">SPROUTY / BÁO CÁO KINH DOANH</span>
           <h1>Báo cáo bán hàng</h1>
-          <p>Hiệu quả doanh thu theo nhóm sản phẩm, từng SKU và Workshop trên toàn hệ thống.</p>
+          <p>{hasWsSales ? 'Hiệu quả doanh thu theo nhóm sản phẩm, từng SKU và Workshop trên toàn hệ thống.' : 'Hiệu quả doanh thu theo nhóm sản phẩm Bộ Kit và Gói VIP trên toàn hệ thống.'}</p>
         </div>
         <div className="sr-header-actions">
           <button
@@ -351,7 +354,7 @@ export default function Sales() {
 
       <div className="sr-context">
         <span className="sr-period"><AdminIcon name="calendar" size={14} /> Toàn thời gian</span>
-        <span>Chỉ tính đơn &amp; vé đã thanh toán, chưa huỷ; không tính VIP cấp tặng 0đ.</span>
+        <span>{hasWsSales ? 'Chỉ tính đơn & vé đã thanh toán, chưa huỷ; không tính VIP cấp tặng 0đ.' : 'Chỉ tính đơn hàng đã thanh toán, chưa huỷ; không tính VIP cấp tặng 0đ.'}</span>
         {updatedAt && ready && (
           <span className="sr-updated">
             Cập nhật {updatedAt.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}
@@ -368,8 +371,9 @@ export default function Sales() {
           </div>
           <strong className="sr-metric-val">{loading ? '—' : formatPrice(grandTotal)}</strong>
           <p>
-            Sản phẩm {formatPrice(summary.revenue)} · Workshop {formatPrice(wsPaid)}
-            {wsPending > 0 ? ` (+${shortMoney(wsPending)} chờ thu)` : ''}
+            {hasWsSales
+              ? <>Sản phẩm {formatPrice(summary.revenue)} · Workshop {formatPrice(wsPaid)}{wsPending > 0 ? ` (+${shortMoney(wsPending)} chờ thu)` : ''}</>
+              : <>Bộ Kit {formatPrice(mixSegments.find((s) => s.key === 'kit')?.revenue || 0)} · VIP {formatPrice(mixSegments.find((s) => s.key === 'vip')?.revenue || 0)}</>}
           </p>
         </article>
 
