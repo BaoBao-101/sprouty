@@ -865,7 +865,7 @@
         canvaFixes: [
           { urgent: true, text: "XÓA trang 66 (Workshops cũ 21/24 bé · 1.000.000đ): Hệ thống hiện tập trung vào 2 nguồn thu online là Bộ Kit & Gói VIP Tháng." },
           { urgent: true, text: "XÓA trang 76 (Performance Review bị sót chữ template 'mental-health support'): Trang 79 đã là bản Performance Review chính thức của nhóm." },
-          { urgent: false, text: "Cập nhật nhẹ 3 chỗ nhỏ còn lại: ô góc dưới phải trang 69 ('~15–18 units' → '~28–31 units'), trang 71 (1,41M doanh thu · 1,12M lãi gộp 79,7% · +0,37M lãi đóng góp · 14,9% hoàn R&D với Opex 750k), và góc phải trang 78 (1,88x · 1.41M / 0.75M · 176,000 VND). Bảng giá trang 69 và các trang 70, 77, 79 đã chuẩn!" }
+          { urgent: false, text: "Chỉ còn 2 chỗ nhỏ cần chỉnh nốt: ô góc dưới phải trang 69 ('~15–18 units' → '~28–31 units') và góc phải trang 78 ('2.40x / 1.80M / 225,000 VND' → '1.88x / 1.41M / 176,000 VND'). Toàn bộ bảng giá tr.69 và các trang 70, 71, 77, 79 đã khớp 100%!" }
         ],
         qaTitle: "8 câu hỏi phản biện thường gặp & cách trả lời gọn",
         qaDesc: "Bấm vào từng câu để mở lời thoại trả lời chuẩn theo phong cách tự tin, thẳng số liệu."
@@ -893,7 +893,7 @@
         canvaFixes: [
           { urgent: true, text: "DELETE Page 66 (old Workshop modal 1,000,000 VND): The live storefront focuses on Plant Kits and Monthly VIP." },
           { urgent: true, text: "DELETE Page 76 (leftover template text mentioning 'mental-health support'): Page 79 is already Sprouty's real Performance Review & Next Steps slide." },
-          { urgent: false, text: "Sync 3 remaining items: bottom-right box on Page 69 ('~15–18 units' → '~28–31 units'), Page 71 (1.41M rev · 1.12M GP 79.7% · +0.37M contribution · 14.9% R&D payback on 750k Opex), and right tile of Page 78 (1.88x · 1.41M / 0.75M · 176,000 VND). Page 69 table and Pages 70, 77, 79 are all synced!" }
+          { urgent: false, text: "Only 2 tiny items left: bottom-right box on Page 69 ('~15–18 units' → '~28–31 units') and right tile of Page 78 ('2.40x / 1.80M / 225,000 VND' → '1.88x / 1.41M / 176,000 VND'). Page 69 table and Pages 70, 71, 77, 79 are 100% synced!" }
         ],
         qaTitle: "8 High-Probability Q&A Defense Answers",
         qaDesc: "Tap any question to reveal a concise, metric-backed answer."
@@ -902,8 +902,8 @@
 
     const KEY_NUMBERS = [
       { val: "1.408.000đ", vi: "Doanh thu thực (100% đã thu)", en: "Live revenue (100% paid)" },
-      { val: "79,7%", vi: "Biên lợi nhuận gộp (1,122tr)", en: "Blended gross margin (1.122M)" },
-      { val: "+372,4k", vi: "Lãi đóng góp (14,9% hoàn R&D)", en: "Contribution (14.9% R&D)" },
+      { val: "73,3%", vi: "Biên lợi nhuận gộp (1,03tr)", en: "Blended gross margin (1.03M)" },
+      { val: "+0,28tr", vi: "Lãi đóng góp (11,3% hoàn R&D)", en: "Contribution (11.3% R&D)" },
       { val: "25.000đ", vi: "Pure MKT CAC (CPL 4.082đ)", en: "Pure MKT CAC (4,082đ CPL)" },
       { val: "750.000đ", vi: "Opex thực (tiết kiệm 16,7%)", en: "Actual Opex (saved 16.7%)" },
       { val: "8 / 10 / 10", vi: "8 khách · 10 đơn · 10 VIP", en: "8 buyers · 10 orders · 10 VIP" },
@@ -1097,18 +1097,18 @@
         id: 11, part: 4, page: 71, time: "~25s",
         titleVi: "Lợi nhuận đóng góp & Lộ trình hoàn vốn R&D",
         titleEn: "Contribution Margin & Capital Recovery",
-        metricsVi: "Lãi gộp 1,122tr (79,7%) · Lãi đóng góp +372,4k · Hoàn 14,9% R&D",
-        metricsEn: "1.122M GP (79.7%) · +372.4k Contribution · 14.9% R&D payback",
+        metricsVi: "1,40tr DT · Lãi gộp 1,03tr (73,3%) · Lãi đóng góp +0,28tr (20,1%) · Hoàn 11,3% R&D",
+        metricsEn: "1.40M rev · 1.03M GP (73.3%) · +0.28M Contribution (20.1%) · 11.3% R&D payback",
         vi: [
-          "Nhìn vào kết quả tài chính thực tế: từ <span class='hl'>1.408.000đ doanh thu live</span> trên 12 bộ Kit và 10 gói VIP, sau khi trừ <span class='hl'>285.600đ giá vốn</span>, Sprouty đạt <span class='hl'>1.122.400đ lợi nhuận gộp</span> — tương đương <span class='hl'>biên lãi gộp tổng hợp 79,7%</span>.",
-          "Trừ tiếp <span class='hl'>750.000đ chi phí vận hành</span>, nhóm thu về <span class='hl'>lợi nhuận đóng góp dương +372.400đ</span>, hoàn ngay <span class='hl'>14,9% vốn R&D</span> ngay trong pilot và chỉ cần thêm khoảng <span class='hl'>22 đơn combo Kit + VIP</span> để hoàn 100% vốn R&D."
+          "Nhìn vào kết quả tài chính thực tế: từ <span class='hl'>1.408.000đ doanh thu</span> trên <span class='hl'>11 bộ Standard, 1 bộ Smart IoT và 10 gói VIP</span>, sau khi trừ <span class='hl'>380.000đ giá vốn (26,6%)</span>, Sprouty đạt <span class='hl'>1,03 triệu đồng lợi nhuận gộp</span> — tương đương <span class='hl'>biên lãi gộp tổng hợp 73,3%</span>.",
+          "Trừ tiếp <span class='hl'>750.000đ chi phí vận hành (53,3%)</span>, nhóm đạt <span class='hl'>lợi nhuận đóng góp dương +280.000đ (chiếm 20,1% doanh thu)</span>, hoàn ngay <span class='hl'>11,3% vốn R&D</span> ngay trong pilot và chỉ cần bán thêm khoảng <span class='hl'>26 đến 32 bộ Kit</span> để hòa vốn 100% R&D."
         ],
         en: [
-          "Looking at our pilot P&L: from <span class='hl'>1,408,000 VND in live revenue</span> across 12 kits and 10 VIP plans, deducting <span class='hl'>285,600 VND in COGS</span> yields <span class='hl'>1,122,400 VND in gross profit</span>—a <span class='hl'>79.7% blended gross margin</span>.",
-          "After deducting <span class='hl'>750,000 VND in actual Opex</span>, we achieved a <span class='hl'>positive contribution margin of +372,400 VND</span>, recovering <span class='hl'>14.9% of our R&D capital</span> right out of the gate and needing roughly <span class='hl'>22 more Kit+VIP orders</span> to hit 100% R&D break-even."
+          "Looking at our pilot P&L: from <span class='hl'>1,408,000 VND in actual revenue</span> across <span class='hl'>11 Standard Kits, 1 Smart IoT Kit, and 10 VIP plans</span>, deducting <span class='hl'>0.38M VND in COGS (26.6%)</span> yields <span class='hl'>1.03M VND in gross profit</span>—a <span class='hl'>73.3% blended gross margin</span>.",
+          "After covering <span class='hl'>0.75M VND in Opex (53.3%)</span>, we achieved a <span class='hl'>positive contribution margin of +0.28M VND (20.1% of revenue)</span>, recovering <span class='hl'>11.3% of our R&D capital</span> right out of the gate and reaching full R&D break-even in roughly <span class='hl'>26 to 32 more units</span>."
         ],
-        warnVi: "Nhớ sửa 4 ô trên Canva tr.71 từ bản 3.00M cũ về đúng 1.41M / 1.12M (79.7%) / +0.37M (net 750k) / 14.9% R&D!",
-        warnEn: "Update the 4 tiles on Canva p.71 from old 3.00M to live 1.41M / 1.12M (79.7%) / +0.37M (net 750k) / 14.9% R&D!",
+        tipVi: "Slide Canva tr.71 đã khớp 100% tất cả 4 ô và thanh tỷ lệ (26,6% COGS + 53,3% Opex + 20,1% Contribution = 100%)!",
+        tipEn: "Canva p.71 matches all 4 cards and the breakdown bar (26.6% COGS + 53.3% Opex + 20.1% Contribution = 100%)!",
         transitionVi: "Bên cạnh hiệu quả tài chính dương, động lực tăng trưởng của Sprouty đến từ việc lắng nghe phụ huynh và cải tiến sản phẩm liên tục.",
         transitionEn: "Beyond positive unit economics, our real growth driver is listening to parents and shipping rapid product upgrades."
       },
@@ -1209,11 +1209,11 @@
         metricsEn: "4,082đ pure CPL · 25,000đ pure CAC (93.75k blended) · 1.88x Rev/Opex",
         vi: [
           "Về hiệu quả sử dụng vốn, nhờ 100% traffic tự nhiên và chỉ chi <span class='hl'>200.000đ Marketing thuần</span>, <span class='hl'>CPL thuần chỉ 4.082đ/lead</span> và <span class='hl'>CAC thuần chỉ 25.000đ/khách mua</span>.",
-          "Ngay cả khi tính gộp toàn bộ 550k phí vận hành web, <span class='hl'>CAC gộp ở mức 93.750đ</span> — vẫn thấp hơn rõ rệt so với <span class='hl'>doanh thu trung bình 176.000đ</span> và <span class='hl'>lãi gộp 140.300đ mỗi khách</span>, đưa tổng doanh thu đạt <span class='hl'>1,88 lần tổng chi phí Opex</span>."
+          "Ngay cả khi tính gộp toàn bộ 550k phí vận hành web, <span class='hl'>CAC gộp ở mức 93.750đ</span> — vẫn thấp hơn rõ rệt so với <span class='hl'>doanh thu trung bình 176.000đ</span> và <span class='hl'>lãi gộp ~129.000đ mỗi khách</span>, đưa tổng doanh thu đạt <span class='hl'>1,88 lần tổng chi phí Opex</span>."
         ],
         en: [
           "In terms of acquisition efficiency, running 100% organic traffic with just <span class='hl'>200,000 VND in pure marketing spend</span> kept our <span class='hl'>pure CPL at 4,082 VND</span> and <span class='hl'>pure Marketing CAC at just 25,000 VND per buyer</span>.",
-          "Even including all 550k of fixed web hosting, our <span class='hl'>blended CAC is 93,750 VND</span>—still well below our <span class='hl'>176,000 VND average revenue</span> and <span class='hl'>140,300 VND gross profit per buyer</span>, with live revenue reaching <span class='hl'>1.88x total Opex</span>."
+          "Even including all 550k of fixed web hosting, our <span class='hl'>blended CAC is 93,750 VND</span>—still well below our <span class='hl'>176,000 VND average revenue</span> and <span class='hl'>~129,000 VND gross profit per buyer</span>, with live revenue reaching <span class='hl'>1.88x total Opex</span>."
         ],
         warnVi: "Ô phải tr.78 trên Canva đang ghi 2.40x (1.80M/0.75M) & 225k/khách — nên sửa về 1.88x (1.41M/0.75M) & 176k/khách cho khớp dashboard live!",
         warnEn: "The right tile on Canva p.78 says 2.40x (1.80M/0.75M) & 225k—update to 1.88x (1.41M/0.75M) & 176k/buyer to match live DB!"
@@ -1242,8 +1242,8 @@
         tagVi: "Quy mô doanh thu", tagEn: "Revenue Scale",
         qVi: "Tại sao doanh thu pilot chỉ đạt 1,408 triệu đồng (8 khách mua)?",
         qEn: "Why is pilot revenue 1.408M VND across 8 paying buyers?",
-        aVi: "Vì đây là giai đoạn MVBP pilot ngắn hạn, nhóm chủ động giữ chi tiêu tinh gọn — 0đ chạy ads, chỉ chi 750k Opex (tiết kiệm 16,7% ngân sách 900k) — để kiểm chứng nhu cầu thật trước khi mở rộng. Điểm quan trọng nhất là ngay ở quy mô 8 khách hàng (10 đơn / 12 Kit + 10 VIP), biên lãi gộp đã đạt 79,7%, lãi đóng góp dương +372.400đ (hoàn 14,9% R&D), pure CAC chỉ 25.000đ và chỉ cần thêm ~22 đơn combo Kit+VIP là hòa vốn 100% R&D.",
-        aEn: "Because this was a short-term MVBP pilot, we intentionally stayed lean—0 VND paid ads and just 750k VND in Opex (saving 16.7% vs our 900k budget)—to validate real demand first. Even at 8 buyers (10 orders / 12 Kits + 10 VIP), we achieved a 79.7% gross margin, +372,400 VND contribution margin (14.9% R&D payback), 25,000 VND pure CAC, and full R&D break-even in roughly 22 more bundled orders."
+        aVi: "Vì đây là giai đoạn MVBP pilot ngắn hạn, nhóm chủ động giữ chi tiêu tinh gọn — 0đ chạy ads, chỉ chi 750k Opex (tiết kiệm 16,7% ngân sách 900k) — để kiểm chứng nhu cầu thật trước khi mở rộng. Điểm quan trọng nhất là ngay ở quy mô 8 khách hàng (11 Standard, 1 Smart IoT & 10 VIP), biên lãi gộp đã đạt 73,3% (1,03tr), lãi đóng góp dương +280.000đ (hoàn 11,3% R&D), pure CAC chỉ 25.000đ và chỉ cần thêm khoảng 26–32 bộ nữa là hòa vốn 100% R&D.",
+        aEn: "Because this was a short-term MVBP pilot, we intentionally stayed lean—0 VND paid ads and just 750k VND in Opex (saving 16.7% vs our 900k budget)—to validate real demand first. Even at 8 buyers (11 Standard, 1 Smart IoT & 10 VIP), we achieved a 73.3% gross margin (1.03M), +0.28M contribution margin (11.3% R&D payback), 25,000 VND pure CAC, and full R&D break-even in roughly 26–32 more units."
       },
       {
         tagVi: "Mô hình & Workshop", tagEn: "Model & Workshops",
