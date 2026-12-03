@@ -863,9 +863,9 @@
         openSlide: "Học",
         canvaFixTitle: "Danh sách cần dọn nhẹ trên Canva trước khi lên thuyết trình",
         canvaFixes: [
-          { urgent: true, text: "XÓA trang 65 (Workshops cũ 21/24 bé · 1.000.000đ): Hệ thống hiện tập trung hoàn toàn vào 2 nguồn thu là Bộ Kit & Gói VIP Tháng, không còn doanh thu Workshop." },
-          { urgent: true, text: "XÓA trang 75 (Performance Review bị sót chữ template 'mental-health support'): Trang 78 đã là bản Performance Review chính thức của Sprouty." },
-          { urgent: false, text: "Cập nhật số tĩnh trên các trang 68, 69, 70, 76, 77, 78 theo đúng bộ số live 1.408.000đ (12 Kit + 10 VIP tháng, 8 người mua, biên gộp 79,7%, Opex 850k, lãi đóng góp +272,4k, CAC 62,5k) để khớp 100% với ảnh dashboard trang 64, 66, 67, 71 và 74." }
+          { urgent: true, text: "XÓA trang 66 (Workshops cũ 21/24 bé · 1.000.000đ): Hệ thống hiện tập trung vào 2 nguồn thu online là Bộ Kit & Gói VIP Tháng." },
+          { urgent: true, text: "XÓA trang 76 (Performance Review bị sót chữ template 'mental-health support'): Trang 79 đã là bản Performance Review chính thức của nhóm." },
+          { urgent: false, text: "Cập nhật nhẹ 3 trang số tĩnh cũ: trang 69 (giá Kit 89k–119k, biên 76,4%), trang 71 (1,408tr doanh thu · 1,122tr lãi gộp 79,7% · +372,4k lãi đóng góp · 14,9% hoàn R&D với Opex 750k), và góc phải trang 78 (1,41tr / 0,75tr = 1,88x và 176k/khách). Các trang 70, 77, 79 đã rất chuẩn!" }
         ],
         qaTitle: "8 câu hỏi phản biện thường gặp & cách trả lời gọn",
         qaDesc: "Bấm vào từng câu để mở lời thoại trả lời chuẩn theo phong cách tự tin, thẳng số liệu."
@@ -891,9 +891,9 @@
         openSlide: "Open",
         canvaFixTitle: "Quick Canva Cleanup Checklist Before Presenting",
         canvaFixes: [
-          { urgent: true, text: "DELETE Page 65 (old Workshop modal 1,000,000 VND): Sprouty now runs on 2 focused revenue streams only (Plant Kits + Monthly VIP), with zero Workshop revenue." },
-          { urgent: true, text: "DELETE Page 75 (leftover template text mentioning 'mental-health support'): Page 78 is already Sprouty's real Performance Review & Next Steps slide." },
-          { urgent: false, text: "Sync static figures on Pages 68–70 and 76–78 to the live 1,408,000 VND dataset (12 Kits + 10 Monthly VIP, 8 buyers, 79.7% gross margin, 850k opex, +272.4k contribution, 62.5k CAC) so they match live screenshots on Pages 64, 66, 67, 71, and 74." }
+          { urgent: true, text: "DELETE Page 66 (old Workshop modal 1,000,000 VND): The live storefront focuses on Plant Kits and Monthly VIP." },
+          { urgent: true, text: "DELETE Page 76 (leftover template text mentioning 'mental-health support'): Page 79 is already Sprouty's real Performance Review & Next Steps slide." },
+          { urgent: false, text: "Sync 3 remaining static numbers: Page 69 (89k–119k Kit price, 76.4% GM), Page 71 (1.408M rev · 1.122M GP 79.7% · +372.4k contribution · 14.9% R&D payback on 750k Opex), and right tile of Page 78 (1.41M / 0.75M = 1.88x and 176k avg rev/buyer). Pages 70, 77, and 79 are already up to date!" }
         ],
         qaTitle: "8 High-Probability Q&A Defense Answers",
         qaDesc: "Tap any question to reveal a concise, metric-backed answer."
@@ -903,33 +903,33 @@
     const KEY_NUMBERS = [
       { val: "1.408.000đ", vi: "Doanh thu thực (100% đã thu)", en: "Live revenue (100% paid)" },
       { val: "79,7%", vi: "Biên lợi nhuận gộp (1,122tr)", en: "Blended gross margin (1.122M)" },
-      { val: "+272,4k", vi: "Lãi đóng góp (+10,9% hoàn R&D)", en: "Contribution margin (10.9% R&D)" },
-      { val: "62,5k", vi: "CAC / khách (GP/CAC = 2.24x)", en: "CAC / buyer (2.24x GP/CAC)" },
-      { val: "21 → 8", vi: "21 tài khoản · 8 khách mua", en: "21 accounts · 8 paying buyers" },
-      { val: "12 + 10", vi: "12 Bộ Kit (8/8 SKU) + 10 VIP", en: "12 Kits (8/8 SKUs) + 10 VIP" },
+      { val: "+372,4k", vi: "Lãi đóng góp (14,9% hoàn R&D)", en: "Contribution (14.9% R&D)" },
+      { val: "25.000đ", vi: "Pure MKT CAC (CPL 4.082đ)", en: "Pure MKT CAC (4,082đ CPL)" },
+      { val: "750.000đ", vi: "Opex thực (tiết kiệm 16,7%)", en: "Actual Opex (saved 16.7%)" },
+      { val: "8 / 10 / 10", vi: "8 khách · 10 đơn · 10 VIP", en: "8 buyers · 10 orders · 10 VIP" },
       { val: "4.8 / 5★", vi: "12 đánh giá (100% đơn giao)", en: "12 reviews (100% delivered)" },
       { val: "+73,6%", vi: "Tăng doanh thu sau cải tiến", en: "Revenue uplift post-upgrade" }
     ];
 
     const PARTS = [
-      { id: 1, vi: "PHẦN 1 · SẢN PHẨM MVBP & MÔ HÌNH DOANH THU", en: "PART 1 · LIVE MVBP & REVENUE MODEL", pages: "59–61" },
-      { id: 2, vi: "PHẦN 2 · HOẠT ĐỘNG KINH DOANH & BẰNG CHỨNG KHÁCH HÀNG", en: "PART 2 · GO-TO-MARKET & CUSTOMER PIPELINE", pages: "62–64" },
-      { id: 3, vi: "PHẦN 3 · KẾT QUẢ THƯƠNG MẠI & TỶ LỆ MUA LẠI", en: "PART 3 · COMMERCIAL PERFORMANCE & RETENTION", pages: "66–67" },
-      { id: 4, vi: "PHẦN 4 · KINH TẾ ĐƠN VỊ, CHI PHÍ & HOÀN VỐN", en: "PART 4 · UNIT ECONOMICS, COSTS & CAPITAL RECOVERY", pages: "68–70" },
-      { id: 5, vi: "PHẦN 5 · PHẢN HỒI KHÁCH HÀNG, CẢI TIẾN & QUY TRÌNH BÁN", en: "PART 5 · CUSTOMER VOICE, SHIPPED UPGRADES & SALES LOOP", pages: "71–74" },
-      { id: 6, vi: "PHẦN 6 · ĐÁNH GIÁ PHỄU, HIỆU QUẢ NGÂN SÁCH & BƯỚC TIẾP THEO", en: "PART 6 · FUNNEL EVALUATION, EFFICIENCY & NEXT STEPS", pages: "76–78" }
+      { id: 1, vi: "PHẦN 1 · SẢN PHẨM MVBP & MÔ HÌNH DOANH THU", en: "PART 1 · LIVE MVBP & REVENUE MODEL", pages: "60–62" },
+      { id: 2, vi: "PHẦN 2 · HOẠT ĐỘNG KINH DOANH & BẰNG CHỨNG KHÁCH HÀNG", en: "PART 2 · GO-TO-MARKET & CUSTOMER PIPELINE", pages: "63–65" },
+      { id: 3, vi: "PHẦN 3 · KẾT QUẢ THƯƠNG MẠI & TỶ LỆ MUA LẠI", en: "PART 3 · COMMERCIAL PERFORMANCE & RETENTION", pages: "67–68" },
+      { id: 4, vi: "PHẦN 4 · KINH TẾ ĐƠN VỊ, CHI PHÍ & HOÀN VỐN", en: "PART 4 · UNIT ECONOMICS, COSTS & CAPITAL RECOVERY", pages: "69–71" },
+      { id: 5, vi: "PHẦN 5 · PHẢN HỒI KHÁCH HÀNG, CẢI TIẾN & QUY TRÌNH BÁN", en: "PART 5 · CUSTOMER VOICE, SHIPPED UPGRADES & SALES LOOP", pages: "72–75" },
+      { id: 6, vi: "PHẦN 6 · ĐÁNH GIÁ PHỄU, HIỆU QUẢ NGÂN SÁCH & BƯỚC TIẾP THEO", en: "PART 6 · FUNNEL EVALUATION, EFFICIENCY & NEXT STEPS", pages: "77–79" }
     ];
 
     const SLIDES = [
       {
-        id: 1, part: 1, page: 59, time: "~15s",
+        id: 1, part: 1, page: 60, time: "~15s",
         titleVi: "Mở đầu Outcome 3 — Phát triển kinh doanh MVBP",
         titleEn: "Opening: Outcome 3 — MVBP Business Development",
         metricsVi: "1,408tr · 2 dòng thu · 100% live",
         metricsEn: "1.408M VND · 2 streams · 100% live",
         vi: [
           "Chào thầy cô và các bạn. Tiếp theo, mình xin trình bày <span class='hl'>Outcome 3 — Phát triển kinh doanh MVBP</span> của Sprouty.",
-          "Trong phần này, nhóm sẽ chứng minh Sprouty không chỉ dừng ở ý tưởng, mà đã vận hành thật trên sản phẩm live, có <span class='hl'>khách hàng trả tiền thật</span>, có <span class='hl'>biên lãi dương</span> và đã cải tiến trực tiếp từ phản hồi của phụ huynh."
+          "Trong phần này, nhóm sẽ chứng minh Sprouty không chỉ dừng ở ý tưởng, mà đã vận hành thật trên sản phẩm live, có <span class='hl'>khách hàng trả tiền thật</span>, có <span class='hl'>biên lãi đóng góp dương</span> và đã cải tiến trực tiếp từ phản hồi của phụ huynh."
         ],
         en: [
           "Hello everyone. Next, I will present <span class='hl'>Outcome 3 — Sprouty's MVBP Business Development</span>.",
@@ -939,7 +939,7 @@
         tipEn: "Deliver with steady eye contact to anchor the shift into live business results."
       },
       {
-        id: 2, part: 1, page: 60, time: "~25s",
+        id: 2, part: 1, page: 61, time: "~25s",
         titleVi: "Kiến trúc MVBP đang vận hành thực tế",
         titleEn: "Live MVBP Architecture",
         metricsVi: "Web Vercel · API Docker · APK v1.5.0",
@@ -956,7 +956,7 @@
         tipEn: "Gesture toward the 3 architecture blocks on the left and the live UI previews on the right."
       },
       {
-        id: 3, part: 1, page: 61, time: "~25s",
+        id: 3, part: 1, page: 62, time: "~25s",
         titleVi: "Mô hình doanh thu 2 nguồn tinh gọn",
         titleEn: "Focused 2-Stream Live Revenue Model",
         metricsVi: "8 Bộ Kit (89k–119k) + VIP Tháng (20k)",
@@ -973,24 +973,24 @@
         transitionEn: "With the live product and revenue model in place, let's look at how we acquired and converted real customers."
       },
       {
-        id: 4, part: 2, page: 62, time: "~25s",
+        id: 4, part: 2, page: 63, time: "~25s",
         titleVi: "Các hoạt động phát triển kinh doanh",
         titleEn: "Business Development Activities",
         metricsVi: "6 nhóm hoạt động · 09–11/2026",
         metricsEn: "6 execution pillars · Sep–Nov 2026",
         vi: [
           "Từ tháng 9 đến tháng 11 năm 2026, nhóm triển khai đồng bộ <span class='hl'>6 nhóm hoạt động kinh doanh</span> theo một chuỗi khép kín.",
-          "Bắt đầu từ nghiên cứu phụ huynh và kéo traffic qua <span class='hl'>Facebook Fanpage và TikTok</span>, sau đó tư vấn trực tiếp trên <span class='hl'>Messenger</span> để dẫn về website đặt hàng, xử lý thanh toán tự động, đóng gói giao tận tay và chăm sóc hậu mãi để giữ chân khách quay lại."
+          "Bắt đầu từ nghiên cứu phụ huynh và kéo traffic hoàn toàn tự nhiên qua <span class='hl'>Facebook Fanpage và TikTok</span>, sau đó tư vấn trực tiếp trên <span class='hl'>Messenger</span> để dẫn về website đặt hàng, xử lý thanh toán tự động, đóng gói giao tận tay và chăm sóc hậu mãi để giữ chân khách quay lại."
         ],
         en: [
           "Between September and November 2026, we executed <span class='hl'>six structured business development activities</span> end to end.",
-          "We combined parent research with organic outreach on <span class='hl'>Facebook and TikTok</span>, handled direct consultations over <span class='hl'>Messenger</span>, converted orders on our website with automated payment handling, fulfilled deliveries, and followed up with post-purchase care."
+          "We combined parent research with 100% organic outreach on <span class='hl'>Facebook and TikTok</span>, handled direct consultations over <span class='hl'>Messenger</span>, converted orders on our website with automated payment handling, fulfilled deliveries, and followed up with post-purchase care."
         ],
         tipVi: "Lướt nhanh theo chiều dọc bảng 6 dòng, không đọc nguyên văn từng ô.",
         tipEn: "Summarize the 6-row table as one continuous loop—don't read every cell verbatim."
       },
       {
-        id: 5, part: 2, page: 63, time: "~20s",
+        id: 5, part: 2, page: 64, time: "~20s",
         titleVi: "Bằng chứng tư vấn khách hàng thực tế (Messenger)",
         titleEn: "Real Customer Consultations (Messenger)",
         metricsVi: "28 lượt inbox · Dẫn link shop & VIP",
@@ -1007,7 +1007,7 @@
         tipEn: "Keep this slide snappy—point to the 4 real chats as proof of live demand."
       },
       {
-        id: 6, part: 2, page: 64, time: "~25s",
+        id: 6, part: 2, page: 65, time: "~25s",
         titleVi: "Phễu bán hàng & Bằng chứng đơn hàng live",
         titleEn: "Sales Pipeline & Verified Customer Evidence",
         metricsVi: "21 TK · 8 khách mua · 10/11 đơn Kit · 100% review",
@@ -1020,30 +1020,30 @@
           "Every conversion is tracked live inside our admin order ledger.",
           "During the pilot, we registered <span class='hl'>21 active customer accounts</span>, converting <span class='hl'>8 paying parents</span> into <span class='hl'>10 out of 11 paid and delivered Kit orders</span>—with just one pre-payment cancellation—plus <span class='hl'>10 paid Monthly VIP plans</span> and <span class='hl'>100% review coverage</span> across delivered orders."
         ],
-        warnVi: "Nhớ XÓA trang 65 (Workshops cũ) trên Canva để nhảy thẳng từ trang 64 sang trang 66!",
-        warnEn: "Remember to DELETE Page 65 (old Workshop slide) on Canva so you jump cleanly from p.64 to p.66!",
+        warnVi: "Nhớ XÓA trang 66 (Workshops cũ) trên Canva để nhảy thẳng từ trang 65 sang trang 67!",
+        warnEn: "Remember to DELETE Page 66 (old Workshop slide) on Canva so you jump cleanly from p.65 to p.67!",
         transitionVi: "Từ bằng chứng từng đơn hàng, hãy cùng xem bức tranh kết quả thương mại tổng thể của Sprouty.",
         transitionEn: "Moving from individual order proof, let's examine our overall commercial performance."
       },
       {
-        id: 7, part: 3, page: 66, time: "~25s",
+        id: 7, part: 3, page: 67, time: "~25s",
         titleVi: "Kết quả thương mại — Tổng quan doanh thu",
         titleEn: "Commercial Performance — Revenue Overview",
         metricsVi: "1.408.000đ · 85,8% Kit · 14,2% VIP · 25% mua lại",
         metricsEn: "1,408,000 VND · 85.8% Kits · 14.2% VIP · 25% repeat",
         vi: [
           "Trên dashboard kinh doanh trực tiếp, Sprouty đạt tổng doanh thu thực thu <span class='hl'>1.408.000đ</span>, đạt <span class='hl'>100% tỷ lệ thu tiền</span> và không có công nợ chưa thanh toán.",
-          "Cơ cấu doanh thu gồm <span class='hl'>1.208.000đ từ Bộ Kit trồng cây</span> chiếm <span class='hl'>85,8%</span>, và <span class='hl'>200.000đ từ Gói VIP tháng</span> chiếm <span class='hl'>14,2%</span>. Đặc biệt, <span class='hl'>25% khách hàng đã quay lại mua lần 2</span> cùng điểm đánh giá trung bình <span class='hl'>4,8/5 sao</span>."
+          "Cơ cấu doanh thu gồm <span class='hl'>1.208.000đ từ Bộ Kit trồng cây</span> chiếm <span class='hl'>85,8%</span>, và <span class='hl'>200.000đ từ Gói VIP tháng</span> chiếm <span class='hl'>14,2%</span>. Đặc biệt, <span class='hl'>25% khách hàng đã quay lại mua lần 2</span> (trung bình <span class='hl'>1,25 đơn và 1,50 sản phẩm/khách</span>) cùng điểm đánh giá <span class='hl'>4,8/5 sao</span>."
         ],
         en: [
           "On our live business dashboard, Sprouty generated <span class='hl'>1,408,000 VND</span> in collected revenue with a <span class='hl'>100% payment collection rate</span> and zero unpaid receivables.",
-          "Plant Kits contributed <span class='hl'>1,208,000 VND</span>, or <span class='hl'>85.8%</span> of revenue, while the Monthly VIP Plan added <span class='hl'>200,000 VND</span>, or <span class='hl'>14.2%</span>. Notably, <span class='hl'>25% of buyers placed repeat orders</span> with an average rating of <span class='hl'>4.8 out of 5 stars</span>."
+          "Plant Kits contributed <span class='hl'>1,208,000 VND</span>, or <span class='hl'>85.8%</span> of revenue, while the Monthly VIP Plan added <span class='hl'>200,000 VND</span>, or <span class='hl'>14.2%</span>. Notably, <span class='hl'>25% of buyers placed repeat orders</span> (averaging <span class='hl'>1.25 orders and 1.50 products/buyer</span>) with a <span class='hl'>4.8 out of 5 star</span> rating."
         ],
         tipVi: "Chỉ vào ô màu xanh đậm 1.408.000đ và thanh tỷ trọng 85,8% / 14,2%.",
         tipEn: "Point to the dark-green 1,408,000 VND card and the 85.8% / 14.2% revenue split bar."
       },
       {
-        id: 8, part: 3, page: 67, time: "~25s",
+        id: 8, part: 3, page: 68, time: "~25s",
         titleVi: "Phân tích danh mục SKU & Tỷ lệ gia hạn VIP",
         titleEn: "SKU Traction & Repeat Buyers",
         metricsVi: "9/10 SKU có đơn · 100% VIP tháng 1 · 25% gia hạn tháng 2",
@@ -1060,60 +1060,60 @@
         transitionEn: "Now that we've seen commercial traction and renewals, let's examine our unit economics, cost structure, and capital recovery."
       },
       {
-        id: 9, part: 4, page: 68, time: "~25s",
+        id: 9, part: 4, page: 69, time: "~25s",
         titleVi: "Giá vốn (COGS) & Cơ sở định giá",
         titleEn: "COGS & Selling Price Rationale",
         metricsVi: "COGS Kit 23,8k · Giá 89k–119k · Biên 76,4% · VIP ~100%",
         metricsEn: "Kit COGS 23.8k · Price 89k–119k · 76.4% GM · VIP ~100%",
         vi: [
           "Bắt đầu với kinh tế đơn vị, nhóm định giá để phù hợp với các gia đình thành thị có thu nhập <span class='hl'>25 đến 40 triệu đồng mỗi tháng</span>.",
-          "Mỗi Bộ Kit Tiêu chuẩn có giá vốn trực tiếp chỉ <span class='hl'>23.800đ</span> và giá bán từ <span class='hl'>89.000đ đến 119.000đ</span>, mang lại <span class='hl'>biên lợi nhuận gộp 76,4%</span> — tương đương gần <span class='hl'>77.000đ lãi gộp mỗi bộ</span>. Kết hợp với <span class='hl'>Gói VIP tháng 20.000đ</span> có biên lợi nhuận số gần <span class='hl'>100%</span>, mô hình tạo vùng đệm lợi nhuận rất khỏe để hoàn vốn nhanh."
+          "Mỗi Bộ Kit Tiêu chuẩn có giá vốn trực tiếp chỉ <span class='hl'>23.800đ</span> và giá bán thực tế từ <span class='hl'>89.000đ đến 119.000đ</span>, mang lại <span class='hl'>biên lợi nhuận gộp 76,4%</span> — gần <span class='hl'>77.000đ lãi gộp mỗi bộ</span>. Kết hợp <span class='hl'>Gói VIP 20.000đ/tháng</span> với biên số gần <span class='hl'>100%</span> và dòng <span class='hl'>Smart IoT Kit</span> biên <span class='hl'>49,1%</span> ở giai đoạn nâng cấp, mô hình có vùng đệm lợi nhuận rất khỏe để hoàn vốn nhanh."
         ],
         en: [
           "Starting with our unit economics, we priced Sprouty for urban households earning <span class='hl'>25 to 40 million VND per month</span>.",
-          "Each Standard Plant Kit carries a direct COGS of just <span class='hl'>23,800 VND</span> against a selling price of <span class='hl'>89,000 to 119,000 VND</span>, delivering a <span class='hl'>76.4% gross margin</span>—nearly <span class='hl'>77,000 VND in gross profit per kit</span>. Paired with our <span class='hl'>20,000 VND Monthly VIP plan</span> at nearly <span class='hl'>100% digital margin</span>, we built a strong margin buffer for fast capital recovery."
+          "Each Standard Plant Kit carries a direct COGS of just <span class='hl'>23,800 VND</span> against a live price of <span class='hl'>89,000 to 119,000 VND</span>, delivering a <span class='hl'>76.4% gross margin</span>—nearly <span class='hl'>77,000 VND in gross profit per kit</span>. Paired with our <span class='hl'>20,000 VND Monthly VIP</span> (~<span class='hl'>100% digital margin</span>) and the <span class='hl'>49.1% margin Smart IoT Kit</span> upgrade tier, we built a healthy buffer for fast payback."
         ],
-        warnVi: "Cập nhật bảng giá trên Canva tr.68 từ 130k–170k về đúng 89k–119k (76,4%) + Gói VIP 20k (~100%).",
-        warnEn: "Update the static table on Canva p.68 from 130k–170k to 89k–119k (76.4%) + 20k Monthly VIP (~100%)."
+        warnVi: "Cập nhật nhẹ bảng giá trên Canva tr.69 về đúng 89k–119k (biên 76,4%) cho khớp giá web live.",
+        warnEn: "Update the Standard Kit listed price on Canva p.69 to 89k–119k (76.4% GM) to match the live storefront."
       },
       {
-        id: 10, part: 4, page: 69, time: "~25s",
+        id: 10, part: 4, page: 70, time: "~25s",
         titleVi: "Chi phí phát triển (R&D) & Vận hành (Opex)",
         titleEn: "Development & Operating Expenses",
-        metricsVi: "R&D 2,5tr (1 lần) · Opex 850k (tiết kiệm 73%)",
-        metricsEn: "2.5M one-time R&D · 850k period Opex (73% under budget)",
+        metricsVi: "R&D 2,5tr (1 lần) · Opex 750k (200k MKT + 550k Web, tiết kiệm 16,7%)",
+        metricsEn: "2.5M one-time R&D · 750k Opex (200k MKT + 550k Web, saved 16.7%)",
         vi: [
           "Về chi phí, nhóm tách bạch rõ ràng thành 2 nhóm.",
-          "Nhóm thứ nhất là <span class='hl'>2,5 triệu đồng chi phí R&D đầu tư một lần</span> — bao gồm thử nghiệm mạch IoT, dựng nền tảng web và thiết kế bao bì. Nhóm thứ hai là <span class='hl'>850.000đ chi phí vận hành thực tế trong kỳ pilot</span> — gồm <span class='hl'>500.000đ Marketing</span> và <span class='hl'>350.000đ duy trì server/domain</span>, tiết kiệm được tới <span class='hl'>73% so với ngân sách 3,2 triệu dự kiến</span>."
+          "Nhóm thứ nhất là <span class='hl'>2,5 triệu đồng chi phí R&D đầu tư một lần</span> — gồm 1,2 triệu thử nghiệm IoT, 800k dựng web & AI API, và 500k bao bì. Nhóm thứ hai là <span class='hl'>750.000đ chi phí vận hành thực tế</span> — với <span class='hl'>0đ chạy quảng cáo (100% organic)</span>, chỉ <span class='hl'>200.000đ quà minigame/dùng thử</span> và <span class='hl'>550.000đ duy trì web & server</span> (chiếm 73,3% Opex), tiết kiệm <span class='hl'>16,7% (-150k)</span> so với ngân sách 900k."
         ],
         en: [
-          "On the cost side, we separated spending into two transparent buckets.",
-          "First, <span class='hl'>2.5 million VND in one-time R&D</span>—covering IoT prototyping, web platform setup, and packaging. Second, just <span class='hl'>850,000 VND in actual period operating expenses</span>—<span class='hl'>500,000 VND for Marketing</span> and <span class='hl'>350,000 VND for web and VPS hosting</span>—coming in <span class='hl'>73% under our initial 3.2 million VND budget</span>."
+          "On the cost side, we separated spending into two clear buckets.",
+          "First, <span class='hl'>2.5 million VND in one-time R&D</span>—1.2M for IoT prototyping, 800k for web and AI API setup, and 500k for packaging. Second, just <span class='hl'>750,000 VND in actual period Opex</span>—with <span class='hl'>0 VND in paid ads (100% organic)</span>, <span class='hl'>200,000 VND in minigame gifts</span>, and <span class='hl'>550,000 VND in web hosting</span> (73.3% of Opex)—saving <span class='hl'>16.7% (150k VND)</span> against our 900k budget."
         ],
-        warnVi: "Cập nhật Opex thực tế trên Canva tr.69 về 850.000đ (500k MKT + 350k Web/VPS).",
-        warnEn: "Update actual Opex on Canva p.69 to 850,000 VND (500k MKT + 350k Web/VPS)."
+        tipVi: "Slide Canva tr.70 đã khớp 100% số 2,5tr R&D và 750k Opex — nhấn mạnh 0đ quảng cáo (100% organic)!",
+        tipEn: "Canva p.70 already matches 2.5M R&D and 750k Opex—highlight 0 VND paid ads (100% organic)!"
       },
       {
-        id: 11, part: 4, page: 70, time: "~25s",
+        id: 11, part: 4, page: 71, time: "~25s",
         titleVi: "Lợi nhuận đóng góp & Lộ trình hoàn vốn R&D",
         titleEn: "Contribution Margin & Capital Recovery",
-        metricsVi: "Lãi gộp 1,122tr (79,7%) · Lãi đóng góp +272,4k · Hoàn 10,9% R&D",
-        metricsEn: "1.122M GP (79.7%) · +272.4k Contribution · 10.9% R&D payback",
+        metricsVi: "Lãi gộp 1,122tr (79,7%) · Lãi đóng góp +372,4k · Hoàn 14,9% R&D",
+        metricsEn: "1.122M GP (79.7%) · +372.4k Contribution · 14.9% R&D payback",
         vi: [
-          "Nhìn vào kết quả tài chính thực tế: từ <span class='hl'>1.408.000đ doanh thu</span> trên 12 bộ Kit và 10 gói VIP, sau khi trừ <span class='hl'>285.600đ giá vốn</span>, Sprouty đạt <span class='hl'>1.122.400đ lợi nhuận gộp</span> — tức <span class='hl'>biên lãi gộp tổng hợp 79,7%</span>.",
-          "Trừ tiếp <span class='hl'>850.000đ chi phí vận hành</span>, nhóm đạt <span class='hl'>lợi nhuận đóng góp dương +272.400đ</span>, hoàn ngay <span class='hl'>10,9% vốn R&D</span> ngay trong giai đoạn pilot và chỉ cần thêm khoảng <span class='hl'>23 đơn combo Kit + VIP</span> để hòa vốn toàn bộ R&D."
+          "Nhìn vào kết quả tài chính thực tế: từ <span class='hl'>1.408.000đ doanh thu live</span> trên 12 bộ Kit và 10 gói VIP, sau khi trừ <span class='hl'>285.600đ giá vốn</span>, Sprouty đạt <span class='hl'>1.122.400đ lợi nhuận gộp</span> — tương đương <span class='hl'>biên lãi gộp tổng hợp 79,7%</span>.",
+          "Trừ tiếp <span class='hl'>750.000đ chi phí vận hành</span>, nhóm thu về <span class='hl'>lợi nhuận đóng góp dương +372.400đ</span>, hoàn ngay <span class='hl'>14,9% vốn R&D</span> ngay trong pilot và chỉ cần thêm khoảng <span class='hl'>22 đơn combo Kit + VIP</span> để hoàn 100% vốn R&D."
         ],
         en: [
-          "Looking at our pilot P&L: from <span class='hl'>1,408,000 VND in live revenue</span> across 12 kits and 10 VIP plans, deducting <span class='hl'>285,600 VND in COGS</span> leaves <span class='hl'>1,122,400 VND in gross profit</span>—a <span class='hl'>79.7% blended gross margin</span>.",
-          "After covering <span class='hl'>850,000 VND in period operating costs</span>, we delivered a <span class='hl'>positive contribution margin of +272,400 VND</span>, recovering <span class='hl'>10.9% of our R&D capital</span> right out of the gate and needing just <span class='hl'>23 more Kit+VIP orders</span> to reach 100% R&D break-even."
+          "Looking at our pilot P&L: from <span class='hl'>1,408,000 VND in live revenue</span> across 12 kits and 10 VIP plans, deducting <span class='hl'>285,600 VND in COGS</span> yields <span class='hl'>1,122,400 VND in gross profit</span>—a <span class='hl'>79.7% blended gross margin</span>.",
+          "After deducting <span class='hl'>750,000 VND in actual Opex</span>, we achieved a <span class='hl'>positive contribution margin of +372,400 VND</span>, recovering <span class='hl'>14.9% of our R&D capital</span> right out of the gate and needing roughly <span class='hl'>22 more Kit+VIP orders</span> to hit 100% R&D break-even."
         ],
-        warnVi: "Cập nhật bảng P&L trên Canva tr.70 về đúng 1,408tr / 285,6k COGS / 1,122tr GP (79,7%) / +272,4k.",
-        warnEn: "Sync the P&L table on Canva p.70 to 1.408M / 285.6k COGS / 1.122M GP (79.7%) / +272.4k.",
+        warnVi: "Nhớ sửa 4 ô trên Canva tr.71 từ bản 3.00M cũ về đúng 1.41M / 1.12M (79.7%) / +0.37M (net 750k) / 14.9% R&D!",
+        warnEn: "Update the 4 tiles on Canva p.71 from old 3.00M to live 1.41M / 1.12M (79.7%) / +0.37M (net 750k) / 14.9% R&D!",
         transitionVi: "Bên cạnh hiệu quả tài chính dương, động lực tăng trưởng của Sprouty đến từ việc lắng nghe phụ huynh và cải tiến sản phẩm liên tục.",
         transitionEn: "Beyond positive unit economics, our real growth driver is listening to parents and shipping rapid product upgrades."
       },
       {
-        id: 12, part: 5, page: 71, time: "~20s",
+        id: 12, part: 5, page: 72, time: "~20s",
         titleVi: "Tiếng nói khách hàng — Đánh giá đã xác thực",
         titleEn: "Voice of Customer — Verified Ratings",
         metricsVi: "4,8/5★ · 12 đánh giá · 10/10 đơn (100%) · 0 báo cáo",
@@ -1130,7 +1130,7 @@
         tipEn: "Highlight the 100% green coverage bar and 4.8/5 score in the live screenshot."
       },
       {
-        id: 13, part: 5, page: 72, time: "~25s",
+        id: 13, part: 5, page: 73, time: "~25s",
         titleVi: "Cải tiến MVBP — Các bản nâng cấp đã phát hành",
         titleEn: "MVBP Improvements — Shipped Releases",
         metricsVi: "Trạm IoT trực quan · Thẻ 3D XP · Cây cột mốc · Vườn Đêm VIP",
@@ -1147,7 +1147,7 @@
         tipEn: "Briefly sweep across the 5 live UI frames to show real shipped engineering work."
       },
       {
-        id: 14, part: 5, page: 73, time: "~25s",
+        id: 14, part: 5, page: 74, time: "~25s",
         titleVi: "Quy trình bán hàng 6 bước khép kín",
         titleEn: "Closed-Loop 6-Step Sales Process",
         metricsVi: "Attract → Traffic → Convert → Transact → Fulfill → Retain",
@@ -1164,7 +1164,7 @@
         tipEn: "Follow the S-curve visual on screen: top left to right, then bottom right to left."
       },
       {
-        id: 15, part: 5, page: 74, time: "~25s",
+        id: 15, part: 5, page: 75, time: "~25s",
         titleVi: "Hiệu quả tăng trưởng sau khi cải tiến",
         titleEn: "Commercial Uplift — After Enhancement",
         metricsVi: "Doanh thu +73,6% (811k→1,408tr) · Đơn +50% · TK 3,5x · AOV +12,8%",
@@ -1179,59 +1179,61 @@
         ],
         tipVi: "Đây là slide ghi điểm rất mạnh — nhấn rõ 4 con số tăng trưởng: +73,6%, +50%, 3,5x, +12,8%.",
         tipEn: "High-impact proof slide—emphasize the four uplift numbers: +73.6%, +50%, 3.5x, and +12.8%.",
-        transitionVi: "Để khép lại Outcome 3, mình xin đánh giá tổng thể phễu chuyển đổi, hiệu quả ngân sách và kế hoạch bước tiếp theo.",
-        transitionEn: "To wrap up Outcome 3, let's evaluate our funnel against plan, review budget efficiency, and outline our next steps."
+        warnVi: "Nhớ XÓA trang 76 (bị sót chữ 'mental-health support') để nhảy thẳng từ trang 75 sang trang 77!",
+        warnEn: "DELETE broken Page 76 ('mental-health support' leftover) so you jump cleanly from p.75 to p.77!",
+        transitionVi: "Để khép lại Outcome 3, mình xin đánh giá tổng thể phễu chuyển đổi, hiệu quả ngân sách và kế hoạch hành động tiếp theo.",
+        transitionEn: "To wrap up Outcome 3, let's evaluate our funnel against plan, review acquisition efficiency, and outline our next priorities."
       },
       {
-        id: 16, part: 6, page: 76, time: "~25s",
+        id: 16, part: 6, page: 77, time: "~25s",
         titleVi: "Đánh giá phễu chuyển đổi (Kế hoạch vs Thực tế)",
         titleEn: "Funnel Evaluation (Planned vs Actual)",
-        metricsVi: "5.175 views (91%) · 173 visits (402%) · FB 11,9% vs TikTok 2,9%",
-        metricsEn: "5,175 views (91%) · 173 visits (402%) · FB 11.9% vs TikTok 2.9%",
+        metricsVi: "5.175 views · 236 sessions (8,9% ĐK) · 49 leads → 8 khách / 10 VIP",
+        metricsEn: "5,175 views · 236 sessions (8.9% reg) · 49 leads → 8 buyers / 10 VIP",
         vi: [
-          "So sánh kế hoạch và thực tế, đầu phễu của Sprouty vượt xa kỳ vọng: đạt <span class='hl'>5.175 lượt xem nội dung (91% mục tiêu)</span> và <span class='hl'>173 lượt truy cập website — vượt 402% kế hoạch</span>.",
-          "Kênh <span class='hl'>Facebook dẫn đầu chuyển đổi</span> với tỷ lệ tương tác <span class='hl'>11,9%</span> so với <span class='hl'>2,9% trên TikTok</span>. Từ <span class='hl'>28 lượt nhắn tin tư vấn</span>, nhóm chốt được <span class='hl'>21 tài khoản đăng ký</span> và <span class='hl'>8 phụ huynh mua hàng</span> với <span class='hl'>20 giao dịch trả tiền</span> — đồng thời chỉ ra điểm cần tối ưu nhất là rút gọn bước đăng ký trên web."
+          "So sánh kế hoạch và thực tế, toàn kênh đạt <span class='hl'>5.175 lượt xem (47%)</span> và <span class='hl'>236 phiên truy cập web (78,7% mục tiêu, gồm 173 khách truy cập riêng lẻ)</span>. Kênh <span class='hl'>Facebook áp đảo</span> với tỷ lệ tương tác <span class='hl'>11,9%</span> so với <span class='hl'>2,9% trên TikTok</span>.",
+          "Từ <span class='hl'>49 khách hàng tiềm năng</span> (21 đăng ký web + 28 inbox Messenger), nhóm chuyển đổi thành <span class='hl'>8 người mua (16,3% — đạt 80% mục tiêu)</span> và <span class='hl'>10 tài khoản VIP (100% mục tiêu)</span>, đồng thời chỉ rõ điểm nghẽn lớn nhất là tỷ lệ đăng ký web mới ở mức <span class='hl'>8,9%</span>."
         ],
         en: [
-          "Comparing planned versus actual performance, top-of-funnel demand far exceeded target: <span class='hl'>5,175 content views (91% of goal)</span> and <span class='hl'>173 website visitors—402% of plan</span>.",
-          "<span class='hl'>Facebook clearly led conversion</span> with <span class='hl'>11.9% engagement</span> versus <span class='hl'>2.9% on TikTok</span>. From <span class='hl'>28 Messenger inquiries</span>, we converted <span class='hl'>21 registered accounts</span> and <span class='hl'>8 paying buyers</span> generating <span class='hl'>20 paid transactions</span>—while pinpointing web sign-up friction as our top UX opportunity."
+          "Comparing planned versus actual funnel results, we reached <span class='hl'>5,175 social views (47%)</span> and <span class='hl'>236 website sessions (78.7% of goal, 173 unique visitors)</span>. <span class='hl'>Facebook clearly led</span> with an <span class='hl'>11.9% engagement rate</span> versus <span class='hl'>2.9% on TikTok</span>.",
+          "Across <span class='hl'>49 total leads</span> (21 sign-ups + 28 Messenger inquiries), we converted <span class='hl'>8 paying buyers (16.3%—80% of target)</span> and <span class='hl'>10 VIP accounts (100% of target)</span>, while pinpointing our <span class='hl'>8.9% web registration rate</span> as the #1 UX bottleneck."
         ],
-        warnVi: "Nhớ XÓA trang 75 (lỗi mental-health) trước trang này, và chỉnh 2 dòng dưới của bảng tr.76 về 21 sign-ups / 8 buyers (20 paid orders).",
-        warnEn: "DELETE broken Page 75 before this slide, and update the bottom two rows on p.76 to 21 sign-ups / 8 buyers (20 paid orders)."
+        tipVi: "Slide Canva tr.77 đã khớp 100% bảng số — chỉ rõ 3 điểm: FB 11,9%, 49 leads → 8 buyers/10 VIP, và nút thắt 8,9%.",
+        tipEn: "Canva p.77 matches every number—highlight FB 11.9%, 49 leads → 8 buyers/10 VIP, and the 8.9% UX gap."
       },
       {
-        id: 17, part: 6, page: 77, time: "~25s",
+        id: 17, part: 6, page: 78, time: "~25s",
         titleVi: "Hiệu quả ngân sách & Chi phí thu hút khách (CAC)",
         titleEn: "Budget & Acquisition Efficiency",
-        metricsVi: "CAC 62,5k · Lãi gộp/khách 140,3k · GP/CAC 2,24x · DT/Opex 1,66x",
-        metricsEn: "62.5k CAC · 140.3k GP/buyer · 2.24x GP/CAC · 1.66x Rev/Opex",
+        metricsVi: "CPL thuần 4.082đ · CAC thuần 25.000đ (gộp 93,75k) · DT/Opex 1,88x",
+        metricsEn: "4,082đ pure CPL · 25,000đ pure CAC (93.75k blended) · 1.88x Rev/Opex",
         vi: [
-          "Về hiệu quả sử dụng vốn, nhóm kiểm soát rất chặt chi phí thu hút khách hàng.",
-          "Với <span class='hl'>500.000đ chi phí Marketing thuần</span> cho <span class='hl'>8 khách hàng trả tiền</span>, <span class='hl'>CAC chỉ ở mức 62.500đ mỗi khách</span> — thấp hơn rất nhiều so với <span class='hl'>lãi gộp trung bình 140.300đ mỗi khách</span>, đạt tỷ lệ <span class='hl'>GP/CAC là 2,24 lần</span>. Tính tổng thể, doanh thu đã đạt <span class='hl'>1,66 lần chi phí vận hành trong kỳ</span>."
+          "Về hiệu quả sử dụng vốn, nhờ 100% traffic tự nhiên và chỉ chi <span class='hl'>200.000đ Marketing thuần</span>, <span class='hl'>CPL thuần chỉ 4.082đ/lead</span> và <span class='hl'>CAC thuần chỉ 25.000đ/khách mua</span>.",
+          "Ngay cả khi tính gộp toàn bộ 550k phí vận hành web, <span class='hl'>CAC gộp ở mức 93.750đ</span> — vẫn thấp hơn rõ rệt so với <span class='hl'>doanh thu trung bình 176.000đ</span> và <span class='hl'>lãi gộp 140.300đ mỗi khách</span>, đưa tổng doanh thu đạt <span class='hl'>1,88 lần tổng chi phí Opex</span>."
         ],
         en: [
-          "In terms of budget efficiency, we kept customer acquisition strictly disciplined.",
-          "Our <span class='hl'>500,000 VND pure marketing spend</span> across <span class='hl'>8 paying buyers</span> delivered a <span class='hl'>CAC of just 62,500 VND per buyer</span>—well below our <span class='hl'>140,300 VND average gross profit per buyer</span>, achieving a <span class='hl'>2.24x GP-to-CAC ratio</span>. Overall, revenue reached <span class='hl'>1.66 times period operating spend</span>."
+          "In terms of acquisition efficiency, running 100% organic traffic with just <span class='hl'>200,000 VND in pure marketing spend</span> kept our <span class='hl'>pure CPL at 4,082 VND</span> and <span class='hl'>pure Marketing CAC at just 25,000 VND per buyer</span>.",
+          "Even including all 550k of fixed web hosting, our <span class='hl'>blended CAC is 93,750 VND</span>—still well below our <span class='hl'>176,000 VND average revenue</span> and <span class='hl'>140,300 VND gross profit per buyer</span>, with live revenue reaching <span class='hl'>1.88x total Opex</span>."
         ],
-        warnVi: "Cập nhật số trên Canva tr.77 về đúng 500k MKT / 62,5k CAC / 140,3k GP / 2,24x / 1,66x.",
-        warnEn: "Sync numbers on Canva p.77 to 500k MKT / 62.5k CAC / 140.3k GP / 2.24x / 1.66x."
+        warnVi: "Ô phải tr.78 trên Canva đang ghi 2.40x (1.80M/0.75M) & 225k/khách — nên sửa về 1.88x (1.41M/0.75M) & 176k/khách cho khớp dashboard live!",
+        warnEn: "The right tile on Canva p.78 says 2.40x (1.80M/0.75M) & 225k—update to 1.88x (1.41M/0.75M) & 176k/buyer to match live DB!"
       },
       {
-        id: 18, part: 6, page: 78, time: "~25s",
-        titleVi: "Tổng kết hiệu suất & Các bước tiếp theo",
-        titleEn: "Performance Review & Next Steps",
-        metricsVi: "8 khách · 12 Kit · 10 VIP · 4,8★ · +272,4k · 3 ưu tiên",
-        metricsEn: "8 buyers · 12 Kits · 10 VIP · 4.8★ · +272.4k · 3 priorities",
+        id: 18, part: 6, page: 79, time: "~30s",
+        titleVi: "Tổng kết hiệu suất, Bài học & 4 Bước tiếp theo",
+        titleEn: "Performance Review, Lessons Learned & Next Steps",
+        metricsVi: "8 khách · 1,25 đơn/khách · 8,9% ĐK · 4 ưu tiên (Video · 152 khách · Lịch đăng · Workshop)",
+        metricsEn: "8 buyers · 1.25 orders/buyer · 8.9% reg · 4 priorities (Video · 152 visitors · Cadence · Workshops)",
         vi: [
-          "Tổng kết lại, giai đoạn pilot đã chứng minh nhu cầu thật của phụ huynh với <span class='hl'>8 khách hàng trả tiền</span>, <span class='hl'>12 bộ Kit</span>, <span class='hl'>10 gói VIP tháng</span>, <span class='hl'>đánh giá 4,8/5 sao</span> và <span class='hl'>lợi nhuận đóng góp dương +272.400đ</span>, trong đó Facebook vượt trội hơn TikTok về chuyển đổi.",
-          "Trong chặng tiếp theo, nhóm tập trung vào <span class='hl'>3 ưu tiên</span>: tinh gọn luồng đặt hàng và đăng ký trên web, bổ sung kêu gọi hành động rõ hơn trên TikTok, và tự động hóa nhắc gia hạn Gói VIP kèm combo Kit để tăng doanh thu lặp lại. Xin cảm ơn thầy cô và các bạn đã lắng nghe!"
+          "Khép lại Outcome 3, giai đoạn pilot đã chứng minh nhu cầu thật với <span class='hl'>8 khách hàng, 10 đơn hàng và 10 tài khoản VIP</span> — đạt tỷ lệ mua lặp <span class='hl'>1,25 đơn và 1,50 sản phẩm/khách</span>, Facebook dẫn đầu <span class='hl'>11,9% tương tác</span> và tiết kiệm <span class='hl'>16,7% ngân sách Opex</span>.",
+          "Từ 4 bài học rút ra — gồm <span class='hl'>tỷ lệ đăng ký web 8,9%</span>, nội dung TikTok còn dùng ảnh AI, tần suất đăng bài giảm <span class='hl'>75%</span> và phí hosting chiếm <span class='hl'>73,3% Opex</span> — nhóm chốt <span class='hl'>4 ưu tiên hành động</span>: đẩy <span class='hl'>70%+ video mở hộp thực tế</span> có hook 3 giây; tối ưu CRO & retargeting để chuyển đổi <span class='hl'>152 khách vào web chưa đăng ký</span>; duy trì lịch cố định <span class='hl'>3 bài Facebook + 3 TikTok mỗi tuần</span>; và mở lại <span class='hl'>1–2 workshop/tháng</span> để kéo CAC xuống dưới <span class='hl'>50.000đ</span>. Xin cảm ơn thầy cô và các bạn đã lắng nghe!"
         ],
         en: [
-          "To wrap up, this pilot validated real parent demand with <span class='hl'>8 paying buyers</span>, <span class='hl'>12 Plant Kits</span>, <span class='hl'>10 Monthly VIP plans</span>, a <span class='hl'>4.8 out of 5 rating</span>, and a <span class='hl'>positive +272,400 VND contribution margin</span>, with Facebook outperforming TikTok in conversions.",
-          "Moving forward, our <span class='hl'>three top priorities</span> are streamlining the web sign-up and checkout flow, adding stronger calls-to-action on TikTok, and automating pre-expiry VIP renewal prompts bundled with Kit refills to drive recurring revenue. Thank you for listening!"
+          "To wrap up Outcome 3, this pilot validated real demand with <span class='hl'>8 buyers, 10 orders, and 10 VIP accounts</span>—averaging <span class='hl'>1.25 orders and 1.50 products per buyer</span>, led by Facebook at <span class='hl'>11.9% engagement</span> while saving <span class='hl'>16.7% on Opex</span>.",
+          "Addressing four key lessons—our <span class='hl'>8.9% web sign-up friction</span>, replacing AI visuals on TikTok, a <span class='hl'>75% posting frequency drop</span>, and hosting taking <span class='hl'>73.3% of Opex</span>—our <span class='hl'>four next priorities</span> are: shipping <span class='hl'>70%+ real-life unboxing videos</span> with 3-second hooks; running CRO and retargeting to convert our <span class='hl'>152 un-registered visitors</span>; locking in a fixed cadence of <span class='hl'>3 Facebook posts and 3 TikToks weekly</span>; and scaling <span class='hl'>1 to 2 monthly workshops</span> to drive blended CAC under <span class='hl'>50,000 VND</span>. Thank you for listening!"
         ],
-        warnVi: "Cập nhật số tổng kết trên Canva tr.78 về đúng 8 buyers / 12 Kits / 10 VIP / 4.8★ / +272,4k.",
-        warnEn: "Sync summary metrics on Canva p.78 to 8 buyers / 12 Kits / 10 VIP / 4.8★ / +272.4k."
+        tipVi: "Khớp 100% 3 cột trên Slide 79 (Key Findings · Lessons Learned · 4 Next Steps) — nói dứt khoát, mỉm cười chốt bài!",
+        tipEn: "Matches all 3 columns on Slide 79 (Key Findings · Lessons Learned · 4 Next Steps)—deliver crisply and close with a smile!"
       }
     ];
 
@@ -1240,29 +1242,29 @@
         tagVi: "Quy mô doanh thu", tagEn: "Revenue Scale",
         qVi: "Tại sao doanh thu pilot chỉ đạt 1,408 triệu đồng (8 khách mua)?",
         qEn: "Why is pilot revenue 1.408M VND across 8 paying buyers?",
-        aVi: "Vì đây là giai đoạn MVP pilot ngắn hạn, nhóm chủ động giới hạn chi tiêu — tiết kiệm 73% ngân sách (chỉ chi 850k Opex) — để kiểm chứng nhu cầu thật trước khi mở rộng. Điểm quan trọng nhất là ngay ở quy mô 8 khách hàng (12 Kit + 10 VIP), lãi đóng góp đã dương +272.400đ, biên gộp 79,7%, tỷ lệ GP/CAC đạt 2,24 lần và chỉ cần thêm khoảng 23 đơn combo Kit+VIP là hòa vốn 100% R&D.",
-        aEn: "Because this was a short-term MVBP pilot, we intentionally capped spending—saving 73% of our planned budget with just 850k VND in opex—to validate real demand before scaling. The key takeaway is that at just 8 buyers (12 Kits + 10 VIP plans), our contribution margin is already positive at +272,400 VND with a 79.7% gross margin, 2.24x GP/CAC, and full R&D break-even in roughly 23 more bundled orders."
+        aVi: "Vì đây là giai đoạn MVBP pilot ngắn hạn, nhóm chủ động giữ chi tiêu tinh gọn — 0đ chạy ads, chỉ chi 750k Opex (tiết kiệm 16,7% ngân sách 900k) — để kiểm chứng nhu cầu thật trước khi mở rộng. Điểm quan trọng nhất là ngay ở quy mô 8 khách hàng (10 đơn / 12 Kit + 10 VIP), biên lãi gộp đã đạt 79,7%, lãi đóng góp dương +372.400đ (hoàn 14,9% R&D), pure CAC chỉ 25.000đ và chỉ cần thêm ~22 đơn combo Kit+VIP là hòa vốn 100% R&D.",
+        aEn: "Because this was a short-term MVBP pilot, we intentionally stayed lean—0 VND paid ads and just 750k VND in Opex (saving 16.7% vs our 900k budget)—to validate real demand first. Even at 8 buyers (10 orders / 12 Kits + 10 VIP), we achieved a 79.7% gross margin, +372,400 VND contribution margin (14.9% R&D payback), 25,000 VND pure CAC, and full R&D break-even in roughly 22 more bundled orders."
       },
       {
-        tagVi: "Mô hình kinh doanh", tagEn: "Business Model",
-        qVi: "Tại sao nhóm bỏ Sách và Workshop, chỉ giữ 2 nguồn thu là Kit và VIP tháng?",
-        qEn: "Why did you drop Books and Workshops to keep only Plant Kits and Monthly VIP?",
-        aVi: "Trong quá trình thử nghiệm, Sách in và Workshop ngoại tuyến đòi hỏi tồn kho, nhân sự tổ chức và biên lợi nhuận thấp hơn nhiều. Khi tinh gọn còn Bộ Kit (biên gộp 76,4%) kết hợp Gói VIP tháng 20.000đ (biên số gần 100%), toàn bộ trải nghiệm vật lý – số khép kín ngay trên web sprouty.id.vn, dễ nhân rộng và tạo dòng tiền lặp lại rõ ràng (100% khách Kit dùng VIP tháng 1, 25% gia hạn tháng 2).",
-        aEn: "During validation, printed books and offline workshops added inventory overhead and event logistics with thinner margins. Focusing strictly on Plant Kits (76.4% gross margin) plus the 20,000 VND Monthly VIP plan (~100% digital margin) keeps the entire phygital loop inside sprouty.id.vn, scales cleanly, and already proved 100% Month-1 VIP adoption with 25% Month-2 renewal."
+        tagVi: "Mô hình & Workshop", tagEn: "Model & Workshops",
+        qVi: "Tại sao pilot chỉ thu tiền online từ Kit và VIP, nhưng Next Steps lại mở 1–2 Workshop/tháng?",
+        qEn: "Why did the pilot monetize only Kits and VIP online, while Next Steps mentions 1–2 monthly workshops?",
+        aVi: "Trong pilot, nhóm chủ động tập trung 100% doanh thu online vào 2 nguồn gọn nhẹ nhất là Bộ Kit (biên 76,4%) và Gói VIP tháng 20k (biên số ~100%) để chứng minh khả năng tự thu tiền qua web sprouty.id.vn mà không bị phụ thuộc sự kiện. Sau khi đã có phễu online dương lãi, nhóm mới đưa Workshop (1–2 buổi/tháng) trở lại ở giai đoạn mở rộng như một kênh trải nghiệm thực tế để giảm CAC gộp xuống dưới 50.000đ và bán trực tiếp combo Kit + VIP tại chỗ.",
+        aEn: "During the pilot, we kept 100% of revenue online across two high-margin streams—Plant Kits (76.4% GM) and Monthly VIP (~100% digital GM)—to prove self-serve monetization on sprouty.id.vn without event overhead. Now that online economics are proven positive, adding 1–2 monthly workshops in the next phase serves as an experiential acquisition channel to push blended CAC below 50,000 VND."
       },
       {
         tagVi: "Định giá & Biên lãi", tagEn: "Pricing & Margin",
         qVi: "Giá Bộ Kit 89k–119k có bị quá rẻ không? Làm sao đảm bảo có lãi khi mở rộng?",
         qEn: "Is 89k–119k VND too cheap for a Plant Kit? How do you protect margin at scale?",
-        aVi: "Mức giá 89k–119k được chọn để giảm rào cản mua thử cho phụ huynh Việt Nam, nhưng giá vốn trực tiếp chỉ 23.800đ/bộ nên biên gộp vẫn rất cao ở mức 76,4% (~77k/bộ). Khi kết hợp bán chéo Gói VIP 20k/tháng và bán thêm Kit hạt giống mới cho 25% khách mua lại, giá trị vòng đời khách hàng (LTV) tiếp tục tăng mà không tốn thêm CAC.",
-        aEn: "The 89k–119k VND entry price removes trial friction for Vietnamese parents while still earning a 76.4% gross margin (~77k VND profit per kit) on a 23,800 VND COGS. Pairing each kit with the 20k/month VIP subscription and repeat kit refills (already 25% repeat rate) expands lifetime value with zero extra acquisition cost."
+        aVi: "Mức giá 89k–119k được chọn để giảm rào cản mua thử cho phụ huynh Việt Nam, nhưng giá vốn trực tiếp chỉ 23.800đ/bộ nên biên gộp vẫn rất cao ở mức 76,4% (~77k/bộ). Thực tế pilot cho thấy khách mua trung bình 1,25 đơn và 1,50 sản phẩm/khách, kết hợp 100% dùng VIP tháng 1 và 25% gia hạn tháng 2, giúp giá trị vòng đời (LTV) tăng đều mà không tốn thêm CAC.",
+        aEn: "The 89k–119k VND entry price removes trial friction for Vietnamese parents while still earning a 76.4% gross margin (~77k VND profit per kit) on a 23,800 VND COGS. Pilot buyers already averaged 1.25 orders and 1.50 products each, with 100% Month-1 VIP adoption and 25% Month-2 renewal—expanding LTV with zero extra acquisition cost."
       },
       {
-        tagVi: "Chuyển đổi phễu", tagEn: "Funnel Conversion",
-        qVi: "173 người vào web nhưng chỉ có 21 tài khoản đăng ký (12,1%), nhóm sẽ cải thiện thế nào?",
-        qEn: "173 visitors led to 21 sign-ups (12.1%)—how will you improve conversion?",
-        aVi: "Đây chính là phát hiện quan trọng nhất của phễu pilot: traffic từ Facebook và TikTok rất tốt (vượt 402% kế hoạch), nhưng người dùng rơi rớt ở bước tạo tài khoản trước khi xem sâu. Ưu tiên số 1 sau pilot là cho phép khách xem trước Vườn 3D mẫu không cần đăng nhập, rút gọn form đăng ký còn 1 bước và bổ sung mua nhanh ngay trên trang sản phẩm.",
-        aEn: "That is our clearest funnel insight: top-of-funnel traffic beat plan at 402%, but visitors dropped off at registration. Our #1 post-pilot priority is offering an interactive 3D garden preview without login, cutting sign-up down to one step, and enabling express checkout right from the product page."
+        tagVi: "Chuyển đổi web 8,9%", tagEn: "8.9% Web Sign-up",
+        qVi: "Tỷ lệ đăng ký web chỉ đạt 8,9% (21/236 phiên, còn 152 khách chưa đăng ký) — nhóm xử lý thế nào?",
+        qEn: "Web registration is only 8.9% (21/236 sessions, 152 un-registered visitors)—how will you fix it?",
+        aVi: "Đây là bài học rõ nhất của pilot: traffic organic từ Facebook/TikTok vào web tốt (236 phiên, 173 khách riêng lẻ), nhưng khách rơi rớt vì phải đăng ký sớm trước khi trải nghiệm Vườn 3D. Nhóm sẽ triển khai 2 bước CRO ngay lập tức: cho xem trước Vườn 3D mẫu không cần đăng nhập + mua nhanh 1 chạm, đồng thời chạy retargeting nhắm lại đúng tệp 152 khách đã ghé thăm web kèm ưu đãi dùng thử.",
+        aEn: "That is our sharpest pilot insight: organic traffic brought 236 sessions (173 unique visitors), but early sign-up friction caused drop-off. We will ship two immediate CRO fixes: an interactive guest 3D garden preview with one-step checkout, plus targeted retargeting offers aimed specifically at those 152 un-registered visitors."
       },
       {
         tagVi: "Minh bạch dữ liệu", tagEn: "Data Integrity",
@@ -1272,25 +1274,25 @@
         aEn: "Every transaction lives in our live PostgreSQL database at api.sprouty.id.vn, confirmed automatically via SePay QR bank webhooks and tracked in our real-time Audit Log. We can open the live admin portal on sprouty.id.vn right now—orders, verified reviews, and revenue tie out 100%."
       },
       {
-        tagVi: "Chi phí Opex", tagEn: "Operating Costs",
-        qVi: "Tại sao chi phí vận hành pilot chỉ có 850.000đ? Nếu chạy thương mại thật có tăng không?",
-        qEn: "Why was period opex only 850,000 VND? Won't costs rise at commercial scale?",
-        aVi: "Trong pilot, nhóm tự thiết kế nội dung organic và tối ưu hạ tầng Docker trên một VPS gọn nhẹ nên chỉ tốn 500k Marketing và 350k hạ tầng. Khi mở rộng sang giai đoạn thương mại, chi phí quảng cáo sẽ tăng theo sản lượng nhưng nhờ tỷ lệ GP/CAC hiện tại đạt 2,24 lần và hạ tầng VPS phục vụ tốt hàng nghìn người dùng với chi phí cố định thấp, mô hình vẫn giữ lãi đóng góp dương.",
-        aEn: "During the pilot, the team produced organic content in-house and ran our Docker stack on a lean VPS—keeping spend at 500k Marketing and 350k hosting. At scale, paid marketing grows with volume, but our 2.24x GP/CAC ratio and low fixed cloud overhead preserve a healthy positive contribution margin."
+        tagVi: "Chi phí Hosting 73,3%", tagEn: "73.3% Hosting Share",
+        qVi: "Tại sao phí web & server (550k) chiếm tới 73,3% tổng Opex (750k)? Có rủi ro không?",
+        qEn: "Why does web hosting (550k) take 73.3% of total Opex (750k)? Is that risky?",
+        aVi: "Tỷ trọng 73,3% cao là vì đây là chi phí cố định trong khi pilot mới chỉ chi 200k Marketing organic và mới có 8 khách mua. Chính vì là chi phí cố định (550k/kỳ chạy đủ cho hàng nghìn người dùng trên VPS Docker), khi sản lượng tăng từ 8 lên 50–100 khách, tỷ trọng hosting trên mỗi đơn sẽ giảm cực nhanh từ ~69k/khách xuống dưới 10k/khách, giúp biên lợi nhuận ròng tăng mạnh theo quy mô.",
+        aEn: "Hosting appears high at 73.3% only because it is a fixed infrastructure cost paired with just 200k in organic marketing across 8 pilot buyers. Because that 550k Docker VPS stack already supports thousands of users, scaling from 8 to 50–100 buyers slashes hosting cost per buyer from ~69k to under 10k VND—creating strong operating leverage."
       },
       {
         tagVi: "Phần cứng IoT", tagEn: "IoT Hardware",
         qVi: "Trong pilot bán Kit Tiêu chuẩn, vậy phần cứng Trạm IoT của nhóm đang ở mức nào?",
         qEn: "Since the pilot sold Standard Kits, what is the status of your Smart IoT hardware?",
-        aVi: "Nhóm đã hoàn thiện mẫu thử phần cứng IoT và tích hợp đầy đủ giao diện Trạm IoT mã hóa màu trực tiếp trên web và app Android (như slide trang 72). Trong pilot, nhóm chủ động đẩy mạnh Kit Tiêu chuẩn trước để chứng minh nhu cầu thị trường với chi phí thấp và hoàn vốn nhanh; giai đoạn tới sẽ tung Kit IoT như dòng nâng cấp biên lợi nhuận cao cho nhóm phụ huynh đã tin tưởng Sprouty.",
-        aEn: "We completed our IoT hardware prototype and shipped the live color-coded IoT Station dashboard on web and Android (shown on slide 72). We led the pilot with Standard Kits to prove demand fast with minimal capital risk, and will launch the Smart IoT Kit next as a high-value upsell to our existing parent base."
+        aVi: "Nhóm đã hoàn thiện mẫu thử phần cứng IoT (1,2 triệu R&D) và tích hợp đầy đủ giao diện Trạm IoT mã hóa màu trực tiếp trên web và app Android (slide trang 73). Trong pilot, nhóm chủ động đẩy mạnh Kit Tiêu chuẩn trước để chứng minh nhu cầu thị trường với chi phí thấp và hoàn vốn nhanh; giai đoạn tới sẽ mở bán Smart IoT Kit (biên 49,1%) làm gói nâng cấp cho phụ huynh đã tin tưởng Sprouty.",
+        aEn: "We completed our IoT hardware prototype (1.2M R&D) and shipped the live color-coded IoT Station UI on web and Android (slide 73). We led the pilot with Standard Kits to prove demand fast with minimal capital risk, and will launch the Smart IoT Kit (49.1% margin) next as a premium upsell to our existing parent base."
       },
       {
-        tagVi: "Tăng trưởng TikTok & VIP", tagEn: "TikTok & VIP Retention",
-        qVi: "Làm sao cải thiện chuyển đổi TikTok (2,9%) và đẩy tỷ lệ gia hạn VIP từ 25% lên cao hơn?",
-        qEn: "How will you lift TikTok engagement (2.9%) and grow VIP renewals beyond 25%?",
-        aVi: "Trên TikTok, nhóm sẽ gắn link bio trực tiếp tới trang sản phẩm kèm chuỗi video ngắn 15–30 giây quay cảnh thật bé chăm cây 3D và nhận hộp Kit để tăng CTA rõ ràng. Với Gói VIP, nhóm sẽ bật thông báo nhắc gia hạn tự động 3 ngày trước khi hết hạn kèm ưu đãi tặng hạt giống mới hoặc phụ kiện Vườn 3D theo mùa, mục tiêu đẩy tỷ lệ gia hạn lên 45–50%.",
-        aEn: "On TikTok, we will pair short 15–30 second clips of kids unboxing kits and caring for 3D plants with direct bio-link CTAs. For VIP retention, we will trigger automated renewal reminders three days before expiry with seasonal 3D garden rewards and seed-refill bundles—targeting 45–50% renewal."
+        tagVi: "TikTok & Lịch đăng bài", tagEn: "TikTok & Posting Cadence",
+        qVi: "Tại sao tương tác TikTok chỉ 2,9% (thấp hơn nhiều so với Facebook 11,9%) và cách khắc phục?",
+        qEn: "Why did TikTok hit only 2.9% engagement (vs Facebook's 11.9%), and how will you fix it?",
+        aVi: "Qua rà soát nội dung pilot, nhóm nhận ra 2 nguyên nhân trực tiếp: video TikTok trước đây còn lạm dụng hình ảnh tạo bằng AI nên thiếu độ tin cậy với phụ huynh, và tần suất đăng bài giảm 75% giữa kỳ khiến thuật toán bóp reach tự nhiên. Giải pháp ngay ở giai đoạn tới là chuyển sang 70%+ video quay thật cảnh bé mở hộp – chăm cây với hook 3 giây đầu, và giữ kỷ luật lịch đăng cố định 3 bài Facebook + 3 clip TikTok mỗi tuần.",
+        aEn: "Auditing our pilot posts revealed two clear causes: early TikToks relied too heavily on AI-generated visuals—hurting parent trust—and a 75% drop in posting frequency hurt organic reach. Going forward, we are switching to 70%+ authentic unboxing and kid-care videos with strong 3-second hooks, backed by a fixed schedule of 3 Facebook posts and 3 TikToks every week."
       }
     ];
 
