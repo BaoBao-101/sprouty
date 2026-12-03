@@ -756,6 +756,53 @@
       text-align: center;
       min-width: 64px;
     }
+
+    /* Outcome Switcher */
+    .outcome-bar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .outcome-btn {
+      min-height: 52px;
+      padding: 8px 12px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-soft);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .outcome-btn .ob-title {
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .outcome-btn .ob-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      opacity: 0.8;
+      line-height: 1.2;
+    }
+
+    .outcome-btn.active {
+      background: var(--green-deep);
+      border-color: var(--green-deep);
+      color: #fdfbf6;
+    }
+
+    .outcome-btn.active .ob-sub {
+      color: #d2e6d8;
+      opacity: 1;
+    }
   </style>
 </head>
 <body>
@@ -794,6 +841,17 @@
   </header>
 
   <main class="wrap">
+    <div class="outcome-bar" role="tablist" aria-label="Choose Outcome">
+      <button type="button" class="outcome-btn" id="btnO1" data-outcome="o1" role="tab">
+        <span class="ob-title" id="ob1Title">Outcome 1 · MVP</span>
+        <span class="ob-sub" id="ob1Sub">7 phần · ~4 phút · tr.10–31</span>
+      </button>
+      <button type="button" class="outcome-btn active" id="btnO3" data-outcome="o3" role="tab">
+        <span class="ob-title" id="ob3Title">Outcome 3 · MVBP</span>
+        <span class="ob-sub" id="ob3Sub">18 slide · ~7 phút · tr.60–79</span>
+      </button>
+    </div>
+
     <div class="meta-bar">
       <div class="progress-chip" id="progressText"></div>
       <button type="button" class="toggle-nums" id="toggleNums">
@@ -1296,20 +1354,290 @@
       }
     ];
 
+    // ── OUTCOME 1 DATASET (MVP Development & Validation · Canva tr.10–31) ──
+    const O1_KEY_NUMBERS = [
+      { val: "4–10 tuổi", vi: "Độ tuổi bé mục tiêu", en: "Target child age" },
+      { val: "25–40tr/th", vi: "Thu nhập gia đình ICP", en: "ICP household income" },
+      { val: "Phygital", vi: "Kit vật lý + Web 3D + AI", en: "Physical Kit + 3D + AI" },
+      { val: "8 phân hệ", vi: "Sitemap chuẩn trên web", en: "Core web modules" },
+      { val: "545.000đ", vi: "Test đầu (8 TK · 11 đơn)", en: "Early test (8 accts · 11 orders)" },
+      { val: "150k → 89k+", vi: "Giảm giá sau testing", en: "Price optimized post-test" },
+      { val: "23.800đ", vi: "Giá vốn 1 bộ Standard", en: "Standard Kit unit COGS" },
+      { val: "Web + APK", vi: "sprouty.id.vn & Android", en: "Live web + Android APK" }
+    ];
+
+    const O1_PARTS = [
+      { id: 1, vi: "MỞ ĐẦU · GIỚI THIỆU OUTCOME 1", en: "OPENING · OUTCOME 1 ROADMAP", pages: "10" },
+      { id: 2, vi: "MỤC 1 · TỔNG QUAN MVP & TÍNH NĂNG CỐT LÕI", en: "1 · MVP OVERVIEW & CORE FEATURES", pages: "11–22" },
+      { id: 3, vi: "MỤC 2 · QUY TRÌNH PHÁT TRIỂN MVP", en: "2 · MVP DEVELOPMENT PROCESS", pages: "23–24" },
+      { id: 4, vi: "MỤC 3 · DEMO SẢN PHẨM THỰC TẾ", en: "3 · LIVE MVP DEMONSTRATION", pages: "25–31" },
+      { id: 5, vi: "MỤC 4 · KIỂM THỬ NGƯỜI DÙNG & KIỂM CHỨNG", en: "4 · USER TESTING & VALIDATION", pages: "21 & 30" },
+      { id: 6, vi: "MỤC 5 · HIỆU SUẤT MVP & CẢI TIẾN", en: "5 · MVP PERFORMANCE & IMPROVEMENTS", pages: "28 & 25" },
+      { id: 7, vi: "MỤC 6 · SẴN SÀNG THƯƠNG MẠI HÓA (MVBP)", en: "6 · READINESS FOR BUSINESS DEVELOPMENT", pages: "31 → OC2" }
+    ];
+
+    const O1_SLIDES = [
+      {
+        id: 1, part: 1, page: "10", time: "~15s",
+        titleVi: "Mở đầu Outcome 1 — Phát triển & Kiểm chứng MVP",
+        titleEn: "Opening: Outcome 1 — MVP Development & Validation",
+        metricsVi: "6 nội dung chuẩn rubric · ~4 phút",
+        metricsEn: "All 6 rubric pillars · ~4 mins",
+        vi: [
+          "Chào thầy cô và các bạn. Tiếp theo phần tổng quan dự án, mình xin trình bày <span class='hl'>Outcome 1 — Phát triển và Kiểm chứng sản phẩm khả dụng tối thiểu (MVP)</span> của Sprouty.",
+          "Mình sẽ đi nhanh qua <span class='hl'>6 phần trọng tâm</span>: tổng quan & tính năng cốt lõi, quy trình phát triển, demo sản phẩm thật, kiểm thử người dùng, cải tiến sau kiểm thử và mức độ sẵn sàng để bước sang thương mại hóa."
+        ],
+        en: [
+          "Hello everyone. Next, I will present <span class='hl'>Outcome 1 — Sprouty's MVP Development and Validation</span>.",
+          "I will walk briskly through <span class='hl'>six core pillars</span>: MVP overview and features, our development process, live product demonstration, user testing results, post-test improvements, and readiness for commercialization."
+        ],
+        tipVi: "Giữ nhịp gọn 15 giây để tạo đà mạch lạc cho 6 phần chấm điểm ngay sau đó.",
+        tipEn: "Keep the intro crisp (15s) to set a clear structure for the 6 rubric checkpoints."
+      },
+      {
+        id: 2, part: 2, page: "11–22", time: "~45s",
+        titleVi: "1. Tổng quan MVP & Tính năng cốt lõi",
+        titleEn: "1. MVP Overview & Core Features",
+        metricsVi: "ICP 25–40tr/th · Bé 4–10 tuổi · Kit vật lý + Cây 3D + AI + VIP",
+        metricsEn: "25–40M ICP · Kids 4–10 · Physical Kit + 3D Tree + AI + VIP",
+        vi: [
+          "Qua chân dung <span class='hl'>3 nhóm người dùng</span> — tiêu biểu là phụ huynh thành thị thu nhập <span class='hl'>25–40 triệu/tháng</span> (chị Minh Anh), các bé <span class='hl'>4–10 tuổi</span> và trường mầm non — nhóm thấy một nỗi đau chung: <span class='hl'>ba mẹ muốn con giảm thời gian xem màn hình thụ động</span>, nhưng lại thiếu hoạt động vừa giáo dục vừa dễ tổ chức tại nhà và giữ được hứng thú lâu dài.",
+          "Từ đó, MVP của Sprouty được xây dựng theo mô hình <span class='hl'>Phygital (vật lý kết hợp số)</span> gồm 3 trụ cột: <span class='hl'>Bộ Kit trồng cây thực hành</span> (chậu tô màu, đất nén, hạt giống, thẻ hướng dẫn); <span class='hl'>Nền tảng web sprouty.id.vn & app Android</span> tích hợp <span class='hl'>cây 3D đồng bộ theo mã kích hoạt</span>, <span class='hl'>Album Cây Kỷ Niệm số</span> và <span class='hl'>trợ lý Plant Buddy AI</span>; cùng bảng phân tầng <span class='hl'>Tài khoản thường và VIP Garden</span> (tr.22) giúp phụ huynh dễ dùng thử trước khi nâng cấp."
+        ],
+        en: [
+          "Across our <span class='hl'>three target personas</span>—led by urban parents earning <span class='hl'>25–40 million VND/month</span>, kids aged <span class='hl'>4–10</span>, and preschools—we found one shared pain point: <span class='hl'>parents want to cut passive screen time</span>, yet lack hands-on educational activities that are effortless to set up and keep kids engaged.",
+          "Sprouty's <span class='hl'>phygital MVP</span> solves this with three core pillars: a <span class='hl'>hands-on Planting Kit</span> (paintable pot, soil pellets, seeds, guide card); our <span class='hl'>sprouty.id.vn web platform and Android app</span> featuring an <span class='hl'>activation-linked 3D tree</span>, <span class='hl'>Digital Memory Tree</span>, and <span class='hl'>Plant Buddy AI</span>; plus a clear <span class='hl'>Free vs. VIP Garden tier structure</span> (p.22) to convert trial users into subscribers."
+        ],
+        tipVi: "Lướt nhanh cụm tr.11–20 (Persona & Value Prop) rồi dừng 5 giây ở bảng so sánh Thường vs VIP trên tr.22.",
+        tipEn: "Breeze past Persona/Value Prop slides (p.11–20) and pause briefly on the Free vs. VIP table on p.22."
+      },
+      {
+        id: 3, part: 3, page: "23–24", time: "~35s",
+        titleVi: "2. Quy trình phát triển từ Prototype đến MVP",
+        titleEn: "2. MVP Development Process (Prototype to MVP)",
+        metricsVi: "Sitemap 8 phân hệ · User Flow khép kín · Tinh gọn cho bé",
+        metricsEn: "8-module Sitemap · Closed-loop User Flow · Kid-friendly UX",
+        vi: [
+          "Về quy trình phát triển, nhóm đi theo vòng lặp tinh gọn từ <span class='hl'>nghiên cứu nhu cầu → thiết kế Sitemap & User Flow → dựng prototype → hoàn thiện MVP chạy thật</span>.",
+          "Trên <span class='hl'>Sitemap (tr.23)</span>, hệ thống được tổ chức gọn thành 8 nhánh: Cửa hàng Kit, Khu vườn 3D, VIP Garden, Plant Buddy AI, Workshop, Blog, Hỗ trợ và Quản trị. Trên <span class='hl'>User Flow (tr.24)</span>, hành trình nối liền khép kín từ chọn Kit, thanh toán nhận mã kích hoạt, đến chăm cây 3D, hỏi AI và lưu kỷ niệm. Qua các vòng lặp, nhóm đã <span class='hl'>tinh giản thao tác cho trẻ nhỏ</span>, bổ sung <span class='hl'>app Android</span> và hoàn thiện <span class='hl'>hộp Kit vật lý thực tế</span>."
+        ],
+        en: [
+          "We developed Sprouty iteratively from <span class='hl'>parent research → Sitemap and User Flow → interactive prototype → live MVP</span>.",
+          "Our <span class='hl'>Sitemap (p.23)</span> organizes 8 clean modules (Shop, 3D Garden, VIP Garden, Plant Buddy AI, Workshops, Blog, Support, and Admin), while our <span class='hl'>User Flow (p.24)</span> connects purchasing, QR activation, daily 3D care, AI Q&A, and Digital Memory Tree into one loop. Across iterations, we <span class='hl'>simplified controls for young kids</span>, added a <span class='hl'>native Android companion</span>, and finalized our physical kit packaging."
+        ],
+        tipVi: "Chỉ nhanh chiều đi từ trái sang phải của sơ đồ User Flow trên tr.24.",
+        tipEn: "Trace left-to-right across the User Flow diagram on p.24."
+      },
+      {
+        id: 4, part: 4, page: "25–31", time: "~50s",
+        titleVi: "3. Demo sản phẩm thực tế (App · Web · Admin · Kit vật lý)",
+        titleEn: "3. Live MVP Demonstration (App · Web · Admin · Physical Kit)",
+        metricsVi: "sprouty.id.vn · APK /tai-app · Admin Dashboard · Hộp Kit thật",
+        metricsEn: "sprouty.id.vn · Android APK · Admin Dashboard · Real Box",
+        vi: [
+          "Và đây là các sản phẩm thực tế nhóm đã xây dựng và vận hành:",
+          "Thứ nhất là <span class='hl'>Ứng dụng Android (tr.25)</span> tải qua QR tại <span class='hl'>sprouty.id.vn/tai-app</span> với chăm cây 3D, nhắc lịch, chụp ảnh kỷ niệm và Plant Buddy AI. Thứ hai là <span class='hl'>Website live sprouty.id.vn (tr.26–29)</span> gồm trang chủ, trang sản phẩm chọn giữa Standard và Smart IoT, cùng luồng đặt hàng hoàn chỉnh. Thứ ba là <span class='hl'>Admin Dashboard (tr.30)</span> giám sát đơn hàng và doanh thu thời gian thực. Cuối cùng là <span class='hl'>MVP vật lý (tr.31)</span>: hộp quà Sprouty xanh rêu đầy đủ chậu, màu nước, cọ vẽ, đất nén, hạt giống và thẻ hướng dẫn để bé trồng ngay."
+        ],
+        en: [
+          "Here is our working MVP live across digital and physical touchpoints:",
+          "First, our <span class='hl'>Android App (p.25)</span> downloadable via QR at <span class='hl'>sprouty.id.vn/tai-app</span> with 3D care, reminders, photo memories, and Plant Buddy AI. Second, our <span class='hl'>live sprouty.id.vn storefront (p.26–29)</span> with homepage, Standard vs. Smart IoT product selector, and full checkout. Third, our <span class='hl'>Admin Dashboard (p.30)</span> tracking real-time orders and revenue. Finally, our <span class='hl'>Physical MVP (p.31)</span>: the dark-green Sprouty box packed with pot, watercolors, brushes, compressed soil, seeds, and guide cards."
+        ],
+        tipVi: "Mở sẵn tab https://www.sprouty.id.vn trên trình duyệt để nếu thầy cô yêu cầu demo live 15 giây là bấm chạy ngay!",
+        tipEn: "Keep https://www.sprouty.id.vn open in a browser tab in case judges ask for a 15-second live click-through!"
+      },
+      {
+        id: 5, part: 5, page: "21 & 30", time: "~40s",
+        titleVi: "4. Kiểm thử người dùng & Kiểm chứng (User Testing)",
+        titleEn: "4. User Testing & Validation",
+        metricsVi: "4 nhóm Core Metrics · 8 TK thử nghiệm · 11 đơn · 545.000đ",
+        metricsEn: "4 Core Metrics · 8 test accounts · 11 test orders · 545k VND",
+        vi: [
+          "Để kiểm chứng sản phẩm bằng dữ liệu thật, nhóm thiết lập <span class='hl'>4 nhóm Core Metrics (tr.21)</span> gồm Thu hút & Giữ chân, Tương tác học tập, Chất lượng vận hành và Khả năng kiếm tiền.",
+          "Nhóm tiến hành kiểm thử trực tiếp với <span class='hl'>phụ huynh có con 4–10 tuổi</span> qua 2 cách: dùng thử trọn luồng web/app (đăng ký, đặt mua, kích hoạt cây 3D) và mở hộp trồng cây vật lý. Kết quả đợt kiểm thử sớm ghi nhận trên <span class='hl'>Admin Dashboard (tr.30)</span> với <span class='hl'>8 tài khoản thử nghiệm</span>, <span class='hl'>11 đơn hàng phát sinh</span> và <span class='hl'>545.000đ doanh thu ban đầu</span>. Các bé rất hào hứng tự tô chậu và so sánh cây thật với cây 3D, còn phụ huynh đánh giá cao phần lưu kỷ niệm."
+        ],
+        en: [
+          "To validate with real data, we defined <span class='hl'>four Core Metrics pillars (p.21)</span>: Acquisition & Retention, Engagement & Learning, Operational Quality, and Monetization.",
+          "We tested directly with <span class='hl'>parents of 4–10 year-olds</span> across two tracks: full web/app journey testing (sign-up, checkout, 3D tree activation) and physical kit unboxing. Early testing captured on our <span class='hl'>Admin Dashboard (p.30)</span> logged <span class='hl'>8 test accounts</span>, <span class='hl'>11 orders</span>, and <span class='hl'>545,000 VND in initial test revenue</span>. Kids loved painting pots and matching real sprouts with 3D trees, while parents praised the memory journal."
+        ],
+        tipVi: "Bám sát tiêu chí 4 của rubric: nêu rõ đối tượng test, phương pháp test, cỡ mẫu (8 TK / 11 đơn) và phản hồi thật.",
+        tipEn: "Directly satisfies Rubric #4: test users, method, sample size (8 accts / 11 orders), and real feedback."
+      },
+      {
+        id: 6, part: 6, page: "28 & 25", time: "~40s",
+        titleVi: "5. Đánh giá hiệu suất MVP & Cải tiến sau kiểm thử",
+        titleEn: "5. MVP Performance & Post-Testing Improvements",
+        metricsVi: "Tối ưu giá 150k → 89k–119k · App Android · IoT màu & VIP Night Mode",
+        metricsEn: "Price 150k → 89k–119k · Android App · Color IoT & VIP Night Mode",
+        vi: [
+          "Từ kết quả kiểm thử, toàn bộ tính năng lõi (mua hàng, cấp mã 3D tự động, AI Buddy và giao Kit vật lý) đều vận hành ổn định, giải quyết đúng nhu cầu giảm thời gian màn hình thụ động.",
+          "Đồng thời, nhóm phát hiện <span class='hl'>3 hạn chế</span> và đã cải tiến ngay trước khi bước sang MVBP: thứ nhất, mức giá thử nghiệm quanh <span class='hl'>150.000đ</span> (tr.28) hơi cao cho lần mua thử → tối ưu xuống <span class='hl'>89.000đ–119.000đ</span> để giảm rào cản mua; thứ hai, bổ sung <span class='hl'>app Android</span> có nhắc lịch để ba mẹ đỡ phải mở trình duyệt; thứ ba, trực quan hóa <span class='hl'>Trạm IoT mã hóa màu</span> và thêm <span class='hl'>Vườn Đêm VIP</span> để giữ chân trẻ mỗi ngày."
+        ],
+        en: [
+          "Testing confirmed all core functions—checkout, automatic 3D codes, Plant Buddy AI, and physical kit fulfillment—ran reliably and addressed passive screen time.",
+          "We also identified <span class='hl'>three clear limitations</span> and shipped targeted fixes: first, our initial <span class='hl'>150,000 VND</span> test price (p.28) created trial friction → lowered Standard Kits to <span class='hl'>89k–119k VND</span>; second, launched our <span class='hl'>Android app</span> with daily care reminders so parents skip browser steps; third, simplified <span class='hl'>color-coded IoT gauges</span> and added <span class='hl'>VIP Night Mode</span> to strengthen daily retention."
+        ],
+        tipVi: "Khéo léo biến ảnh giá cũ 150.000đ trên tr.28 thành điểm cộng cho vòng lặp cải tiến MVP → MVBP!",
+        tipEn: "Smartly turns the old 150k price screenshot on p.28 into proof of real data-driven iteration!"
+      },
+      {
+        id: 7, part: 7, page: "31 → OC2", time: "~30s",
+        titleVi: "6. Mức độ sẵn sàng bước sang Thương mại hóa (MVBP)",
+        titleEn: "6. Readiness for Business Development (MVBP)",
+        metricsVi: "COGS 23,8k · Web + SePay QR 24/7 · Sẵn sàng sang Outcome 2",
+        metricsEn: "23.8k COGS · 24/7 Web + SePay QR · Ready for Outcome 2",
+        vi: [
+          "Tổng kết Outcome 1, MVP của Sprouty đã <span class='hl'>sẵn sàng hoàn toàn</span> cho giai đoạn thu hút khách hàng và thương mại hóa (MVBP) trên 3 nền tảng vững chắc:",
+          "Một là <span class='hl'>sản phẩm vật lý</span> đã chốt bao bì, nguồn cung và giá vốn thấp chỉ <span class='hl'>23.800đ/bộ Standard</span>. Hai là <span class='hl'>hạ tầng số live 24/7</span> gồm website <span class='hl'>sprouty.id.vn</span>, thanh toán QR tự động SePay, Admin Dashboard và Android App đã vận hành trơn tru. Ba là <span class='hl'>khung Core Metrics</span> đã sẵn sàng đo chuyển đổi."
+        ],
+        en: [
+          "In summary, Sprouty's MVP is <span class='hl'>fully ready</span> for customer acquisition and MVBP commercialization across three solid pillars:",
+          "First, our <span class='hl'>physical kit</span> has finalized packaging, suppliers, and a lean <span class='hl'>23,800 VND unit COGS</span>. Second, our <span class='hl'>24/7 production stack</span>—<span class='hl'>sprouty.id.vn</span>, automated SePay QR webhooks, Admin Dashboard, and Android APK—is live and stable. Third, our <span class='hl'>Core Metrics framework</span> is ready to track funnel conversion."
+        ],
+        transitionVi: "Từ nền tảng MVP đã sẵn sàng này, nhóm xin chuyển sang Outcome 2 — Kế hoạch thu hút khách hàng (CAP).",
+        transitionEn: "With this validated MVP ready for market, let's move into Outcome 2 — our Customer Acquisition Plan (CAP)."
+      }
+    ];
+
+    const O1_QA_ITEMS = [
+      {
+        tagVi: "Khác biệt sản phẩm", tagEn: "Product Differentiation",
+        qVi: "Ngoài thị trường có nhiều bộ trồng cây cho bé rồi, MVP của Sprouty khác gì?",
+        qEn: "Many kids' planting kits exist—what makes Sprouty's MVP different?",
+        aVi: "Các bộ trồng cây thông thường dừng lại ở chậu đất và hạt giống, khiến trẻ rất dễ chán sau 3–4 ngày chờ nảy mầm. Sprouty kết hợp mô hình Phygital: mỗi hộp Kit có mã kích hoạt mở khóa Cây 3D tương tác, trợ lý Plant Buddy AI trả lời mọi câu hỏi tò mò của bé và Album Cây Kỷ Niệm số lưu hành trình lớn lên cho ba mẹ — giữ hứng thú xuyên suốt cả vòng đời cây.",
+        aEn: "Standard kits stop at soil and seeds, so kids often lose interest waiting 3–4 days for germination. Sprouty's phygital loop links every physical kit to an interactive 3D tree, a curious-kid Plant Buddy AI, and a Digital Memory Tree for parents—sustaining daily engagement across the plant's entire lifecycle."
+      },
+      {
+        tagVi: "Thay đổi sau testing", tagEn: "Post-Test Changes",
+        qVi: "Thay đổi lớn nhất từ bản MVP ban đầu sang MVBP thương mại là gì?",
+        qEn: "What was the biggest change from your initial MVP to commercial MVBP?",
+        aVi: "Có 3 thay đổi lớn nhất từ phản hồi phụ huynh: (1) hạ dải giá Standard Kit từ khoảng 150k xuống 89k–119k để giảm rào cản mua thử mà vẫn giữ biên gộp 77,1%; (2) ra mắt ứng dụng Android APK có nhắc lịch chăm cây thay vì chỉ dùng trình duyệt; và (3) đơn giản hóa giao diện theo dõi độ ẩm/ánh sáng bằng mã màu trực quan kèm chế độ Vườn Đêm VIP.",
+        aEn: "Three key parent-driven changes: (1) adjusting Standard Kit pricing from ~150k down to 89k–119k VND to cut trial friction while keeping a 77.1% margin; (2) shipping an Android APK with daily reminders beyond the browser; and (3) redesigning IoT telemetry into kid-friendly color gauges plus VIP Night Mode."
+      },
+      {
+        tagVi: "Demo & Kỹ thuật", tagEn: "Tech & Live Demo",
+        qVi: "Web và app này là giao diện tĩnh mockup hay chạy dữ liệu thật?",
+        qEn: "Are the web platform and Android app static mockups or live working software?",
+        aVi: "100% là hệ thống chạy thật trên production: frontend React/Vite triển khai tại sprouty.id.vn (Vercel), backend Fastify + PostgreSQL tại api.sprouty.id.vn (Docker VPS) tích hợp webhook thanh toán SePay QR, AI Buddy và Audit Log; ứng dụng Android APK tải trực tiếp tại sprouty.id.vn/tai-app. Nhóm có thể mở demo trực tiếp ngay trên máy tính hoặc điện thoại.",
+        aEn: "It is 100% live production software: React/Vite frontend at sprouty.id.vn on Vercel, Fastify + PostgreSQL backend at api.sprouty.id.vn in Docker with SePay QR webhooks, AI Buddy, and Audit Logs, plus a downloadable Android APK at sprouty.id.vn/tai-app. We can demo it live right now."
+      },
+      {
+        tagVi: "Cỡ mẫu kiểm thử", tagEn: "Testing Sample",
+        qVi: "Tại sao giai đoạn kiểm thử MVP chỉ có 8 tài khoản / 11 đơn thử nghiệm?",
+        qEn: "Why did early MVP testing only have 8 accounts and 11 orders?",
+        aVi: "Ở Outcome 1, mục tiêu chính là kiểm thử chức năng (usability & functional validation) xem luồng mua hàng, cấp mã 3D, chăm cây và mở hộp vật lý có trơn tru và đúng nhu cầu hay không trước khi đổ nguồn lực marketing. Sau khi xác nhận luồng chạy ổn và điều chỉnh giá/UX, nhóm mới mở rộng sang 21 tài khoản và 1.408.000đ doanh thu thực trong Outcome 3.",
+        aEn: "In Outcome 1, the goal was functional and usability validation—confirming checkout, 3D activation, daily care, and physical unboxing worked smoothly before scaling outreach. Once validated and refined, we expanded to 21 active accounts and 1,408,000 VND in live revenue in Outcome 3."
+      },
+      {
+        tagVi: "An toàn cho trẻ", tagEn: "Child Safety",
+        qVi: "Sản phẩm dành cho bé 4–10 tuổi có đảm bảo an toàn vật liệu và nội dung AI không?",
+        qEn: "How do you ensure physical material safety and safe AI content for kids aged 4–10?",
+        aVi: "Về vật lý, hộp Kit dùng chậu bo tròn không sắc cạnh, viên nén xơ dừa sạch, hạt giống rau/hoa phổ thông không độc hại và màu vẽ gốc nước dễ rửa cho trẻ em. Về phần số, trợ lý Plant Buddy AI được ràng buộc prompt chuyên biệt chỉ xoay quanh kiến thức trồng cây, thiên nhiên và ngôn ngữ thân thiện với trẻ nhỏ.",
+        aEn: "Physically, every kit uses smooth-edged pots, clean coco-peat pellets, non-toxic everyday vegetable/flower seeds, and washable kid-safe watercolors. Digitally, Plant Buddy AI is strictly system-prompted for child-friendly, nature-focused plant care guidance."
+      }
+    ];
+
+    const DATASETS = {
+      o1: {
+        brandTitleVi: "Sprouty · Kịch bản Outcome 1",
+        brandTitleEn: "Sprouty · Outcome 1 Script",
+        brandSubVi: "7 phần chuẩn rubric · ~4 phút · Canva tr.10–31",
+        brandSubEn: "7 rubric sections · ~4 mins · Canva p.10–31",
+        durationVi: "~4 phút 15 giây",
+        durationEn: "~4m 15s",
+        tableTitleVi: "Bảng tổng hợp toàn bộ Outcome 1 (6 tiêu chí rubric · tr.10–31)",
+        tableTitleEn: "Complete Outcome 1 Overview Table (6 Rubric Criteria · p.10–31)",
+        tableDescVi: "Chia khớp 100% theo 6 yêu cầu báo cáo Outcome 1 (MVP Development & Validation). Bấm nút Học ở cột cuối để mở ngay lời nói từng phần.",
+        tableDescEn: "Aligned 100% with the 6 Outcome 1 reporting requirements. Tap Open on any row to jump directly to that speaking card.",
+        qaTitleVi: "5 câu hỏi phản biện thường gặp cho Outcome 1",
+        qaTitleEn: "5 High-Probability Outcome 1 Q&A Defenses",
+        canvaFixTitleVi: "Lưu ý nhanh khi thuyết trình Outcome 1",
+        canvaFixTitleEn: "Quick Presentation Tips for Outcome 1",
+        canvaFixesVi: [
+          { urgent: false, text: "Ảnh trang 28 (Product Page) hiện giá cũ 150.000đ: KHÔNG cần xóa — hãy dùng chính nó ở Mục 5 để chứng minh nhóm đã test và giảm giá xuống 89k–119k ở Outcome 3!" },
+          { urgent: false, text: "Mở sẵn 1 tab https://www.sprouty.id.vn và 1 tab /tai-app trên trình duyệt để nếu thầy cô yêu cầu demo live ở Mục 3 là bấm trình diễn ngay trong 15 giây." }
+        ],
+        canvaFixesEn: [
+          { urgent: false, text: "Page 28 (Product Page) shows the initial 150,000 VND test price: KEEP IT—use it in Section 5 as proof of data-driven iteration down to 89k–119k VND in Outcome 3!" },
+          { urgent: false, text: "Pre-open https://www.sprouty.id.vn and /tai-app in your browser so you can run a crisp 15-second live demo if asked during Section 3." }
+        ],
+        keyNumbers: O1_KEY_NUMBERS,
+        parts: O1_PARTS,
+        slides: O1_SLIDES,
+        qa: O1_QA_ITEMS
+      },
+      o3: {
+        brandTitleVi: "Sprouty · Kịch bản Outcome 3",
+        brandTitleEn: "Sprouty · Outcome 3 Script",
+        brandSubVi: "18 slide trọn bộ · ~7 phút · Khớp 100% web live",
+        brandSubEn: "Full 18 slides · ~7 mins · Synced with live app",
+        durationVi: "~7 phút 20 giây",
+        durationEn: "~7m 20s",
+        tableTitleVi: "Bảng tổng hợp toàn bộ Outcome 3 (18 slide chính thức · tr.60–79)",
+        tableTitleEn: "Complete Outcome 3 Overview Table (18 Active Slides · p.60–79)",
+        tableDescVi: "Bấm vào nút mở slide ở cột cuối để nhảy thẳng tới phần luyện nói của slide đó. Toàn bộ số liệu khớp trực tiếp với trang sprouty.id.vn.",
+        tableDescEn: "Tap any slide button to jump straight into its speaking card. Every metric matches live production data at sprouty.id.vn.",
+        qaTitleVi: "8 câu hỏi phản biện thường gặp cho Outcome 3",
+        qaTitleEn: "8 High-Probability Outcome 3 Q&A Defenses",
+        canvaFixTitleVi: "Danh sách cần dọn nhẹ trên Canva trước khi lên thuyết trình",
+        canvaFixTitleEn: "Quick Canva Cleanup Checklist Before Presenting",
+        canvaFixesVi: UI.vi.canvaFixes,
+        canvaFixesEn: UI.en.canvaFixes,
+        keyNumbers: KEY_NUMBERS,
+        parts: PARTS,
+        slides: SLIDES,
+        qa: QA_ITEMS
+      }
+    };
+
+    const urlOutcome = new URLSearchParams(window.location.search).get("o");
+    const initialOutcome = urlOutcome === "1" ? "o1" : urlOutcome === "3" ? "o3" : (localStorage.getItem("sprouty_script_outcome") || "o1");
+
     // App State
     const state = {
+      outcome: initialOutcome === "o1" ? "o1" : "o3",
       lang: localStorage.getItem("sprouty_o3_lang") || "vi",
       tab: localStorage.getItem("sprouty_o3_tab") || "cards",
-      idx: Number(localStorage.getItem("sprouty_o3_idx") || 0),
+      idxMap: {
+        o1: Number(localStorage.getItem("sprouty_o1_idx") || 0),
+        o3: Number(localStorage.getItem("sprouty_o3_idx") || 0)
+      },
       fontSize: Number(localStorage.getItem("sprouty_o3_font") || 18),
       showNums: localStorage.getItem("sprouty_o3_nums") !== "0",
-      learned: JSON.parse(localStorage.getItem("sprouty_o3_learned") || "[]"),
-      openQa: new Set([0]),
+      learnedMap: {
+        o1: JSON.parse(localStorage.getItem("sprouty_o1_learned") || "[]"),
+        o3: JSON.parse(localStorage.getItem("sprouty_o3_learned") || "[]")
+      },
+      openQaMap: {
+        o1: new Set([0]),
+        o3: new Set([0])
+      },
       timerSec: 0,
       timerId: null
     };
 
-    if (state.idx < 0 || state.idx >= SLIDES.length) state.idx = 0;
+    function getDS() {
+      return DATASETS[state.outcome];
+    }
+
+    function getIdx() {
+      const len = getDS().slides.length;
+      let i = state.idxMap[state.outcome] || 0;
+      if (i < 0 || i >= len) i = 0;
+      state.idxMap[state.outcome] = i;
+      return i;
+    }
+
+    function setIdx(i) {
+      state.idxMap[state.outcome] = i;
+    }
+
+    function getLearned() {
+      return state.learnedMap[state.outcome];
+    }
+
+    function getOpenQa() {
+      return state.openQaMap[state.outcome];
+    }
 
     // DOM refs
     const $ = (id) => document.getElementById(id);
@@ -1323,11 +1651,14 @@
     }
 
     function saveState() {
+      localStorage.setItem("sprouty_script_outcome", state.outcome);
       localStorage.setItem("sprouty_o3_lang", state.lang);
       localStorage.setItem("sprouty_o3_tab", state.tab);
-      localStorage.setItem("sprouty_o3_idx", String(state.idx));
+      localStorage.setItem("sprouty_o1_idx", String(state.idxMap.o1));
+      localStorage.setItem("sprouty_o3_idx", String(state.idxMap.o3));
       localStorage.setItem("sprouty_o3_nums", state.showNums ? "1" : "0");
-      localStorage.setItem("sprouty_o3_learned", JSON.stringify(state.learned));
+      localStorage.setItem("sprouty_o1_learned", JSON.stringify(state.learnedMap.o1));
+      localStorage.setItem("sprouty_o3_learned", JSON.stringify(state.learnedMap.o3));
     }
 
     function fmtTime(sec) {
@@ -1336,27 +1667,25 @@
       return m + ":" + s;
     }
 
-    function getPart(partId) {
-      return PARTS.find((p) => p.id === partId);
-    }
-
     function isLearned(slideId) {
-      return state.learned.includes(slideId);
+      return getLearned().includes(slideId);
     }
 
     function toggleLearned(slideId) {
-      if (isLearned(slideId)) {
-        state.learned = state.learned.filter((x) => x !== slideId);
+      const list = getLearned();
+      if (list.includes(slideId)) {
+        state.learnedMap[state.outcome] = list.filter((x) => x !== slideId);
       } else {
-        state.learned.push(slideId);
+        list.push(slideId);
       }
       saveState();
       render();
     }
 
     function renderNumbers() {
+      const ds = getDS();
       numsGrid.classList.toggle("hidden", !state.showNums);
-      numsGrid.innerHTML = KEY_NUMBERS.map((n) => `
+      numsGrid.innerHTML = ds.keyNumbers.map((n) => `
         <div class="num-card">
           <div class="num-val">${n.val}</div>
           <div class="num-lbl">${state.lang === "vi" ? n.vi : n.en}</div>
@@ -1364,21 +1693,23 @@
       `).join("");
     }
 
-    function slideCardHtml(s, isSingle) {
+    function slideCardHtml(s) {
       const ui = UI[state.lang];
-      const part = getPart(s.part);
       const learned = isLearned(s.id);
       const lines = state.lang === "vi" ? s.vi : s.en;
       const title = state.lang === "vi" ? s.titleVi : s.titleEn;
       const tip = state.lang === "vi" ? s.tipVi : s.tipEn;
       const warn = state.lang === "vi" ? s.warnVi : s.warnEn;
       const trans = state.lang === "vi" ? s.transitionVi : s.transitionEn;
+      const badgePrefix = state.outcome === "o1"
+        ? (state.lang === "vi" ? (s.id === 1 ? "Mở đầu" : "Mục " + (s.id - 1)) : (s.id === 1 ? "Intro" : "Req " + (s.id - 1)))
+        : (state.lang === "vi" ? "Phần " + s.part + " · S" + s.id : "Part " + s.part + " · S" + s.id);
 
       return `
         <article class="slide-card" data-slide="${s.id}">
           <div class="card-top">
             <div class="badges">
-              <span class="badge badge-part">${state.lang === "vi" ? "Phần " + s.part : "Part " + s.part} · S${s.id}</span>
+              <span class="badge badge-part">${badgePrefix}</span>
               <span class="badge badge-page">${ui.canvaPage(s.page)}</span>
               <span class="badge badge-time">${s.time}</span>
             </div>
@@ -1415,47 +1746,48 @@
 
     function renderCards() {
       const ui = UI[state.lang];
+      const ds = getDS();
+      const idx = getIdx();
       const railHtml = `
         <div class="rail-wrap" id="railWrap">
           <div class="rail">
-            ${SLIDES.map((s, i) => `
-              <button type="button" class="rail-pill ${i === state.idx ? "active" : ""} ${isLearned(s.id) ? "learned" : ""}" data-jump="${i}">
+            ${ds.slides.map((s, i) => `
+              <button type="button" class="rail-pill ${i === idx ? "active" : ""} ${isLearned(s.id) ? "learned" : ""}" data-jump="${i}">
                 <span class="rail-dot"></span>
-                <span>S${s.id} · tr.${s.page}</span>
+                <span>${state.outcome === "o1" ? (s.id === 1 ? "Mở" : "Mục " + (s.id - 1)) : "S" + s.id} · tr.${s.page}</span>
               </button>
             `).join("")}
           </div>
         </div>
       `;
-      contentEl.innerHTML = railHtml + slideCardHtml(SLIDES[state.idx], true);
+      contentEl.innerHTML = railHtml + slideCardHtml(ds.slides[idx]);
 
-      // Keep active pill visible
       const activePill = contentEl.querySelector(".rail-pill.active");
       if (activePill) {
         activePill.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
       }
 
-      // Update bottom nav
       bottomNav.classList.remove("hidden");
-      $("prevBtn").disabled = state.idx === 0;
-      $("nextBtn").disabled = state.idx === SLIDES.length - 1;
-      $("navPos").textContent = `${state.idx + 1} / ${SLIDES.length}`;
+      $("prevBtn").disabled = idx === 0;
+      $("nextBtn").disabled = idx === ds.slides.length - 1;
+      $("navPos").textContent = `${idx + 1} / ${ds.slides.length}`;
       $("prevLbl").textContent = ui.prev;
       $("nextLbl").textContent = ui.next;
     }
 
     function renderFull() {
       bottomNav.classList.add("hidden");
+      const ds = getDS();
       let html = "";
-      for (const p of PARTS) {
-        const partSlides = SLIDES.filter((s) => s.part === p.id);
+      for (const p of ds.parts) {
+        const partSlides = ds.slides.filter((s) => s.part === p.id);
         html += `
           <div class="part-divider">
             <div class="part-divider-title">${state.lang === "vi" ? p.vi : p.en}</div>
-            <div class="part-divider-meta">Canva ${p.pages} · ${partSlides.length} slides</div>
+            <div class="part-divider-meta">Canva ${p.pages}</div>
           </div>
         `;
-        html += partSlides.map((s) => slideCardHtml(s, false)).join("");
+        html += partSlides.map((s) => slideCardHtml(s)).join("");
       }
       contentEl.innerHTML = html;
     }
@@ -1463,12 +1795,13 @@
     function renderTable() {
       bottomNav.classList.add("hidden");
       const ui = UI[state.lang];
-      const rows = SLIDES.map((s, i) => `
+      const ds = getDS();
+      const rows = ds.slides.map((s, i) => `
         <tr>
-          <td><strong>S${s.id}</strong></td>
+          <td><strong>${state.outcome === "o1" ? (s.id === 1 ? "Mở" : "Mục " + (s.id - 1)) : "S" + s.id}</strong></td>
           <td><strong>tr.${s.page}</strong></td>
           <td>
-            <div style="font-size:11.5px;color:#4e5f53;font-weight:700;">${state.lang === "vi" ? "Phần " + s.part : "Part " + s.part}</div>
+            <div style="font-size:11.5px;color:#4e5f53;font-weight:700;">${state.outcome === "o1" ? "Outcome 1" : (state.lang === "vi" ? "Phần " + s.part : "Part " + s.part)}</div>
             <strong>${state.lang === "vi" ? s.titleVi : s.titleEn}</strong>
           </td>
           <td>${state.lang === "vi" ? s.metricsVi : s.metricsEn}</td>
@@ -1477,14 +1810,15 @@
         </tr>
       `).join("");
 
-      const fixes = ui.canvaFixes.map((f) => `
+      const fixList = state.lang === "vi" ? ds.canvaFixesVi : ds.canvaFixesEn;
+      const fixes = fixList.map((f) => `
         <li class="${f.urgent ? "urgent" : ""}">${f.text}</li>
       `).join("");
 
       contentEl.innerHTML = `
         <section class="table-card">
-          <h2 class="section-h">${ui.tableTitle}</h2>
-          <p class="section-p">${ui.tableDesc}</p>
+          <h2 class="section-h">${state.lang === "vi" ? ds.tableTitleVi : ds.tableTitleEn}</h2>
+          <p class="section-p">${state.lang === "vi" ? ds.tableDescVi : ds.tableDescEn}</p>
           <div class="table-scroll">
             <table>
               <thead>
@@ -1496,7 +1830,7 @@
         </section>
 
         <section class="table-card">
-          <h2 class="section-h">${ui.canvaFixTitle}</h2>
+          <h2 class="section-h">${state.lang === "vi" ? ds.canvaFixTitleVi : ds.canvaFixTitleEn}</h2>
           <ul class="checklist">${fixes}</ul>
         </section>
       `;
@@ -1505,8 +1839,10 @@
     function renderQa() {
       bottomNav.classList.add("hidden");
       const ui = UI[state.lang];
-      const items = QA_ITEMS.map((item, i) => {
-        const open = state.openQa.has(i);
+      const ds = getDS();
+      const openQa = getOpenQa();
+      const items = ds.qa.map((item, i) => {
+        const open = openQa.has(i);
         return `
           <div class="qa-item ${open ? "open" : ""}">
             <button type="button" class="qa-q" data-qa="${i}" aria-expanded="${open}">
@@ -1523,7 +1859,7 @@
 
       contentEl.innerHTML = `
         <section class="table-card">
-          <h2 class="section-h">${ui.qaTitle}</h2>
+          <h2 class="section-h">${state.lang === "vi" ? ds.qaTitleVi : ds.qaTitleEn}</h2>
           <p class="section-p">${ui.qaDesc}</p>
           <div class="qa-list">${items}</div>
         </section>
@@ -1532,12 +1868,24 @@
 
     function render() {
       const ui = UI[state.lang];
+      const ds = getDS();
       document.documentElement.lang = state.lang;
-      $("brandTitle").textContent = ui.brandTitle;
-      $("brandSub").textContent = ui.brandSub;
+      document.title = state.lang === "vi" ? ds.brandTitleVi : ds.brandTitleEn;
+      $("brandTitle").textContent = state.lang === "vi" ? ds.brandTitleVi : ds.brandTitleEn;
+      $("brandSub").textContent = state.lang === "vi" ? ds.brandSubVi : ds.brandSubEn;
       $("btnVi").classList.toggle("active", state.lang === "vi");
       $("btnEn").classList.toggle("active", state.lang === "en");
-      $("progressText").textContent = ui.progress(state.learned.length, SLIDES.length);
+
+      $("btnO1").classList.toggle("active", state.outcome === "o1");
+      $("btnO3").classList.toggle("active", state.outcome === "o3");
+      $("ob1Sub").textContent = state.lang === "vi" ? "7 phần · ~4 phút · tr.10–31" : "7 sections · ~4 mins · p.10–31";
+      $("ob3Sub").textContent = state.lang === "vi" ? "18 slide · ~7 phút · tr.60–79" : "18 slides · ~7 mins · p.60–79";
+
+      const doneCount = getLearned().length;
+      const totalCount = ds.slides.length;
+      $("progressText").textContent = state.lang === "vi"
+        ? `Đã thuộc ${doneCount}/${totalCount} mục · Tổng ${ds.durationVi}`
+        : `${doneCount}/${totalCount} memorized · Total ${ds.durationEn}`;
       $("toggleNumsLabel").textContent = state.showNums ? ui.numsShow : ui.numsHide;
 
       $("tabLblCards").textContent = ui.tabs.cards;
@@ -1558,6 +1906,8 @@
     }
 
     // Event Wiring
+    $("btnO1").addEventListener("click", () => { state.outcome = "o1"; saveState(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+    $("btnO3").addEventListener("click", () => { state.outcome = "o3"; saveState(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
     $("btnVi").addEventListener("click", () => { state.lang = "vi"; saveState(); render(); });
     $("btnEn").addEventListener("click", () => { state.lang = "en"; saveState(); render(); });
 
@@ -1610,8 +1960,9 @@
     });
 
     $("prevBtn").addEventListener("click", () => {
-      if (state.idx > 0) {
-        state.idx -= 1;
+      const idx = getIdx();
+      if (idx > 0) {
+        setIdx(idx - 1);
         saveState();
         render();
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1619,8 +1970,9 @@
     });
 
     $("nextBtn").addEventListener("click", () => {
-      if (state.idx < SLIDES.length - 1) {
-        state.idx += 1;
+      const idx = getIdx();
+      if (idx < getDS().slides.length - 1) {
+        setIdx(idx + 1);
         saveState();
         render();
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1635,14 +1987,14 @@
       }
       const jumpBtn = e.target.closest("[data-jump]");
       if (jumpBtn) {
-        state.idx = Number(jumpBtn.dataset.jump);
+        setIdx(Number(jumpBtn.dataset.jump));
         saveState();
         render();
         return;
       }
       const openBtn = e.target.closest("[data-open-slide]");
       if (openBtn) {
-        state.idx = Number(openBtn.dataset.openSlide);
+        setIdx(Number(openBtn.dataset.openSlide));
         state.tab = "cards";
         saveState();
         render();
@@ -1652,8 +2004,9 @@
       const qaBtn = e.target.closest("[data-qa]");
       if (qaBtn) {
         const i = Number(qaBtn.dataset.qa);
-        if (state.openQa.has(i)) state.openQa.delete(i);
-        else state.openQa.add(i);
+        const openQa = getOpenQa();
+        if (openQa.has(i)) openQa.delete(i);
+        else openQa.add(i);
         renderQa();
       }
     });
@@ -1671,13 +2024,15 @@
       if (state.tab !== "cards" || e.target.closest(".rail-wrap")) return;
       const dx = e.changedTouches[0].clientX - touchStartX;
       const dy = e.changedTouches[0].clientY - touchStartY;
+      const idx = getIdx();
+      const maxIdx = getDS().slides.length - 1;
       if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-        if (dx < 0 && state.idx < SLIDES.length - 1) {
-          state.idx += 1;
+        if (dx < 0 && idx < maxIdx) {
+          setIdx(idx + 1);
           saveState();
           render();
-        } else if (dx > 0 && state.idx > 0) {
-          state.idx -= 1;
+        } else if (dx > 0 && idx > 0) {
+          setIdx(idx - 1);
           saveState();
           render();
         }
@@ -1687,12 +2042,14 @@
     // Keyboard shortcuts (Left/Right in Flashcard mode)
     document.addEventListener("keydown", (e) => {
       if (state.tab !== "cards") return;
-      if (e.key === "ArrowRight" && state.idx < SLIDES.length - 1) {
-        state.idx += 1;
+      const idx = getIdx();
+      const maxIdx = getDS().slides.length - 1;
+      if (e.key === "ArrowRight" && idx < maxIdx) {
+        setIdx(idx + 1);
         saveState();
         render();
-      } else if (e.key === "ArrowLeft" && state.idx > 0) {
-        state.idx -= 1;
+      } else if (e.key === "ArrowLeft" && idx > 0) {
+        setIdx(idx - 1);
         saveState();
         render();
       }
